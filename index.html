@@ -553,12 +553,12 @@ Press → for the next slide: the desert intro plays and lands on the Knowsis co
 </section>
 
 <!-- 11 Cover -->
-<section class="s dark" data-t="12" data-title="Knowsis" data-intro style="justify-content:center;gap:52px">
+<section class="s dark" data-t="8" data-title="Knowsis" data-intro style="justify-content:center;gap:52px">
   <div class="mark" style="font-size:56px"><svg viewBox="36 21 88 88" aria-hidden="true" style="width:76px;height:76px;fill:#d9a441"><path d="M39,33.9 C52,32.4 64,35 73.2,40.2 C66.2,44.6 63,49.8 63,56 C63,63.6 66.6,70.6 73,76 L73,82.9 C65,78.4 52,76.3 39,76.9 Z M121,33.9 C108,32.4 96,35 86.8,40.2 C93.8,44.6 97,49.8 97,56 C97,63.6 93.4,70.6 87,76 L87,82.9 C95,78.4 108,76.3 121,76.9 Z M80,37.6 C80.6,48 83.4,54.4 92.6,55.6 C83.4,56.8 80.6,63 80,72.6 C79.4,63 76.6,56.8 67.4,55.6 C76.6,54.4 79.4,48 80,37.6 Z M54.6,88.3 Q80,92.2 105.4,88.3 Q80,101.7 54.6,88.3 Z"/></svg>Knowsis™</div>
   <h1>Study material<br>you can check.</h1>
   <p class="lead" style="font-size:40px">Know + Oasis = Knowsis. Knowledge for all.</p>
   <div class="foot"><span>Visionaries Pitching 2026 · Future of Learning</span><span>Team Rapid Chalo Breathing · Faculty of Medicine, Chulalongkorn University</span></div>
-  <aside class="notes">The intro plays as you arrive here from the previous slide (desert, book, a lively desert city, oasis, logo). Let it run, or press → to skip to the logo and → again to land here. I replays it.
+  <aside class="notes">The intro plays as you arrive here from the previous slide (desert, book, a lively desert city, oasis, logo), about 6 seconds. Let it run, or press → to skip to the logo and → again to land here. I replays it.
 SAY: "Knowsis. Know, plus oasis. Study material you can check."</aside>
 </section>
 
@@ -1630,6 +1630,9 @@ return {create,uni};
 })();
 
 const intro=$('#intro'),IEND=14.4;let iOn=false,iT0=0,iRaf=0,iAuto=false,iSkip=false,iDone=0;
+/* short cut for a 7-minute pitch: the desert flight runs 3.5x, the logo card 1.8x, then a 1 s hold (about 6.5 s in all) */
+const IA=9.2,ISA=3.5,ISB=1.8,IRA=IA/ISA,IREND=IRA+(IEND-IA)/ISB,IHOLD=1000;
+const iMap=r=>r<IRA?r*ISA:Math.min(IEND,IA+(r-IRA)*ISB),iInv=t=>t<IA?t/ISA:IRA+(t-IA)/ISB;
 const icl=(x)=>x<0?0:x>1?1:x,iseg=(t,a,b)=>icl((t-a)/(b-a)),ie=(x)=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,ieo=(x)=>1-Math.pow(1-x,3);
 const iCv=$('#igl');let iG=null,iGL=null,iQ=.7,iFt=[],iLock=false,iReady=false,iWait=0,iFb=false,iDrawn=-1;
 try{iGL=iCv.getContext('webgl',{antialias:false,alpha:false,depth:false,stencil:false,powerPreference:'high-performance'});if(iGL)iG=IGL.create(iGL)}catch(e){iG=null}
@@ -1654,15 +1657,15 @@ function iFrame(t,dt){
 function iLoop(now){if(!iOn)return;
   if(iG&&!iReady){let ok=false;try{ok=iG.ready()}catch(e){iG=null}
     if(ok)iReady=true;else if(iG&&now-iWait<5000){iT0=now;iRaf=requestAnimationFrame(iLoop);return}else iG=null}
-  if(!iG&&!iSkip&&!iFb){iFb=true;iT0=Math.min(iT0,now-8200)}
-  const t=iSkip?IEND:(now-iT0)/1000,dt=iLast?Math.min(.05,(now-iLast)/1000):0;iLast=now;
+  if(!iG&&!iSkip&&!iFb){iFb=true;iT0=Math.min(iT0,now-iInv(8.2)*1000)}
+  const t=iSkip?IEND:iMap((now-iT0)/1000),dt=iLast?Math.min(.05,(now-iLast)/1000):0;iLast=now;
   iFrame(Math.min(t,IEND),iSkip?0:dt);
-  if(t>=IEND){if(!iDone)iDone=now;if(iAuto&&now-iDone>4500){introClose(false);return}}
+  if(t>=IEND){if(!iDone)iDone=now;if(iAuto&&now-iDone>IHOLD){introClose(false);return}}
   iRaf=requestAnimationFrame(iLoop)}
 function introPlay(auto=false){cancelAnimationFrame(iRaf);iOn=true;iAuto=auto;iDone=0;iLast=0;iFb=false;iDrawn=-1;iWait=performance.now();
   iSkip=matchMedia('(prefers-reduced-motion: reduce)').matches;
   intro.classList.remove('out');intro.classList.add('show');iT0=performance.now();iRaf=requestAnimationFrame(iLoop)}
-function introNext(){if(!iOn)return;const t=(performance.now()-iT0)/1000;if(!iSkip&&t<IEND-.2){iT0=performance.now()-IEND*1000;iLast=0;return}introClose(true)}
+function introNext(){if(!iOn)return;const t=iMap((performance.now()-iT0)/1000);if(!iSkip&&t<IEND-.2){iT0=performance.now()-IREND*1000;iLast=0;return}introClose(true)}
 function introClose(startTimer){if(!iOn)return;iOn=false;intro.classList.add('out');
   setTimeout(()=>{if(!iOn){intro.classList.remove('show');cancelAnimationFrame(iRaf)}},700);
   if(startTimer&&!booth&&t0===null){t0=Date.now();hud()}if(booth)tick()}
