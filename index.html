@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowsis pitch</title>
+<meta name="claude:search" content="A full-screen, keyboard-driven pitch presentation for Knowsis, a study app that turns lectures into cited, fact-checked study material. It runs seven minutes on stage, with simulated app screens that step through a handout run, a flag review and a lecture quiz, plus a booth mode that plays on a loop and a printable speaker script.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#18202c;--ink2:#4f5a6b;--paper:#f2f4f7;--sheet:#fff;--inset:#eaedf2;--rule:#d6dce5;--rule2:#c3cbd6;
+--red:#9e1f2f;--blue:#1e5288;--purple:#54387d;--ok:#1d6b46;--oks:#e3f2ea;--warn:#7f5207;--warns:#fbf0d9;--bad:#a3261c;--bads:#fbe7e3;
+--night:#0d1219;--fd:"Bai Jamjuree","IBM Plex Sans Thai",system-ui,sans-serif;--fb:"IBM Plex Sans","IBM Plex Sans Thai",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--night);color:var(--ink);font:16px/1.5 var(--fb);overflow:hidden}
+button{font:inherit;color:inherit}
+#vp{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden;background:var(--paper)}
+/* slides */
+.s{position:absolute;inset:0;padding:96px 120px;display:none;flex-direction:column;gap:40px;background:var(--paper);color:var(--ink);font-size:30px;line-height:1.4}
+.s.on{display:flex;animation:in .35s ease both}
+@keyframes in{from{opacity:0}}
+.s.dark{background:var(--ink);color:#eef1f5}
+.s h1,.s h2,.s h3{font-family:var(--fd);font-weight:600;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.s h1{font-size:128px;line-height:1.02}
+.s h2{font-size:66px;line-height:1.08;max-width:1560px}
+.s h3{font-size:36px;line-height:1.2}
+.s p{margin:0}
+.lead{font-size:36px;color:var(--ink2);max-width:1400px}
+.dark .lead{color:#b9c2cf}
+.small{font-size:24px;color:var(--ink2)}
+.dark .small{color:#9aa5b5}
+.sim{font:500 22px var(--fb);color:var(--ink2)}
+.sim b{color:var(--ink)}
+.ph{border:3px dashed #c58a1a;background:#fff8e8;color:#6b4a07;border-radius:14px;padding:22px 28px;font-size:28px}
+.dark .ph{background:#2a2416;border-color:#c58a1a;color:#f2d79c}
+.row{display:flex;gap:40px}
+.grow{flex:1}
+.foot{position:absolute;left:120px;right:120px;bottom:56px;display:flex;justify-content:space-between;font-size:22px;color:var(--ink2)}
+.dark .foot{color:#8d98a8}
+.s aside.notes{display:none}
+body.booth .s{padding-right:430px}
+body.booth .foot{right:430px}
+body.booth .ks{zoom:1.05}
+[data-step]{transition:opacity .4s,transform .4s}
+[data-step].off{opacity:0;transform:translateY(12px);pointer-events:none}
+.shot{border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--rule)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.cap{font-size:22px;color:var(--ink2);margin-top:12px}
+.dark .cap{color:#9aa5b5}
+/* cover */
+.mark{display:flex;align-items:center;gap:22px;font:600 48px var(--fd)}
+.mark svg{width:64px;height:64px;fill:currentColor}
+/* problem */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:16px;padding:32px 34px;display:flex;flex-direction:column;gap:14px}
+.card p{font-size:28px;color:var(--ink2)}
+.dark .card{background:#222c3a;border-color:#334055}
+.dark .card p{color:#b9c2cf}
+/* pillars */
+.pill{display:grid;grid-template-columns:12px 1fr;gap:0 26px;padding:18px 0}
+.pill i{grid-row:span 2;border-radius:6px}
+.pill b{font:600 34px var(--fd)}
+.pill span{font-size:27px;color:var(--ink2)}
+/* gates */
+.gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:10px}
+.gate{border-top:8px solid;padding-top:28px;display:flex;flex-direction:column;gap:16px}
+.gate .who{font:600 24px var(--fm);color:#9aa5b5}
+.gate h3{font-size:42px}
+.gate p{font-size:28px;color:#c4ccd8}
+.flow{display:flex;align-items:center;gap:18px;font:600 26px var(--fm);color:#9aa5b5;margin-top:auto}
+.flow span{padding:10px 18px;border:2px solid #3a475a;border-radius:10px;color:#eef1f5}
+.flow em{font-style:normal;color:#5d6b80}
+.flow .sh{background:var(--ok);border-color:var(--ok)}
+/* stats */
+.stats{display:flex;gap:64px;flex-wrap:wrap}
+.stat b{display:block;font:600 112px/1 var(--fd)}
+.stat span{font-size:26px;color:var(--ink2)}
+.dark .stat span{color:#9aa5b5}
+.bars{display:flex;flex-direction:column;gap:14px}
+.bar{display:grid;grid-template-columns:330px 1fr 120px;align-items:center;gap:20px;font-size:25px}
+.bar i{display:block;height:30px;border-radius:5px;background:var(--red)}
+.bar em{font-style:normal;font-family:var(--fm);font-size:23px;color:var(--ink2);text-align:right}
+/* outputs wall */
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.wall .shot{height:300px}
+.wall .t{font:600 26px var(--fd);margin-top:14px}
+.wall .d{font-size:21px;color:#9aa5b5}
+/* QR */
+.qr{background:#fff;padding:16px;border-radius:14px;display:inline-block;line-height:0}
+.qr img,.qr canvas{width:100%!important;height:auto!important}
+.qrt{font:600 26px var(--fm);margin-top:14px}
+/* reach */
+.list4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.list4 .card h3{font-size:34px}
+/* QA */
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.qa .card h3{font-size:30px}
+.qa .card p{font-size:24px}
+.dia{display:block;width:100%;height:100%;font-family:var(--fb)}
+.budget{display:flex;flex-direction:column;gap:14px;font-size:28px;color:#b9c2cf}.budget b{display:inline-block;min-width:170px;color:#fff;font:600 30px var(--fd)}
+ul.plain{margin:0;padding-left:32px;display:flex;flex-direction:column;gap:14px;font-size:27px}
+
+/* ---------- mock Studio, built from the Studio's own design tokens ---------- */
+.win{flex:1;display:flex;flex-direction:column;border:1px solid var(--rule2);border-radius:14px;overflow:hidden;background:var(--paper);box-shadow:0 18px 50px -24px rgba(24,32,44,.45)}
+.wbar{display:flex;align-items:center;gap:10px;height:50px;padding:0 18px;background:#e4e8ee;border-bottom:1px solid var(--rule2);font:500 19px var(--fm);color:var(--ink2)}
+.wbar i{width:13px;height:13px;border-radius:50%;background:#c3cbd6}
+.wbar .u{margin-left:14px;padding:5px 16px;background:#fff;border-radius:8px;flex:0 1 640px}
+.wbar .sm{margin-left:auto;padding:5px 14px;border-radius:8px;background:var(--warns);color:var(--warn);font:600 18px var(--fb)}
+.ks{flex:1;display:flex;zoom:1.32;font:15px/1.55 var(--fb);color:var(--ink);overflow:hidden}
+.ks h1,.ks h2,.ks h3{font-family:var(--fd);font-weight:600;margin:0}
+.ks h1{font-size:28px;line-height:1.15}.ks h2{font-size:18px}.ks h3{font-size:15px}
+.ks p{margin:0}
+.side{width:196px;flex:none;display:flex;flex-direction:column;gap:14px;padding:16px 12px;border-right:1px solid var(--rule);background:var(--paper)}
+.brand{display:flex;align-items:center;gap:8px;padding:0 6px;font:600 17px var(--fd)}
+.brand svg{width:20px;height:20px;fill:var(--ink)}
+.nav{display:flex;flex-direction:column;gap:1px}
+.nav a{padding:7px 9px;border-radius:6px;font-weight:500;font-size:14px}
+.nav a.cur{background:var(--sheet);border:1px solid var(--rule)}
+.model{margin-top:auto;display:flex;flex-direction:column;gap:2px;padding:10px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);font-size:12.5px}
+.eb{font:500 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.main{flex:1;padding:20px 26px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 14px;border:1px solid var(--rule2);border-radius:8px;background:var(--sheet);font:600 13.5px var(--fb);cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.btn.press{animation:press .5s}
+@keyframes press{40%{transform:scale(.94);box-shadow:0 0 0 6px rgba(30,82,136,.25)}}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.crumbs{font:500 12px var(--fm);color:var(--ink2);margin-bottom:6px}
+.lede{color:var(--ink2);margin-top:6px;max-width:62ch}
+.acts{display:flex;gap:8px}
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:10px}
+.pad{padding:14px 16px}
+.cols{display:flex;gap:18px;align-items:flex-start;flex:1;min-height:0}
+.cn{flex:0 0 290px}.cw{flex:1;display:flex;flex-direction:column;gap:14px}
+.steps{margin:0;padding:2px 16px;list-style:none}
+.step{display:grid;grid-template-columns:24px 1fr;gap:1px 10px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.step:last-child{border-bottom:0}
+.dot{width:20px;height:20px;border:1.5px solid var(--rule2);border-radius:50%;display:grid;place-items:center;background:var(--sheet);color:var(--ink2);font:600 10px var(--fm);transition:all .3s}
+.step.done .dot{background:var(--ink);border-color:var(--ink);color:#fff}
+.step.now .dot{border-color:var(--red);color:var(--red);box-shadow:0 0 0 4px #faf1f2}
+.step .t{font-weight:600;font-size:13.5px}
+.step .d{grid-column:2;font-size:12px;color:var(--ink2)}
+.live{display:flex;align-items:center;gap:10px;font-weight:600}
+.pulse{width:8px;height:8px;border-radius:50%;background:#1e5288;animation:pl 1.4s ease-in-out infinite;flex:none}
+@keyframes pl{50%{opacity:.2}}
+.pb{height:6px;border-radius:3px;background:var(--inset);overflow:hidden;margin-top:10px}
+.pb i{display:block;height:100%;width:0;background:var(--red);transition:width .6s linear}
+.tl{display:flex;flex-direction:column;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.tl li{display:flex;gap:10px;align-items:baseline;font-size:13.5px}
+.tl li .n{font:600 11px var(--fm);color:var(--ink2);width:16px}
+.tl li .ok{margin-left:auto;font:600 11px var(--fm);color:var(--ok)}
+.tag{display:inline-flex;padding:2px 7px;border-radius:4px;background:var(--inset);color:var(--ink2);font:500 11.5px var(--fm)}
+.v{display:inline-flex;padding:2px 8px;border-radius:4px;font:600 12px var(--fb)}
+.vok{background:var(--oks);color:var(--ok)}.vw{background:var(--warns);color:var(--warn)}.vb{background:var(--bads);color:var(--bad)}
+.sev{font:600 11px var(--fm);letter-spacing:.06em;text-transform:uppercase}
+.k{font-weight:700;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+.enz{color:var(--red);font-weight:600}
+.flag{display:flex;flex-direction:column;gap:5px;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);font-size:13.5px}
+.flag.sel{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.flag .top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.lab{font:500 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.slide{display:flex;flex-direction:column;gap:7px;padding:16px 20px;border:1px solid var(--rule);border-radius:4px;background:#fff}
+.slide .st{font-weight:700;font-size:16px}
+.slide ul{margin:0;padding-left:16px;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.slide .pg{align-self:flex-end;font:500 11px var(--fm);color:var(--ink2)}
+.hl{background:var(--warns);box-shadow:inset 0 -2px 0 var(--warn)}
+.inset{background:var(--inset);border-radius:8px;padding:12px 14px}
+.fade{transition:opacity .45s,transform .45s}.fade.off{opacity:0;transform:translateY(8px)}
+.segs{display:flex;gap:3px;margin-top:10px}.segs i{flex:1;height:14px;border-radius:2px;background:var(--inset);transition:background .2s}
+.segs i.g{background:#4f9a74}.segs i.r{background:var(--bad)}.segs i.a{background:#c58a1a}
+kbd{padding:1px 5px;border:1px solid var(--rule2);border-bottom-width:2px;border-radius:4px;background:#fff;font:500 11px var(--fm);color:var(--ink2)}
+.field{display:flex;flex-direction:column;gap:5px}
+.inp{min-height:36px;padding:7px 11px;border:1px solid var(--rule2);border-radius:8px;background:#fff;font-size:14px}
+.player{position:relative;aspect-ratio:16/9;background:#11161d;border-radius:8px;display:grid;place-items:center;color:#fff}
+.player .pl{width:54px;height:54px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center}
+.player .tc{position:absolute;left:10px;bottom:10px;font:600 12px var(--fm);background:rgba(0,0,0,.6);padding:2px 7px;border-radius:4px}
+.player .lt{position:absolute;left:12px;top:10px;font:600 13px var(--fd);opacity:.85}
+.chs{display:flex;flex-direction:column;gap:4px}
+.ch{display:flex;gap:10px;padding:6px 8px;border-radius:6px;font-size:13.5px}
+.ch b{font:600 12px var(--fm);color:var(--blue);width:44px}
+.ch.cur{background:#eff4fa}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--rule)}
+.tabs span{padding:6px 12px;font-weight:600;font-size:13.5px;color:var(--ink2);border-bottom:2px solid transparent}
+.tabs span.cur{color:var(--ink);border-color:var(--blue)}
+.tr{display:grid;grid-template-columns:48px 1fr;gap:8px;font-size:13.5px;padding:5px 0}
+.tr b{font:600 12px var(--fm);color:var(--blue)}
+.tr.fl{background:var(--warns);border-radius:6px;padding:5px 6px}
+.opt{display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--rule);border-radius:8px;background:#fff;font-size:14px;cursor:pointer}
+.opt b{font:600 12px var(--fm);color:var(--ink2)}
+.opt.right{border-color:var(--ok);background:var(--oks)}
+.opt.wrong{border-color:var(--bad);background:var(--bads)}
+.desc{font:13px/1.5 var(--fb);white-space:pre-wrap;background:#f7f7f8;border-radius:8px;padding:12px 14px;border:1px solid var(--rule)}
+.desc .pin{display:block;background:var(--oks);border-left:3px solid var(--ok);padding:6px 10px;margin-bottom:8px;border-radius:4px}
+
+/* HUD, notes, overlays */
+#hud{position:fixed;left:0;right:0;bottom:0;display:none;align-items:center;gap:18px;padding:8px 16px;background:rgba(13,18,25,.92);color:#dfe5ee;font:500 14px var(--fm);z-index:5}
+#hud.show{display:flex}
+#hud .tb{flex:1;height:6px;background:#2a3442;border-radius:3px;position:relative;overflow:hidden}
+#hud .tb i{position:absolute;inset:0 auto 0 0;background:#4f9a74}
+#hud .tb u{position:absolute;top:0;bottom:0;width:2px;background:#fff}
+#hud .late{color:#f2a08f}#hud .early{color:#9fd3b6}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;display:none;background:rgba(13,18,25,.96);color:#e8ecf2;padding:16px 22px 52px;font:18px/1.5 var(--fb);z-index:4;white-space:pre-line}
+#notes.show{display:block}
+#notes h4{margin:0 0 6px;font:600 14px var(--fm);color:#9aa5b5}
+#nav{position:fixed;right:14px;bottom:14px;display:flex;gap:8px;z-index:6;opacity:0;transition:opacity .3s}
+#nav.show,body.booth #nav{opacity:1}
+#nav button{width:52px;height:52px;border-radius:50%;border:0;background:rgba(24,32,44,.85);color:#fff;font-size:24px;cursor:pointer}
+#nav button:focus-visible{outline:3px solid #fff}
+#booth{position:absolute;right:36px;top:50%;transform:translateY(-50%);width:300px;display:none;flex-direction:column;align-items:center;gap:10px;padding:22px;background:#fff;border:1px solid var(--rule2);border-radius:18px;box-shadow:0 20px 50px -20px rgba(0,0,0,.4);z-index:3;text-align:center;font-size:20px;color:var(--ink)}
+body.booth #booth{display:flex}
+#booth b{font:600 26px var(--fd)}
+#booth .qr{padding:0;width:200px}
+#bmsg{font-size:17px;color:var(--ink2)}
+#ov,#help,#script{position:fixed;inset:0;z-index:8;display:none;overflow:auto;background:rgba(13,18,25,.97);color:#e8ecf2;padding:40px}
+#ov.show,#help.show,#script.show{display:block}
+#ov .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;max-width:1400px;margin:0 auto}
+#ov button{text-align:left;padding:16px;border-radius:10px;border:1px solid #334055;background:#1b2430;color:#e8ecf2;cursor:pointer;min-height:96px}
+#ov button b{display:block;font:600 13px var(--fm);color:#9aa5b5;margin-bottom:6px}
+#ov button.cur{border-color:#fff}
+#help .box,#script .box{max-width:900px;margin:0 auto;font-size:17px}
+#help table{border-collapse:collapse;width:100%}#help td{padding:8px 10px;border-bottom:1px solid #2a3442}
+#help kbd,#script kbd{background:#1b2430;color:#e8ecf2;border-color:#3a475a}
+#script{background:#f7f8fa;color:var(--ink)}
+#script .it{padding:16px 0;border-bottom:1px solid var(--rule)}
+#script .it h3{margin:0 0 6px;font:600 20px var(--fd)}
+#script .it .tm{font:600 14px var(--fm);color:var(--red)}
+#script .it p{margin:6px 0 0;white-space:pre-line}
+.x{position:fixed;top:14px;right:18px;z-index:9;padding:8px 14px;border-radius:8px;border:0;background:#2a3442;color:#fff;cursor:pointer;font:600 14px var(--fb)}
+#script .x{background:var(--ink)}
+#hint{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:7;background:rgba(13,18,25,.9);color:#fff;padding:10px 18px;border-radius:10px;font:500 15px var(--fb);transition:opacity .6s;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ---------- intro ---------- */
+#intro{position:absolute;inset:0;z-index:5;overflow:hidden;display:none;background:#0d1219;transition:opacity .7s ease}
+#intro.show{display:block}#intro.out{opacity:0}
+#intro .ly{position:absolute;inset:0;will-change:transform,opacity}
+#igl{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block}
+#inight{background:radial-gradient(ellipse 110% 62% at 50% 100%,rgba(214,160,62,.42) 0%,#1d1a45 44%,#0a0c20 80%);opacity:0}
+#icard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;color:#eef1f5;text-align:center;opacity:1}
+#icard .lockup{display:flex;align-items:center;gap:40px;margin-top:-60px}
+#icard .lockup svg{width:200px;height:200px;overflow:visible}
+#icard .lockup svg .st{fill:none;stroke:#f0c977;stroke-width:.9;stroke-linejoin:round}
+#icard .lockup svg .fl{fill:#f0c977}
+#icard .word{font:600 150px/1 var(--fd);letter-spacing:-.02em}
+#icard .eq{margin-top:70px;font:500 60px/1.1 var(--fd);display:flex;gap:26px;align-items:baseline}
+#icard .eq span{display:inline-block}
+#icard .eq .ik{color:#eef1f5}#icard .eq .o{color:#86cde0}#icard .eq .op{color:#6f7c8f;font-weight:400}#icard .eq .r{color:#f0c977;font-weight:700}
+#icard .itag{margin-top:38px;font:500 46px/1.2 var(--fb);color:#e4e9f0;letter-spacing:.01em;background:none;padding:0}
+#icard .gn{position:absolute;left:0;right:0;bottom:64px;font:500 24px var(--fm);color:#8792a3;letter-spacing:.08em}
+#icard .gn b{font:500 30px var(--fb);color:#c3ccd8;letter-spacing:.02em}
+/* story additions */
+.logo{font-size:150px;gap:48px;letter-spacing:-.01em}
+.logo svg{width:190px;height:190px;fill:#d9a441}
+.big{display:block;font:600 104px/1 var(--fd);letter-spacing:-.02em;color:#fff}
+.src{font-size:19px!important;color:var(--ink2)}
+.dark .src{color:#8d98a8!important}
+.punch{font:600 62px/1.15 var(--fd);color:#f2c46a;max-width:1560px;text-wrap:balance}
+.roles{display:flex;flex-direction:column;gap:18px;counter-reset:r}
+.roles div{display:grid;grid-template-columns:64px 1fr;align-items:baseline;border-top:1px solid var(--rule);padding-top:16px;counter-increment:r}
+.roles div::before{content:counter(r);grid-row:span 2;font:600 44px/1 var(--fd);color:var(--red)}
+.roles b{font:600 34px var(--fd)}
+.roles span{font-size:25px;color:var(--ink2)}
+.stance{border-left:8px solid var(--ok)}
+.stance h3{font-size:42px}
+.stance ol{margin:0;padding-left:34px;display:flex;flex-direction:column;gap:10px;font-size:26px;color:var(--ink)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;flex:1;min-height:0}
+.trio>div{display:flex;flex-direction:column;min-height:0}
+.trio .shot{flex:1;min-height:0}
+.trio .cap{margin-top:10px;font-size:21px}
+.ev{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:20px;color:var(--ink2)}
+.ev b{font:600 18px var(--fm);color:var(--ink);letter-spacing:.06em;margin-right:4px}
+.ev span{background:var(--sheet);border:1px solid var(--rule);border-radius:999px;padding:5px 16px}
+.ev em{font-style:normal;font-weight:600;color:var(--ink)}
+.vision{display:flex;flex-direction:column;gap:6px;font:500 44px/1.25 var(--fd);color:#b9c2cf}
+.vision .gold{color:#f2c46a;font-weight:600}
+.refs{font-size:21px!important;gap:8px!important;line-height:1.35}
+.bw{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 22px 60px rgba(15,23,42,.18),0 0 0 1px var(--rule2);display:flex;flex-direction:column}
+.bw .bar{height:44px;background:#e7eaef;display:flex;align-items:center;gap:8px;padding:0 16px;flex:0 0 auto}
+.bw .bar i{width:13px;height:13px;border-radius:50%;background:#ff5f57}.bw .bar i+i{background:#febc2e}.bw .bar i+i+i{background:#28c840}
+.bw .url{margin-left:16px;flex:0 1 620px;height:28px;border-radius:8px;background:#fff;font:15px var(--fm);color:var(--ink2);display:flex;align-items:center;padding:0 14px;white-space:nowrap;overflow:hidden}
+.bw .vp{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--paper)}
+.bw .vp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left}
+.bw .vp img.pop{inset:5% 0 auto 0;margin:0 auto;width:auto;height:90%;object-fit:fill;border-radius:12px;box-shadow:0 0 0 3000px rgba(15,23,42,.42),0 24px 60px rgba(0,0,0,.35)}
+.phone{border:9px solid #18202c;border-radius:34px;overflow:hidden;background:#fff;box-shadow:0 22px 50px rgba(15,23,42,.3)}
+.phone img{display:block;width:100%}
+.walkrow{flex:1;min-height:0;gap:44px;align-items:stretch}
+.walkrow .bw{flex:0 0 1200px;height:719px;align-self:flex-start}
+.walk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;font-size:25px;line-height:1.35}
+.walk li{padding:12px 0 12px 20px;border-left:4px solid var(--rule);color:var(--ink2);opacity:.6;transition:all .35s}
+.walk li.cur{border-color:var(--red);color:var(--ink);opacity:1}
+.walk li b{color:var(--ink)}
+#icard [data-in]{opacity:0}
+
+/* front cover: the mark alone, glowing out of the dark */
+.s.cov{background:radial-gradient(ellipse at 50% 46%,#1c2433 0%,#0d1118 55%,#05070a 100%);overflow:hidden}
+.cov-halo{position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 8%,rgba(217,164,65,.16) 12%,transparent 18% 34%,rgba(217,164,65,.10) 40%,transparent 47% 62%,rgba(217,164,65,.14) 68%,transparent 75% 88%,rgba(217,164,65,.08) 93%,transparent 100%);
+  filter:blur(28px);-webkit-mask:radial-gradient(circle,#000 18%,transparent 68%);mask:radial-gradient(circle,#000 18%,transparent 68%);animation:covspin 60s linear infinite}
+.cov-mark{position:relative}
+.cov-mark svg{width:300px;height:300px;fill:#d9a441;animation:covglow 6s ease-in-out infinite}
+@keyframes covspin{to{transform:rotate(360deg)}}
+@keyframes covglow{0%,100%{filter:drop-shadow(0 0 10px rgba(217,164,65,.25));opacity:.82}50%{filter:drop-shadow(0 0 42px rgba(240,201,119,.6));opacity:1}}
+@media (prefers-reduced-motion:reduce){.cov-halo,.cov-mark svg{animation:none}}
+.s.one{justify-content:center;align-items:center;text-align:center;gap:48px}
+.pills{display:flex;gap:28px}
+.pills span{font:600 30px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:#56627a;border:2px solid #2a3340;border-radius:999px;padding:14px 36px}
+.pills span.on{color:#0d1219;background:#d9a441;border-color:#d9a441}
+.one h1{font-size:136px;max-width:1640px}
+.one .sub{font:400 44px/1.3 var(--fb);color:#9aa6b6;margin:0}
+.one .q{font:500 60px/1.25 var(--fd);color:#b9c2cf;margin:0}
+.one .q.gold{color:#f2c46a;font-weight:600}
+.quad{position:relative;flex:1;width:1180px;align-self:center;min-height:0}
+.quad .ax{position:absolute;background:#3a4452}
+.quad .ax.x{left:0;right:0;top:50%;height:3px}
+.quad .ax.y{top:0;bottom:0;left:50%;width:3px}
+.quad .lab{position:absolute;font:600 24px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:#7d8a9c}
+.quad .dot{position:absolute;transform:translate(-50%,-50%);display:flex;width:auto;height:auto;border:0;border-radius:0;background:none;box-shadow:none;place-items:normal;align-items:center;gap:16px;font:600 38px var(--fd);color:#cfd6e0;white-space:nowrap}
+.quad .dot i{width:26px;height:26px;border-radius:50%;background:#7d8a9c;flex:none}
+.quad .dot.k{color:#f2c46a;font-size:50px;font-weight:600;text-decoration:none}
+.quad .dot.k i{background:#d9a441;width:42px;height:42px;box-shadow:0 0 48px #d9a44199}
+.pl{display:flex;flex-direction:column;align-items:center;flex:1;min-height:0;justify-content:flex-end}
+.pl-ped{width:1500px;height:92px;background:linear-gradient(#e6dcc6,#cbbd9f);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.pl-ent{width:1500px;height:64px;background:linear-gradient(#d8ccb1,#bfb092);display:grid;place-items:center;font:600 28px var(--fm);letter-spacing:.24em;text-transform:uppercase;color:#4a3f2c;border-top:4px solid #efe6d2}
+.pl-row{width:1400px;display:flex;justify-content:space-around}
+.pl-col{display:flex;flex-direction:column;align-items:center}
+.pl-cap{width:300px;height:34px;background:linear-gradient(#e9dfca,#c8b998);border-radius:4px 4px 0 0}
+.pl-cap+.pl-cap{width:250px;height:16px;border-radius:0}
+.pl-shaft{width:220px;height:290px;background:repeating-linear-gradient(90deg,#d2c5a8 0 16px,#bcae8f 16px 20px,#e3d8c1 20px 34px,#bcae8f 34px 38px);display:grid;place-items:center;box-shadow:inset 18px 0 30px -10px rgba(0,0,0,.25),inset -18px 0 30px -10px rgba(0,0,0,.25)}
+.pl-shaft b{display:grid;place-items:center;width:110px;height:110px;border-radius:50%;background:#0d1219;color:#f2c46a;font:600 64px/1 var(--fd);box-shadow:0 0 0 6px #d9a441}
+.pl-base{width:270px;height:30px;background:linear-gradient(#cdbf9f,#a99a7a)}
+.pl-st{width:1540px;height:22px;background:linear-gradient(#c9bb9b,#a39474)}
+.pl-st+.pl-st{width:1600px;background:linear-gradient(#b9aa8a,#8f8162)}
+.pl-labs{width:1400px;display:flex;justify-content:space-around;margin-top:30px;text-align:center}
+.pl-labs div{width:440px}
+.pl-labs h3{font-size:46px;color:#fff;margin:0 0 6px}
+.pl-labs p{font-size:28px;color:#9aa6b6;margin:0}
+</style>
+</head>
+<body>
+<div id="vp"><div id="stage">
+
+<!-- 1 Logo -->
+<section class="s dark cov" data-t="5" data-title="Logo" style="justify-content:center;align-items:center">
+  <div class="cov-halo" aria-hidden="true"></div>
+  <div class="mark cov-mark" role="img" aria-label="Knowsis"><svg viewBox="36 21 88 88" aria-hidden="true"><path d="M39,33.9 C52,32.4 64,35 73.2,40.2 C66.2,44.6 63,49.8 63,56 C63,63.6 66.6,70.6 73,76 L73,82.9 C65,78.4 52,76.3 39,76.9 Z M121,33.9 C108,32.4 96,35 86.8,40.2 C93.8,44.6 97,49.8 97,56 C97,63.6 93.4,70.6 87,76 L87,82.9 C95,78.4 108,76.3 121,76.9 Z M80,37.6 C80.6,48 83.4,54.4 92.6,55.6 C83.4,56.8 80.6,63 80,72.6 C79.4,63 76.6,56.8 67.4,55.6 C76.6,54.4 79.4,48 80,37.6 Z M54.6,88.3 Q80,92.2 105.4,88.3 Q80,101.7 54.6,88.3 Z"/></svg></div>
+  <aside class="notes">Only the Knowsis mark, glowing in the dark. Walk on, wait a beat, then press → as you start: the timer starts on the first press.
+SAY: "Good afternoon. Let me start with a question: how many of you used AI this week?"
+RHYTHM (after the 2007 iPhone launch): one idea per slide, short lines, pauses. Problem, then three things, then "one app", then the name. Show each part, then recap the three before the ask.</aside>
+</section>
+
+<!-- 2 Issue: everyone uses AI -->
+<section class="s" data-t="20" data-title="Students use AI">
+  <h2>Almost every student now studies with AI.</h2>
+  <p class="lead">It's fast, it's easy, and it genuinely helps. Students who don't use it risk falling behind the ones who do.</p>
+  <div class="stats" style="gap:96px;margin-top:20px">
+    <div class="stat"><b>95%</b><span>of UK undergraduates use AI<br>in their studies</span></div>
+    <div class="stat"><b>86%</b><span>of students across 16 countries,<br>over half of them every week</span></div>
+    <div class="stat"><b>90%</b><span>of Thai students use<br>generative AI regularly</span></div>
+  </div>
+  <p class="src" style="margin-top:auto">HEPI Student Generative AI Survey 2026 · Digital Education Council Global AI Student Survey 2024 (3,839 students) · AI Ready ASEAN, reported by The Nation, Feb 2026</p>
+  <aside class="notes">SAY: "Almost every student studies with AI now. Ninety-five percent in the UK, eighty-six percent across sixteen countries, and about ninety percent of Thai students. It's fast, it's easy, and it really helps. If you don't use it, you fall behind."
+Keep it quick: this slide sets up the next one.</aside>
+</section>
+
+<!-- 3 Issue: the risk -->
+<section class="s dark" data-t="24" data-title="The risk">
+  <h2>But AI makes mistakes, and it can do our thinking for us.</h2>
+  <div class="row" style="gap:40px">
+    <div class="grow card"><b class="big">47%</b><p>of the references ChatGPT wrote for medical articles were made up. Only 7% were fully accurate.</p><p class="src">Bhattacharyya et al., Cureus 2023 · 115 references checked</p></div>
+    <div class="grow card"><b class="big">−17%</b><p>Students who practised with plain ChatGPT scored 48% higher in practice, then 17% lower on the exam once it was taken away.</p><p class="src">Bastani et al., PNAS 2025 · high-school maths, field experiment</p></div>
+  </div>
+  <aside class="notes">SAY: "But AI makes mistakes. When researchers checked the references ChatGPT wrote for medical articles, almost half were made up. And it can do the thinking for you: students who practised with plain ChatGPT did better in practice, then worse on the real exam."
+IF ASKED: in the same PNAS study, a tutor version that gave hints instead of answers largely removed the harm. That's the point: how you use AI decides whether it helps.</aside>
+</section>
+
+<!-- 4 Team and stance -->
+<section class="s" data-t="22" data-title="Who we are">
+  <h2>We're medical students. We see how hard medicine is to learn, because we live it.</h2>
+  <p class="punch" style="font-size:42px;max-width:none;color:var(--red);margin:-12px 0 0">A misconception from AI slop today can become a wrong diagnosis tomorrow.</p>
+  <div class="row" style="gap:56px;flex:1;align-items:stretch">
+    <div style="flex:0 0 760px;display:flex;flex-direction:column;gap:16px">
+      <div class="row" style="gap:26px;align-items:center"><img src="shots/logo-mdcu.png" alt="Faculty of Medicine, Chulalongkorn University" style="height:150px;width:auto;flex:none;object-fit:contain"><img src="shots/logo-union.png" alt="Student union of the Faculty of Medicine, Chulalongkorn University" style="height:160px;width:auto;flex:none;object-fit:contain">
+        <div style="flex:1;display:flex;flex-direction:column;gap:8px;min-width:0"><p class="small" style="font-family:var(--fm);margin:0;font-size:20px">TEAM RAPID CHALO BREATHING · MDCU STUDENT UNION</p><p style="margin:0;font:600 50px/1.05 var(--fd);color:var(--red)">Built bottom-up.</p><p style="margin:0;font-size:24px;line-height:1.3">Made for ourselves, then shared with our class. <b>We're real users, seeing and solving the real issues.</b></p></div></div>
+      <div class="roles">
+        <div><b>Academic division</b><span>study material for the whole class</span></div>
+        <div><b>IT division</b><span>the tools and websites behind it</span></div>
+        <div><b>Vice President, Class Committee (Year 2)</b><span>what our classmates need, first hand</span></div>
+      </div>
+      <p style="font-size:28px">Punnawit holds all three roles. <span class="ph" style="padding:2px 12px;font-size:24px">[Teammates' names]</span> work in the Academic division.</p>
+    </div>
+    <div class="grow card stance">
+      <h3>AI is a tool, not our brain.</h3>
+      <p>In our handouts, AI does three jobs and nothing else:</p>
+      <ol>
+        <li>Read the lecture slides and condense them, adding nothing from outside</li>
+        <li>Draw flowcharts from those slides</li>
+        <li>Match past-paper questions with student answer keys, and flag any that disagree</li>
+      </ol>
+      <p>Then scripts check every page, and a second AI cross-checks the first.</p>
+    </div>
+  </div>
+  <aside class="notes">SAY: "We're medical students, so we're the real users here. We see every day how hard it is to learn medicine."
+Pause, and say the line slowly: "A misconception from AI slop today can become a wrong diagnosis tomorrow."
+Then: "I work in the student union's Academic division, its IT division, and I'm vice president of our year's class committee. My teammates are from the Academic division." Then, with weight: "And this was built bottom-up. We made all of it for ourselves first, then shared it with our class. We're real users, seeing and solving the real issues."
+Then: "So we use AI in a balanced way. It's a tool, not our brain. In our handouts it does three jobs only, and every page is checked by scripts and by a second AI."</aside>
+</section>
+
+<!-- Handout ProMax -->
+<section class="s" data-t="20" data-title="Handout ProMax" style="gap:24px">
+  <h2 style="font-size:58px">Handout ProMax turns each lecture into pages you test yourself on.</h2>
+  <div class="trio">
+    <div><div class="shot" style="background:var(--paper);border:0;box-shadow:none"><img src="shots/ho-sst-hidden.jpg" alt="An interactive handout page on somatostatin analogs with key terms and answers hidden" style="object-fit:contain;object-position:center top"></div><p class="cap">Online, key terms and answers start hidden. Tap to reveal.</p></div>
+    <div><div class="shot" style="background:var(--paper);border:0;box-shadow:none"><img src="shots/ho-sst-revealed.jpg" alt="The same page revealed: the lecture slide, a diagram drawn from it, past-paper questions with answers, and a Netflix-based learning box on House M.D." style="object-fit:contain;object-position:center top"></div><p class="cap">Revealed: the slide, a diagram from it, past-paper questions, and at the foot, a Netflix-based learning case.</p></div>
+    <div><div class="shot" style="background:var(--paper);border:0;box-shadow:none"><img src="shots/ho-summary.jpg" alt="A summary page with Quiz and Think questions, revealed" style="object-fit:contain;object-position:center top"></div><p class="cap">Summary pages end with Quiz and Think questions.</p></div>
+  </div>
+  <p style="font-size:26px">Some pages also mark <b>[USMLE]</b> board-exam angles, <b>x.)</b> common misconceptions and <b>m.)</b> mnemonics.</p>
+  <p class="small">GI hormones: 20 topics, 48 past-paper items, 347 things to reveal. One of 19 GI lectures made this way, also as a GoodNotes PDF.</p>
+  <aside class="notes">SAY: "This is Handout ProMax. Each lecture becomes pages you test yourself on, instead of re-reading. Key terms start hidden." Then: "Tap, and you get the slide, a diagram drawn from it, the past-paper questions on it, and at the bottom, a medical drama episode that shows the same case. We call that Netflix-based learning." Then: "Summary pages end with quiz and think questions. Some pages also flag USMLE angles, common misconceptions and mnemonics."</aside>
+</section>
+
+<!-- 7 AC-based learning -->
+<section class="s" data-t="20" data-title="AC-based learning">
+  <h2 style="font-size:58px">AC-based learning: every past-paper question, tied to the concept it tests.</h2>
+  <div class="row" style="gap:56px;flex:1;min-height:0">
+    <div style="flex:0 0 340px;min-height:0;display:flex;flex-direction:column"><div class="shot" style="height:498px;flex:none;background:#fff"><img src="shots/ns-ac-contents.jpg" alt="First page of the NS I AC-based learning handout: 121 concepts, 529 questions, and a contents table of 15 sections" style="object-fit:contain;object-position:center top"></div><p class="cap">Page 1 of 229: the contents.</p></div>
+    <div class="grow" style="min-height:0;display:flex;flex-direction:column;gap:16px">
+      <div class="row" style="gap:20px">
+        <div style="flex:1;min-width:0"><div class="shot" style="aspect-ratio:1080/962"><img src="shots/ns-ac-p3.jpg" alt="Page 3 of the handout: concept N-C1, Origin and components of nervous tissue, with three fill-in blanks, a Nissl-stained slide, and its two past-paper quiz questions"></div><p class="cap">Page 3: a concept with fill-in blanks, then its past-paper questions.</p></div>
+        <div style="flex:1;min-width:0"><div class="shot" style="aspect-ratio:1080/865"><img src="shots/ns-ac-p217.jpg" alt="Page 217 of the handout: each concept explained again in Thai, section by section"></div><p class="cap">Page 217: every concept explained again in Thai.</p></div>
+      </div>
+      <div style="display:flex;gap:20px;align-items:flex-end"><div class="shot" style="width:460px;flex:none;aspect-ratio:820/470"><img src="shots/ns-deck-meet-crop.jpg" alt="The same handout open in GoodNotes during a live peer-tutoring session"></div><p class="cap" style="margin:0">The same file, taught live in a peer-tutoring session.</p></div>
+    </div>
+    <div style="flex:0 0 440px;display:flex;flex-direction:column;gap:30px">
+      <div class="stats" style="gap:48px"><div class="stat"><b>121</b><span>concepts</span></div><div class="stat"><b>529</b><span>questions</span></div></div>
+      <p class="small" style="margin-top:-14px">Nervous System I, one course.</p>
+      <ul class="plain">
+        <li>Past-paper questions sorted under the concept they test</li>
+        <li>Answer keys checked against each other, with conflicts flagged</li>
+        <li>Taught live in our peer-tutoring sessions</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">SAY: "AC-based learning. We take years of past-paper questions and sort each one under the concept it tests. For one course, that's a hundred and twenty-one concepts and five hundred and twenty-nine questions, in fifteen sections." Then: "Inside, every concept has blanks to fill in, then the real past-paper questions on it. At the back, every concept is explained again in Thai." Then: "Our tutors teach live from it."
+Say what AC stands for in your own words the first time.</aside>
+</section>
+
+<!-- Traction (our YouTube channel) -->
+<section class="s" data-t="20" data-title="Traction">
+  <p style="margin:0 0 -24px;font:600 26px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--red)">Our YouTube Channel</p>
+  <h2>We shipped it to our own class first.</h2>
+  <div class="row" style="gap:56px;flex:1;min-height:0">
+    <div style="flex:0 0 640px;display:flex;flex-direction:column;gap:30px">
+      <div class="stats" style="gap:56px"><div class="stat"><b>4,038</b><span>views of our peer-tutoring videos</span></div><div class="stat"><b>355</b><span>hours watched</span></div></div>
+      <p class="small">3 Nov to 13 Dec 2026, through the exam period, on the Academic MDCU82 channel.</p>
+      <div class="row" style="gap:28px;align-items:center"><div class="qr" data-qr="https://www.youtube.com/channel/UC1qJdu73bCp9QknF59pv4Ug" style="width:220px"></div><p style="font-size:24px;color:var(--ink2)">Scan to watch<br>the channel</p></div>
+    </div>
+    <div class="grow" style="min-height:0;position:relative"><div class="shot" style="position:absolute;top:0;right:0;width:88%;aspect-ratio:1180/620;background:#0f0f0f;border-color:#222"><img src="shots/yt-stats-crop.jpg" alt="YouTube Studio for Academic MDCU82, 3 Nov to 13 Dec: 4,038 views, 354.8 watch hours, top video CVS I episode 1 with 500 views"></div><div class="shot" style="position:absolute;left:0;bottom:0;width:60%;aspect-ratio:1400/665;background:#0f0f0f;border-color:#222;box-shadow:0 24px 60px -20px rgba(24,32,44,.55)"><img src="shots/yt-channel-crop.jpg" alt="The Academic MDCU82 channel page: 118 followers, 23 videos, with NS I and CVS I episodes"></div></div>
+  </div>
+  <aside class="notes">SAY: "We didn't start with a pitch. We shipped to our own class first." "Our peer-tutoring videos passed four thousand views during the exam period. Scan the code if you want to see them." Point at the channel page: "This is the channel: 23 videos so far, and 118 classmates following it."</aside>
+</section>
+
+
+<!-- Fact-checked videos -->
+
+
+<!-- 9 Transcription -->
+<section class="s" data-t="15" data-title="AI transcription">
+  <h2 style="font-size:58px">Lecture recordings, transcribed in the player our class already uses.</h2>
+  <div class="row" style="gap:28px;flex:1;min-height:0">
+    <div style="flex:0 0 960px;display:flex;flex-direction:column"><div class="shot" style="height:534px"><img src="shots/tx-transcript.jpg" alt="The class lecture player with the Cardiac Cycle recording beside its AI transcript, with headings and timestamp chips that jump the video"></div><p class="cap">The transcript sits beside the video. Each ▷ timestamp jumps to that moment.</p></div>
+    <div class="grow" style="display:flex;flex-direction:column;gap:16px;min-width:0">
+      <div class="row" style="gap:20px">
+        <div style="flex:1;min-width:0"><div class="shot" style="aspect-ratio:1459/812"><img src="shots/tx-notice.jpg" alt="A notice before the transcript opens: AI-generated content, AI can make mistakes, verify before relying on it" style="object-position:center"></div><p class="cap">It opens with a warning: AI can make mistakes.</p></div>
+        <div style="flex:1;min-width:0"><div class="shot" style="aspect-ratio:1459/812"><img src="shots/tx-fullscreen.jpg" alt="Full-screen transcript with an outline and a lecture map flowchart"></div><p class="cap">An outline and a lecture map for the whole hour.</p></div>
+      </div>
+      <div><div class="shot" style="aspect-ratio:1158/720;max-height:420px"><img src="shots/flick-quiz.jpg" alt="Quiz from the lecture, question 2 of 7: the wrong pick C is marked red, the right answer E green, with Not quite, the answer is E, and a Watch this part (3:24) link" style="object-fit:contain"></div><p class="cap">A quiz from the lecture. A wrong pick shows the answer and the minute to rewatch.</p></div>
+    </div>
+  </div>
+  <aside class="notes">SAY: "And for recorded lectures, we built AI transcription into the player our class already uses. The transcript sits beside the video, and every timestamp jumps to the moment it was taught." Then: "It always opens with a warning that AI can make mistakes." Then: "And you get a map of the whole lecture." Then: "Then a quiz from the lecture. Get one wrong and it shows the answer and the exact minute to rewatch."
+CHECK the wording on stage: say "we built" only for the parts you built (your FlickPlayer changes: the transcript beside the video, the AI quiz card, jumping to a timestamp). The quiz screenshot is the earlier tab version from your pull request; the merged version shows it as a card above the timer.</aside>
+</section>
+
+<section class="s" data-t="15" data-title="Fact-checked videos">
+  <h2 style="font-size:58px">Every tutoring video gets chapters and timestamps, and every correction is pinned to the minute.</h2>
+  <div><div class="shot" style="width:1380px;aspect-ratio:1170/290"><img src="shots/yt-corrections.jpg" alt="Description of NS I episode 2, Physiology of the nervous system, listing 5 corrections, each with its timestamp"></div><p class="cap">NS I episode 2: five corrections, each at the minute it happened.</p></div>
+  <div class="row" style="gap:36px;align-items:flex-start">
+    <div style="flex:0 0 500px"><div class="shot" style="aspect-ratio:1345/340"><img src="shots/yt-chapters.jpg" alt="YouTube chapters on CVS I episode 4, Labs and Regulations of CVS: 0:00, 0:58, 2:04, 3:25 and 4:16, each with its own title and thumbnail"></div><p class="cap">Chapters on CVS I episode 4: more than 60 across 2 hours 15 minutes.</p></div>
+    <div style="flex:0 0 470px"><div class="shot" style="aspect-ratio:2808/1341;border-color:#222"><img src="shots/yt-insights-nov.jpg" alt="Channel insights for Academic MDCU82, November 2026: about 4 thousand views, 330.4 hours watched, 56 new followers, 118 followers in all"></div><p class="cap">November on our channel: 4 thousand views, 330 hours watched, 56 new followers.</p></div>
+    <div style="flex:1;min-width:0"><div class="shot" style="aspect-ratio:1169/376;border-color:#222;background:#0f0f0f"><img src="shots/yt-comment.jpg" alt="A viewer comment on CVS I episode 1, hearted by the channel: please make good clips like this more often"></div><p class="cap">A viewer on CVS I episode 1 (503 views): "Please keep making clips like this."</p></div>
+  </div>
+  <aside class="notes">SAY: "Our tutors are students, and students make mistakes too. So every video is checked after it goes up, and each correction is pinned in the description at the exact minute. This one had five." Point at the chapters: "And every video is split into chapters with timestamps. This two-hour lab review has more than sixty, so you jump straight to the topic you need." Point at the insights: "In November alone, the channel had about four thousand views and three hundred and thirty hours watched. And students ask for more, like this comment on our first cardio video."</aside>
+</section>
+
+<!-- 10 Bridge -->
+<section class="s dark" data-t="14" data-title="The stress test">
+  <h2>Medicine is the stress test for learning.</h2>
+  <p class="lead">Medical schools teach to global standards set by the WFME. There is a huge amount to learn, and a wrong fact can reach a patient.</p>
+  <p class="lead" style="color:#eef1f5">What you've seen so far is not what we're pitching today.</p>
+  <p class="punch" style="font-size:54px">Today we're bringing you a real product that lets anyone make work like this. Three things, in fact.</p>
+  <aside class="notes">SAY: "This works in any field, but medicine is the stress test. We learn to global standards, there's a huge amount of it, and a wrong fact can reach a patient."
+Then: "What you've seen so far is not what we're pitching today."
+Then: "Today we're bringing you a real product, not an idea, that lets anyone make work like this. Three things, in fact."
+One press to the next slide.</aside>
+</section>
+
+<!-- Three pillars of every course -->
+<section class="s dark" data-t="10" data-title="Three pillars" style="gap:28px">
+  <h2>Every course stands on the same three pillars.</h2>
+  <div class="pl" role="img" aria-label="A temple with three pillars: 1 lecture handout, 2 recorded lecture, 3 summary notes">
+    <div class="pl-ped"></div>
+    <div class="pl-ent">Every class · every course</div>
+    <div class="pl-row"><div class="pl-col"><div class="pl-cap"></div><div class="pl-cap"></div><div class="pl-shaft"><b>1</b></div><div class="pl-base"></div></div><div class="pl-col"><div class="pl-cap"></div><div class="pl-cap"></div><div class="pl-shaft"><b>2</b></div><div class="pl-base"></div></div><div class="pl-col"><div class="pl-cap"></div><div class="pl-cap"></div><div class="pl-shaft"><b>3</b></div><div class="pl-base"></div></div></div>
+    <div class="pl-st"></div><div class="pl-st"></div>
+    <div class="pl-labs">
+      <div><h3>Lecture handout</h3><p>The slides from class</p></div>
+      <div><h3>Recorded lecture</h3><p>Hours of video for each class</p></div>
+      <div><h3>Summary notes</h3><p>Made by students before the exam</p></div>
+    </div>
+  </div>
+  <aside class="notes">SAY: "Almost every class, in every course, has three things in common. One, the lecture handout. Two, the recorded lecture. Three, the summary notes students make before the exam." Point at each pillar as you name it. One press to the next slide.</aside>
+</section>
+
+<!-- 10b Three things (rule of three, after the 2007 iPhone launch) -->
+<section class="s dark one" data-t="5" data-title="One: a handout">
+  <div class="pills"><span class="on">Handout</span><span>Lecture</span><span>Summary Note</span></div>
+  <h1>A handout that tests you.</h1>
+  <p class="sub">From the lecture slides.</p>
+  <aside class="notes">SAY, slowly, then stop: "The first one: a handout that tests you." One press to the next.</aside>
+</section>
+
+<section class="s dark one" data-t="5" data-title="Two: a lecture">
+  <div class="pills"><span>Handout</span><span class="on">Lecture</span><span>Summary Note</span></div>
+  <h1>A lecture you can skim.</h1>
+  <p class="sub">From the recorded video.</p>
+  <aside class="notes">SAY: "The second: a lecture you can skim." One press to the next.</aside>
+</section>
+
+<section class="s dark one" data-t="5" data-title="Three: a tutor">
+  <div class="pills"><span>Handout</span><span>Lecture</span><span class="on">Summary Note</span></div>
+  <h1>A tutor that shows its sources.</h1>
+  <p class="sub">From summary notes and past papers.</p>
+  <aside class="notes">SAY: "And the third: a tutor that shows its sources." One press to the next.</aside>
+</section>
+
+<section class="s dark one" data-t="8" data-title="One app">
+  <div class="pills"><span class="on">Handout</span><span class="on">Lecture</span><span class="on">Summary Note</span></div>
+  <p class="q">A handout. A lecture. A summary note.<br>A handout. A lecture. A summary note.</p>
+  <p class="q gold">These are not three tools. This is one app.</p>
+  <aside class="notes">SAY, with a beat between each: "A handout. A lecture. A summary note." Repeat it once. Then: "Are you getting it? These are not three tools. This is one app. And we call it…"
+Press → for the next slide: the desert intro plays and lands on the Knowsis cover. It closes by itself; → skips ahead.</aside>
+</section>
+
+<!-- 11 Cover -->
+<section class="s dark" data-t="12" data-title="Knowsis" data-intro style="justify-content:center;gap:52px">
+  <div class="mark" style="font-size:56px"><svg viewBox="36 21 88 88" aria-hidden="true" style="width:76px;height:76px;fill:#d9a441"><path d="M39,33.9 C52,32.4 64,35 73.2,40.2 C66.2,44.6 63,49.8 63,56 C63,63.6 66.6,70.6 73,76 L73,82.9 C65,78.4 52,76.3 39,76.9 Z M121,33.9 C108,32.4 96,35 86.8,40.2 C93.8,44.6 97,49.8 97,56 C97,63.6 93.4,70.6 87,76 L87,82.9 C95,78.4 108,76.3 121,76.9 Z M80,37.6 C80.6,48 83.4,54.4 92.6,55.6 C83.4,56.8 80.6,63 80,72.6 C79.4,63 76.6,56.8 67.4,55.6 C76.6,54.4 79.4,48 80,37.6 Z M54.6,88.3 Q80,92.2 105.4,88.3 Q80,101.7 54.6,88.3 Z"/></svg>Knowsis™</div>
+  <h1>Study material<br>you can check.</h1>
+  <p class="lead" style="font-size:40px">Know + Oasis = Knowsis. Knowledge for all.</p>
+  <div class="foot"><span>Visionaries Pitching 2026 · Future of Learning</span><span>Team Rapid Chalo Breathing · Faculty of Medicine, Chulalongkorn University</span></div>
+  <aside class="notes">The intro plays as you arrive here from the previous slide (desert, book, a lively desert city, oasis, logo). Let it run, or press → to skip to the logo and → again to land here. I replays it.
+SAY: "Knowsis. Know, plus oasis. Study material you can check."</aside>
+</section>
+
+<!-- 11b The 2x2 -->
+<section class="s dark" data-t="12" data-title="Fast, or accurate">
+  <h2>Fast, or accurate. Until now, never both.</h2>
+  <div class="quad">
+    <div class="ax x"></div><div class="ax y"></div>
+    <span class="lab" style="left:calc(50% + 18px);top:0">Accurate</span>
+    <span class="lab" style="left:calc(50% + 18px);bottom:0">Inaccurate</span>
+    <span class="lab" style="left:0;top:calc(50% + 14px)">Slow to use</span>
+    <span class="lab" style="right:0;top:calc(50% + 14px)">Fast to use</span>
+    <div class="dot" style="left:23%;top:22%"><i></i>Textbooks, slides</div>
+    <div class="dot" style="left:27%;top:80%"><i></i>Notes in group chats</div>
+    <div class="dot" style="left:79%;top:76%"><i></i>AI chatbots</div>
+    <div class="dot k" style="left:77%;top:20%"><i></i>Knowsis</div>
+  </div>
+  <aside class="notes">SAY: "Here is how studying looks today. Textbooks and lecture slides are accurate, but they're slow. AI chatbots are fast, but they get things wrong. Notes in the group chat are neither." Point to the top right: "We want to be here. Fast, and accurate."</aside>
+</section>
+
+<!-- 12 What Knowsis is -->
+<section class="s" data-t="15" data-title="What Knowsis is">
+  <h2>One web app for all three parts, on the AI you already have.</h2>
+  <div class="row" style="gap:64px;flex:1">
+    <div style="flex:0 0 880px;position:relative;display:flex;flex-direction:column;gap:14px">
+      <div class="row" style="gap:20px;align-items:flex-end"><div class="bw" style="width:690px"><div class="bar"><i></i><i></i><i></i><span class="url">knowsis.vercel.app</span></div><div class="vp" style="flex:none;height:388px"><img src="shots/st-home.jpg" alt="Knowsis Studio home page: What do you want to make today? Three cards: Lecture Digested from a lecture video, Peer Tutoring Studio from handouts and past papers, Handout ProMax from a lecture PDF"></div></div>
+      <div class="phone" style="width:170px;flex:none"><img src="shots/st-phone.jpg" alt="The same home page on a phone"></div></div>
+      <p class="sim">The real home page, on a laptop and on a phone</p>
+    </div>
+    <div class="grow card" style="gap:16px">
+      <h3>Runs on</h3>
+      <ul class="plain" style="font-size:25px;gap:10px">
+        <li>Our pre-made decks: free, no AI needed</li>
+        <li>A ChatGPT Plus plan, $20 a month</li>
+        <li>An API key, such as a university's Google Vertex AI quota (Chula has one)</li>
+        <li>Models on your own laptop, fully offline</li>
+      </ul>
+      <div class="ph" style="font-size:21px;padding:12px 18px">[AI Passport 3.0: free developer API keys, sign-up opens 4 Jan 2027. Say it once you've checked students qualify]</div>
+    </div>
+  </div>
+  <aside class="notes">This is the real home page (live site), with the phone view beside it. Point at the three cards from right to left.
+SAY: "Knowsis is one web app for all three parts. Bring a lecture handout, and you get Handout ProMax. Bring a recorded lecture, and you get Lecture Digested. Bring summary notes, and you get a peer-tutoring deck. Our pre-made decks are free. To make your own, it works with a twenty-dollar ChatGPT Plus plan, an API key like the Google Vertex AI quota many universities have, including Chula, or models on your own laptop."
+CHECK BEFORE STAGE: Thailand Business News (6 Dec 2026) reports AiPASS 3.0 with Nvidia will give up to 50,000 free API keys to eligible developers, with registration opening 4 January 2027 and service from 1 February. It doesn't say who is eligible or whether students qualify. Say it only once you've checked eligibility on the official AiPASS page.</aside>
+</section>
+
+<!-- 13 Three gates -->
+<section class="s dark" data-t="12" data-title="Three gates">
+  <h2>Three checks stand between a model's answer and your class.</h2>
+  <div class="gates">
+    <div class="gate" style="border-color:#7d93b2"><span class="who">Code</span><h3>Every line cites its source</h3><p>Each bullet carries the slide, page or timestamp it came from, and code checks that the citation is real.</p></div>
+    <div class="gate" style="border-color:#c58a1a"><span class="who">A second model</span><h3>Checked blind, by another family</h3><p>The checker sees only the line and the slide it cites, not the writer's reasoning.</p></div>
+    <div class="gate" style="border-color:#4f9a74"><span class="who">You</span><h3>A person approves</h3><p>Export and publish stay locked until every high-severity flag has a decision, logged under the reviewer's name.</p></div>
+  </div>
+  <div class="flow"><span>Model writes</span><em>→</em><span>Cites</span><em>→</em><span>Checked blind</span><em>→</em><span>You approve</span><em>→</em><span class="sh">Shared</span></div>
+  <aside class="notes">SAY: "Our own workflow, built into the app as three checks. First, code: every line cites its slide." Then: "Second, a model from another company checks it blind." Then: "Third, you. Nothing goes out until a person signs off."</aside>
+</section>
+
+<!-- 14 Handout running (demo) -->
+<section class="s" data-t="20" data-title="1 · Handout, running" data-demo="run" data-dwell="7000,17000" style="gap:22px;padding-top:64px">
+  <div class="row" style="align-items:flex-end;justify-content:space-between"><h2 style="font-size:56px">1 · A lecture handout in. A checked, testable handout out.</h2><p class="sim">Simulated screen, sped up · <b>sample lecture</b></p></div>
+  <div class="mock win"></div>
+  <div class="ev"><b>WHY IT WORKS</b><span>Testing yourself beats re-reading: <em>g = 0.51</em> · Adesope 2017</span><span>Residents who were tested remembered <em>39% vs 26%</em> six months later · Larsen 2009</span></div>
+  <aside class="notes">SAY: "Feature one, the lecture handout. It numbers the slides, plans topics in the lecturer's order, pulls the past-paper questions for this lecture, writes the pages, and then a second model checks every claim."
+It starts and runs by itself after a few seconds. Press → only to move to the next slide. Point at the strip: "Testing yourself beats re-reading. Residents who were tested remembered half as much again six months later."</aside>
+</section>
+
+<!-- 15 Result -->
+<section class="s" data-t="20" data-title="1 · Handout, result" data-demo="result" style="gap:26px;padding-top:64px">
+  <h2 style="font-size:56px">It doesn't say the handout is right. It says which lines need a person.</h2>
+  <div class="row" style="flex:1;gap:48px;min-height:0">
+    <div style="flex:0 0 760px;display:flex;flex-direction:column;gap:22px">
+      <div class="card" style="gap:18px">
+        <span class="small" style="font-family:var(--fm)">FACT-CHECK · SAMPLE LECTURE</span>
+        <p style="font-size:32px;color:var(--ink);line-height:1.35"><b>18 claims</b> checked blind by Gemini 4 Carbon: <b style="color:var(--ok)">16 supported</b>, <b style="color:var(--bad)">1 contradicted</b>, <b style="color:var(--warn)">1 unsupported or uncertain</b>.</p>
+        <div class="segs" id="segs" style="gap:6px"></div>
+        <p style="font-size:26px">2 flags, 2 still to review (1 high). Export is locked.</p>
+      </div>
+      <p class="sim">Counts from the sample run in the recorded demo, not an accuracy score.</p>
+    </div>
+    <div class="grow" style="min-height:0"><div class="shot" style="height:560px"><img src="shots/out-gi-hormones-tape.jpg" alt="A finished GI hormones handout page with lecture slides above cited bullets and blank tape targets"></div></div>
+  </div>
+  <div class="ev"><b>ON EVERY PAGE</b><span>Blanks you fill in: <em>d = 0.40</em> · Bertsch 2007</span><span>Misconception notes: <em>g = 0.41</em> · Schroeder &amp; Kucera 2022</span><span>Flowcharts: <em>g = 0.43</em> · Schroeder 2018</span></div>
+  <aside class="notes">SAY: read the fact-check line. Then: "It doesn't say the handout is right. It says which lines need a person." Point at the strip: "And every page is built on what research says helps: blanks you fill in yourself, notes that name the common misconception, and flowcharts."</aside>
+</section>
+
+<!-- 16 Real app: handout walk -->
+<section class="s" data-t="20" data-title="1 · In the real app" data-dwell="5000,5000,6000,7000,6000" style="gap:22px;padding-top:64px">
+  <h2 style="font-size:52px">Now you're the student. Heme metabolism, in the real app.</h2>
+  <div class="row walkrow">
+    <div class="bw"><div class="bar"><i></i><i></i><i></i><span class="url">knowsis.vercel.app · Handout ProMax™</span></div>
+      <div class="vp">
+        <img src="shots/st-run.jpg" alt="Handout ProMax running: writing topic 2 of 3, with the Stages list and the topic plan in the lecturer's order">
+        <img src="shots/st-done.jpg" data-step="1" alt="The finished job: 18 claims checked, 2 flags, with Review 2 flags as the next button">
+        <img class="pop" src="shots/st-page.jpg" data-step="2" alt="A handout page: two lecture slides, cited bullets, and an AC-based learning question with the answer printed upside down">
+        <img class="pop" src="shots/st-flag.jpg" data-step="3" alt="A high-severity flag: Lead inhibits ALA synthase is contradicted by slide 4; suggested fix Lead inhibits ALA dehydratase, with Approve fix, Edit and Reject flag">
+        <img src="shots/st-gate.jpg" data-step="4" alt="The review page after the high flag was decided: Exports, Print to PDF and Publish are enabled">
+      </div></div>
+    <ol class="walk">
+      <li data-cur="0"><b>It writes</b> in the lecturer's order, one topic at a time, every line citing its slide.</li>
+      <li data-cur="1"><b>Done.</b> A second model checked 18 claims and flagged 2 for you.</li>
+      <li data-cur="2"><b>Your page:</b> the slides, cited bullets, blanks, and an exam-style question. Look at the second line under Lead.</li>
+      <li data-cur="3"><b>Caught.</b> Slide 4 says ALA synthase is the rate-limiting step. Lead inhibits ALA dehydratase. One tap approves the fix.</li>
+      <li data-cur="4"><b>Decided.</b> With the high flag settled, Exports and Publish unlock, logged under your name.</li>
+    </ol>
+  </div>
+  <p class="sim">Real Knowsis screens, 12–13 Dec 2026 · <b>sample lecture with recorded model replies</b></p>
+  <aside class="notes">Real screens from the live site. The screens move on by themselves every 5 to 7 seconds, and the list on the right follows. Press → only to move to the next slide.
+SAY: "Now you're the student. It's heme metabolism tonight." → "It's done, and it's flagged two lines." → "Here's your page. Look at this line: lead inhibits ALA synthase." → "That's wrong, and the checker caught it against the lecturer's own slide. I approve the fix." → "Only now can it be exported or published, and my name is on the decision."
+This replaces the simulated review screen, which is now in the appendix.</aside>
+</section>
+
+<!-- 17 Lecture (demo) -->
+<section class="s" data-t="20" data-title="2 · Recorded lecture" data-demo="lecture" data-dwell="6000,10000,9000" style="gap:22px;padding-top:64px">
+  <div class="row" style="align-items:flex-end;justify-content:space-between"><h2 style="font-size:56px">2 · A lecture link becomes chapters and a quiz.</h2><p class="sim">Simulated screen · <b>real title and length, sample transcript</b></p></div>
+  <div class="mock win"></div>
+  <div class="ev"><b>WHY IT WORKS</b><span>Captions help understanding, across 100+ studies · Gernsbacher 2015</span><span>A quiz after watching: practice testing, <em>g = 0.61</em> · Adesope 2017</span></div>
+  <aside class="notes">SAY: "Feature two, the recorded lecture. A link becomes a transcript, chapters and a quiz, and each one jumps to the moment it was taught."
+It starts by itself, then the quiz comes up on its own: point at answer B and the jump to 10:00. Press → only to move to the next slide.</aside>
+</section>
+
+<!-- 18 Tutor fact-check (demo) -->
+<section class="s" data-t="20" data-title="3 · Summary notes and tutoring" data-demo="tutor" data-dwell="7000,9000" style="gap:22px;padding-top:64px">
+  <div class="row" style="align-items:flex-end;justify-content:space-between"><h2 style="font-size:56px">3 · Summary notes become a tutoring deck. Then the tutor gets checked too.</h2></div>
+  <div class="mock win"></div>
+  <div class="ev"><b>WHY IT WORKS</b><span>Peer teaching does as well as faculty teaching · Yu 2011, systematic review</span><span>Correcting a misconception directly: <em>g = 0.41</em> · Schroeder &amp; Kucera 2022</span></div>
+  <aside class="notes">SAY: "Feature three, summary notes. Knowsis turns them and the past papers into a student deck and a tutor deck. Then the same check turns on the tutor: what was said in the recording is checked against the handout."
+The fix is approved and pinned by itself after a few seconds: "The correction goes into the video description at 15:05. That's exactly what we've been doing by hand." (Simulated screen.)</aside>
+</section>
+
+<!-- 18b Real app: lecture and tutoring walk -->
+<section class="s" data-t="20" data-title="2 · 3 · In the real app" data-dwell="6000,5000,6000,5000,6000" style="gap:22px;padding-top:64px">
+  <h2 style="font-size:52px">The recorded lecture, and the night before the exam.</h2>
+  <div class="row walkrow">
+    <div class="bw"><div class="bar"><i></i><i></i><i></i><span class="url">Knowsis · Lecture Digested™ and Peer Tutoring Studio</span></div>
+      <div class="vp">
+        <img src="shots/st-lecture.jpg" alt="Lecture Digested: CVS EP.1, 1:38:11, Thai with English terms, the video beside a transcript with one flagged moment at 15:05">
+        <img class="pop" src="shots/st-quiz.jpg" data-step="1" style="height:70%;top:15%" alt="Quiz: Which change raises the threshold potential? Hypercalcemia is correct; taught at 15:05, and the answer jumps the video to that moment">
+        <img src="shots/st-student.jpg" data-step="2" alt="Student deck card: The first step, with blanks to reveal and the lecturer's slide beside them">
+        <img src="shots/st-tutor.jpg" data-step="3" alt="Tutor deck: the same card with key points, what to say, and tutor notes beyond the slide">
+        <img src="shots/st-case-qr.jpg" data-step="4" alt="Case presentation: Acute limb ischemia, a question for the class and a QR code to answer from a phone">
+      </div></div>
+    <ol class="walk">
+      <li data-cur="0"><b>A 1:38:11 lecture</b> in Thai, transcribed with the English terms kept. One moment is flagged at 15:05.</li>
+      <li data-cur="1"><b>The quiz</b> answer jumps the video to the moment it was taught.</li>
+      <li data-cur="2"><b>Your summary notes</b> become a student deck: blanks to reveal, the lecturer's slide beside them.</li>
+      <li data-cur="3"><b>Your tutor</b> gets the same card, with what to say and notes beyond the slide.</li>
+      <li data-cur="4"><b>In class,</b> everyone scans in and answers from their own phone.</li>
+    </ol>
+  </div>
+  <p class="sim">Real Knowsis screens, 12–13 Dec 2026 · <b>recorded model replies; deck cards are previews</b></p>
+  <aside class="notes">Real screens from the live site. The screens move on by themselves every few seconds. Press → only to move to the next slide.
+SAY: "Here's the same thing with a recorded lecture: an hour and a half in Thai, with the English terms kept." → "Every quiz answer takes you back to the moment it was taught." → "The night before the exam, your notes become a deck you can test yourself on." → "Your tutor sees the same card, with what to say." → "And in the session, the whole class answers from their phones."
+If asked: the Library keeps every job and what still needs review; a paused job keeps its finished stages (see the appendix).</aside>
+</section>
+
+<!-- 19 Ask -->
+<section class="s dark one" data-t="8" data-title="Recap">
+  <div class="pills"><span class="on">Handout</span><span class="on">Lecture</span><span class="on">Summary Note</span></div>
+  <h1>One app. Every line cited.</h1>
+  <p class="sub">A handout that tests you. A lecture you can skim. A tutor that shows its sources.</p>
+  <aside class="notes">SAY: "So: a handout that tests you, a lecture you can skim, a tutor that shows its sources. One app, and every line is cited." One press to the ask.</aside>
+</section>
+
+<section class="s dark" data-t="20" data-title="Why 30,000 baht">
+  <div class="row" style="flex:1;gap:80px;align-items:center">
+    <div class="grow" style="display:flex;flex-direction:column;gap:40px">
+      <h2 style="font-size:60px">30,000 baht means no MDCU student has to pay for AI to study this way.</h2>
+      <div class="budget"><p style="font:500 22px var(--fm);color:#8b97a8;letter-spacing:.04em">WHAT IT PAYS FOR · ESTIMATES FROM LIST PRICES, 14 DEC 2026</p>
+        <p><b>22,000 ฿</b>Shared AI access: sign in with a Docchula account, no key needed, monthly cap</p>
+        <p><b>5,000 ฿</b>An accuracy scorecard on real MDCU lectures</p>
+        <p><b>3,000 ฿</b>Hosting, about 4 months</p></div>
+      <p class="lead">We'll publish every baht in a public spend log.</p>
+    </div>
+  </div>
+  <aside class="notes">SAY: "Why thirty thousand baht? Most of it pays the AI bill, so any MDCU student can sign in with their Docchula account and make a checked handout without paying for a model. Five thousand measures how accurate it is on real lectures, and the rest keeps it online. We'll publish every baht."
+22,000 baht is about $646: roughly 160 to 320 handouts, or about 1,600 lecture digests (estimates).</aside>
+</section>
+
+<!-- 20 BBL and MIT -->
+<section class="s" data-t="20" data-title="What Bangkok Bank and MIT get">
+  <h2>What Bangkok Bank and MIT get from this</h2>
+  <div class="row" style="gap:40px;flex:1">
+    <div class="grow card"><h3>Bangkok Bank</h3><ul class="plain" style="font-size:26px">
+      <li>A prize that lands in every MDCU student's study night, not in a slide deck</li>
+      <li>A spend log you can audit, baht by baht</li>
+      <li>Thai student talent, building tools for Thai education that any school can use</li></ul></div>
+    <div class="grow card"><h3>MIT</h3><ul class="plain" style="font-size:26px">
+      <li>A working answer to how students should use AI: evidence and a human signature on every line</li>
+      <li>Every approved, edited or rejected flag is labelled data on where AI goes wrong (with consent)</li>
+      <li>Model-agnostic, down to models on a laptop: built for a Thai medical school, usable by any school</li></ul></div>
+  </div>
+  <aside class="notes">SAY: "For Bangkok Bank, the prize reaches every MDCU student's study night, and you can audit every baht. For MIT, it's a working answer to how students should use AI: every line with its evidence and a person's signature. And every flag a person decides is data on where AI goes wrong."
+Don't state either partner's intentions as fact. Background (public record): Bangkok Bank and Chula's LGO signed an MOU on education in Nov 2025.</aside>
+</section>
+
+<!-- 21 Q&A -->
+<section class="s dark" data-t="0" data-title="Q&amp;A">
+  <div class="row" style="flex:1;gap:80px;align-items:center">
+    <div class="grow" style="display:flex;flex-direction:column;gap:36px">
+      <div class="vision">
+        <p>Effort alone makes good work.</p>
+        <p>AI alone makes slop.</p>
+        <p class="gold">Effort, with AI as a tool, makes a masterpiece.</p>
+      </div>
+      <h2 style="font-size:64px">Thank you. Questions?</h2>
+      <p class="lead">Try it at our booth, and vote for Knowsis. <span class="ph" style="padding:2px 12px;font-size:28px">[Booth number]</span></p>
+    </div>
+    <div style="flex:0 0 400px;text-align:center"><div class="qr" data-qr="https://knowsis.vercel.app" style="width:400px"></div><p class="qrt">knowsis.vercel.app</p></div>
+  </div>
+  <aside class="notes">SAY the three lines slowly, then: "Thank you. We're happy to take questions."
+EVENT PAGE (MIT Media Lab, read 14 Dec): pitches run 16-17 Dec, no times posted; 7 minutes plus 3 minutes of live Q&amp;A, Thai or English. Judges weigh Vision 30%, Innovation 25%, Impact 20%, Use of AI 15%, Communication 10%. The page posts no booth rules.
+IF ASKED "How can a medical student code?": tell your own story in about 30 seconds: how you started, what you built first, and how you use coding agents now. Be straight about how much AI wrote.
+Other answers (accuracy, both models wrong, why not just ChatGPT, data, after the prize, other schools) are in the pitch note and on the "If asked" appendix slide (End key).</aside>
+</section>
+
+<!-- Appendix: references -->
+<section class="s" data-t="0" data-title="References" data-appendix>
+  <h2 style="font-size:54px">References</h2>
+  <ul class="plain refs">
+    <li>Adesope OO, Trevisan DA, Sundararajan N. Rethinking the use of tests: a meta-analysis of practice testing. Review of Educational Research. 2017;87(3):659–701.</li>
+    <li>Alpizar D, Adesope OO, Wong RM. A meta-analysis of signaling principle in multimedia learning environments. ETR&amp;D. 2020;68:2095–2119.</li>
+    <li>Bastani H, et al. Generative AI without guardrails can harm learning: evidence from high school mathematics. PNAS. 2025;122(26):e2422633122.</li>
+    <li>Bertsch S, Pesta BJ, Wiscott R, McDaniel MA. The generation effect: a meta-analytic review. Memory &amp; Cognition. 2007;35(2):201–210.</li>
+    <li>Bhattacharyya M, Miller VM, Bhattacharyya D, Miller LE. High rates of fabricated and inaccurate references in ChatGPT-generated medical content. Cureus. 2023;15(5):e39238.</li>
+    <li>Digital Education Council. Global AI Student Survey 2024 (3,839 students, 16 countries).</li>
+    <li>Gernsbacher MA. Video captions benefit everyone. Policy Insights from the Behavioral and Brain Sciences. 2015;2(1):195–202.</li>
+    <li>HEPI. Student Generative AI Survey 2026. Higher Education Policy Institute.</li>
+    <li>Larsen DP, Butler AC, Roediger HL. Repeated testing improves long-term retention relative to repeated study: a randomised controlled trial. Medical Education. 2009;43(12):1174–1181.</li>
+    <li>Schroeder NL, Nesbit JC, Anguiano CJ, Adesope OO. Studying and constructing concept maps: a meta-analysis. Educational Psychology Review. 2018;30:431–455.</li>
+    <li>Schroeder NL, Kucera AC. Refutation text facilitates learning: a meta-analysis of between-subjects experiments. Educational Psychology Review. 2022;34:957–987.</li>
+    <li>Yu TC, Wilson NC, Singh PP, et al. Medical students-as-teachers: a systematic review of peer-assisted teaching during medical school. Advances in Medical Education and Practice. 2011;2:157–172.</li>
+    <li>AI Ready ASEAN survey of Thai students, as reported by The Nation, February 2026.</li>
+  </ul>
+  <aside class="notes">Appendix. Every figure on the issue slides and the "why it works" strips comes from here.</aside>
+</section>
+
+<!-- Appendix A -->
+<section class="s" data-t="0" data-title="If asked" data-appendix>
+  <h2 style="font-size:54px">If asked</h2>
+  <div class="qa">
+    <div class="card"><h3>Does it work on a Mac?</h3><p>Yes. The Knowsis App is a .dmg for Apple silicon, opened from Chrome, Edge or Firefox. Safari can't reach the App.</p></div>
+    <div class="card"><h3>Can I use my subscription?</h3><p>ChatGPT Plus or Pro, through the Knowsis App's official sign-in. Claude and Gemini plans can't be used inside another app, so the Skill Pack runs the same pipelines inside their own tools.</p></div>
+    <div class="card"><h3>Where does my lecture go?</h3><p>With your own key, only to the provider you chose. Lectures, handouts and jobs stay in your browser. On the Fully local preset nothing leaves the computer.</p></div>
+    <div class="card"><h3>What stops a wrong handout being published?</h3><p>Publish and export open only when every high flag has a decision, logged under the reviewer's name.</p></div>
+  </div>
+  <aside class="notes">Appendix. Not part of the 7 minutes. Open it with End, or G for the slide list.</aside>
+</section>
+
+<!-- Appendix: more of the real app -->
+<section class="s" data-t="0" data-title="More of the real app" data-appendix>
+  <h2 style="font-size:54px">More of the real app, if a judge asks</h2>
+  <div class="row" style="flex:1;gap:56px;min-height:0;align-items:flex-start">
+    <div class="bw" style="flex:0 0 960px"><div class="bar"><i></i><i></i><i></i><span class="url">knowsis.vercel.app · Library</span></div><div class="vp" style="flex:none;height:540px"><img src="shots/st-library.jpg" alt="The Library: every handout, deck, lecture, case and spot test in this browser, with how many stages are done and how many flags are reviewed"></div></div>
+    <ul class="plain" style="font-size:26px;gap:14px">
+      <li><b>One Library.</b> Every job stays in your browser, with what still needs a person's review.</li>
+      <li><b>Pause is safe.</b> A paused job keeps every finished stage.</li>
+      <li><b>A whole course at once.</b> Add 10 to 20 lecture PDFs as one batch.</li>
+      <li><b>Exports.</b> Print-ready PDF, an Anki deck, a question-bank sheet, or the job file.</li>
+      <li><b>On a phone.</b> The Studio works at phone width.</li>
+      <li><b>At the booth.</b> A judge code runs every role on Knowsis's account.</li>
+    </ul>
+  </div>
+  <p class="sim">Real screen from the live site, 12–13 Dec 2026</p>
+  <aside class="notes">Appendix. Features from the Knowsis pitch draft, with the real Library screen. Check each before saying it on stage.</aside>
+</section>
+
+<!-- Appendix: how it works -->
+<section class="s" data-t="0" data-title="How it works" data-appendix>
+  <div class="row" style="flex:1;gap:56px;min-height:0">
+    <div style="flex:0 0 760px;display:flex;flex-direction:column;gap:26px">
+      <h2 style="font-size:54px">Models only write data. Code checks it, and a person releases it.</h2>
+      <ul class="plain" style="font-size:26px">
+        <li><b>Roles, not models.</b> A pipeline asks for a writer, a verifier or a transcriber. The preset picks the model.</li>
+        <li><b>Data, not pages.</b> Every answer must fit a fixed schema. Fixed templates draw the pages.</li>
+        <li><b>A second family checks.</b> Each claim goes, with only its cited page, to a model from another company.</li>
+        <li><b>A person signs off.</b> Export stays locked until every high flag is decided.</li></ul>
+      <p class="small">Vue 3 and TypeScript in the browser. No Knowsis server holds lecture files. Python only in the optional Companion, for Whisper.</p>
+    </div>
+    <div class="grow" style="min-width:0;min-height:0"><svg viewBox='0 0 760 664' class='dia' role='img' aria-label='Knowsis architecture'><defs><marker id='aa' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='var(--rule2)'/></marker></defs><rect x='40' y='16' width='414' height='40' rx='8' fill='var(--paper)' stroke='var(--rule2)'/><text x='247.0' y='40' font-size='13' font-weight='400' fill='var(--ink)' text-anchor='middle'>Your lecture PDF, video link and past papers</text><rect x='24' y='72' width='446' height='520' rx='10' fill='none' stroke='var(--rule2)' stroke-dasharray='5 4'/><text x='40' y='96' font-size='13' font-weight='600' fill='var(--ink)' text-anchor='start'>Knowsis Studio</text><text x='264' y='96' font-size='11.5' font-weight='400' fill='var(--ink2)' text-anchor='start'>runs in your browser</text><path d='M247.0 56V136' stroke='var(--rule2)' fill='none' marker-end='url(#aa)'/><path d='M247.0 208V228' stroke='var(--rule2)' fill='none' marker-end='url(#aa)'/><path d='M247.0 300V320' stroke='var(--rule2)' fill='none' marker-end='url(#aa)'/><path d='M247.0 392V412' stroke='var(--rule2)' fill='none' marker-end='url(#aa)'/><path d='M247.0 484V504' stroke='var(--rule2)' fill='none' marker-end='url(#aa)'/><path d='M247.0 576V612' stroke='var(--rule2)' fill='none' marker-end='url(#aa)'/><path d='M454 264H494' stroke='var(--rule2)' fill='none' marker-start='url(#aa)' marker-end='url(#aa)'/><rect x='40' y='136' width='414' height='72' rx='8' fill='var(--sheet)' stroke='var(--rule2)' stroke-width='1.25'/><text x='52' y='160' font-size='13' font-weight='600' fill='var(--ink)' text-anchor='start'>1  Pipeline runner</text><text x='52' y='180' font-size='11.5' font-weight='400' fill='var(--ink2)' text-anchor='start'>Runs the stages in order: numbering, plan, papers, pages.</text><text x='52' y='196' font-size='11.5' font-weight='400' fill='var(--ink2)' text-anchor='start'>Jobs are saved in your browser, not on a Knowsis server.</text><rect x='40' y='228' width='414' height='72' rx='8' fill='var(--sheet)' stroke='var(--rule2)' stroke-width='1.25'/><text x='52' y='252' font-size='13' font-weight='600' fill='var(--ink)' text-anchor='start'>2  Model gateway</text><text x='52' y='272' font-size='11.5' font-weight='400' fill='var(--ink2)' text-anchor='start'>Stages ask for a role: writer, verifier or transcriber.</text><text x='52' y='288' font-size='11.5' font-weight='400' fill='var(--ink2)' text-anchor='start'>The preset you pick decides which model fills each role.</text><rect x='40' y='320' width='414' height='72' rx='8' fill='var(--sheet)' stroke='var(--rule2)' stroke-width='1.25'/><text x='52' y='344' font-size='13' font-weight='600' fill='var(--ink)' text-anchor='start'>3  Schemas and engines</text><text x='52' y='364' font-size='11.5' font-weight='400' fill='var(--ink2)' text-anchor='start'>Model output must fit a fixed schema, or it is refused.</text><text x='52' y='380' font-size='11.5' font-weight='400' fill='var(--ink2)' text-anchor='start'>Fixed templates draw the pages. Models never write page code.</text><rect x='40' y='412' width='414' height='72' rx='8' fill='var(--sheet)' stroke='var(--rule2)' stroke-width='1.25'/><text x='52' y='436' font-size='13' font-weight='600' fill='var(--ink)' text-anchor='start'>4  Fact-check</text><text x='52' y='456' font-size='11.5' font-weight='400' fill='var(--ink2)' text-anchor='start'>Code checks that each claim cites a page that exists.</text><text x='52' y='472' font-size='11.5' font-weight='400' fill='var(--ink2)' text-anchor='start'>Another model family checks it, seeing only claim and page.</text><rect x='40' y='504' width='414' height='72' rx='8' fill='#e8eff7' stroke='var(--blue)' stroke-width='2'/><text x='52' y='528' font-size='13' font-weight='600' fill='var(--ink)' text-anchor='start'>5  Review gate</text><text x='52' y='548' font-size='11.5' font-weight='400' fill='var(--ink)' text-anchor='start'>A person approves, edits or rejects each flag.</text><text x='52' y='564' font-size='11.5' font-weight='400' fill='var(--ink)' text-anchor='start'>Export is locked while a high flag is open. All logged.</text><rect x='40' y='612' width='414' height='40' rx='8' fill='var(--paper)' stroke='var(--rule2)'/><text x='247.0' y='636' font-size='13' font-weight='400' fill='var(--ink)' text-anchor='middle'>GoodNotes PDF and study page</text><rect x='494' y='228' width='242' height='352' rx='10' fill='none' stroke='var(--rule2)' stroke-dasharray='5 4'/><text x='510' y='249' font-size='13' font-weight='600' fill='var(--ink)' text-anchor='start'>Model connections</text><rect x='510' y='260' width='210' height='56' rx='8' fill='var(--sheet)' stroke='var(--rule2)' stroke-width='1.25'/><text x='522' y='284' font-size='13' font-weight='600' fill='var(--ink)' text-anchor='start'>Cloud, with your key</text><text x='522' y='300' font-size='11.5' font-weight='400' fill='var(--ink2)' text-anchor='start'>Claude, Gemini, OpenAI</text><rect x='510' y='332' width='210' height='56' rx='8' fill='var(--sheet)' stroke='var(--rule2)' stroke-width='1.25'/><text x='522' y='356' font-size='13' font-weight='600' fill='var(--ink)' text-anchor='start'>ChatGPT plan</text><text x='522' y='372' font-size='11.5' font-weight='400' fill='var(--ink2)' text-anchor='start'>through the Knowsis App</text><rect x='510' y='404' width='210' height='72' rx='8' fill='var(--sheet)' stroke='var(--rule2)' stroke-width='1.25'/><text x='522' y='428' font-size='13' font-weight='600' fill='var(--ink)' text-anchor='start'>On your computer</text><text x='522' y='444' font-size='11.5' font-weight='400' fill='var(--ink2)' text-anchor='start'>Ollama or llama.cpp;</text><text x='522' y='460' font-size='11.5' font-weight='400' fill='var(--ink2)' text-anchor='start'>Whisper in the Companion</text><rect x='510' y='492' width='210' height='72' rx='8' fill='var(--sheet)' stroke='var(--rule2)' stroke-width='1.25'/><text x='522' y='516' font-size='13' font-weight='600' fill='var(--ink)' text-anchor='start'>Hosted key on Vercel</text><text x='522' y='532' font-size='11.5' font-weight='400' fill='var(--ink2)' text-anchor='start'>judge mode today;</text><text x='522' y='548' font-size='11.5' font-weight='400' fill='var(--ink2)' text-anchor='start'>Docchula members next</text></svg></div>
+  </div>
+  <aside class="notes">Appendix, for MIT questions on how it works. Read the left column of the diagram top to bottom as one job; the right column is where models come from.
+SAY: "Language models are good writers and unreliable witnesses. So a model only fills in structured data. Code checks every claim points to a real page, a model from a different company checks it against that page alone, and a person signs off on anything flagged."</aside>
+</section>
+
+<!-- Appendix: handout flow -->
+<section class="s" data-t="0" data-title="Handout flow" data-appendix>
+  <h2 style="font-size:54px">A handout reaches export only after a person decides every high flag</h2>
+  <div style="flex:1;min-height:0"><svg viewBox='0 0 760 324' class='dia' role='img' aria-label='Handout flow'><defs><marker id='fa' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='var(--rule2)'/></marker></defs><path d='M136.0 40H168.0' stroke='var(--rule2)' fill='none' marker-end='url(#fa)'/><path d='M280.0 40H312.0' stroke='var(--rule2)' fill='none' marker-end='url(#fa)'/><path d='M424.0 40H456.0' stroke='var(--rule2)' fill='none' marker-end='url(#fa)'/><path d='M568.0 40H600.0' stroke='var(--rule2)' fill='none' marker-end='url(#fa)'/><path d='M656 64.0V136.0' stroke='var(--rule2)' fill='none' marker-end='url(#fa)'/><path d='M600.0 160H504' stroke='var(--rule2)' fill='none' marker-end='url(#fa)'/><path d='M360 160H270' stroke='var(--rule2)' fill='none' marker-end='url(#fa)'/><path d='M432 196V250.0' stroke='var(--rule2)' fill='none' marker-end='url(#fa)'/><path d='M322 274H200V184.0' stroke='var(--rule2)' fill='none' marker-end='url(#fa)'/><rect x='24.0' y='16.0' width='112' height='48' rx='8' fill='var(--sheet)' stroke='var(--rule2)' stroke-width='1.25'/><text x='80' y='44' font-size='13' font-weight='400' fill='var(--ink)' text-anchor='middle'>Inventory</text><rect x='168.0' y='16.0' width='112' height='48' rx='8' fill='var(--sheet)' stroke='var(--rule2)' stroke-width='1.25'/><text x='224' y='44' font-size='13' font-weight='400' fill='var(--ink)' text-anchor='middle'>Topic plan</text><rect x='312.0' y='16.0' width='112' height='48' rx='8' fill='var(--sheet)' stroke='var(--rule2)' stroke-width='1.25'/><text x='368' y='44' font-size='13' font-weight='400' fill='var(--ink)' text-anchor='middle'>Past papers</text><rect x='456.0' y='16.0' width='112' height='48' rx='8' fill='var(--sheet)' stroke='var(--rule2)' stroke-width='1.25'/><text x='512' y='44' font-size='13' font-weight='400' fill='var(--ink)' text-anchor='middle'>Pages</text><rect x='600.0' y='16.0' width='112' height='48' rx='8' fill='var(--sheet)' stroke='var(--rule2)' stroke-width='1.25'/><text x='656' y='44' font-size='13' font-weight='400' fill='var(--ink)' text-anchor='middle'>Build</text><text x='24' y='86' font-size='11.5' font-weight='400' fill='var(--ink2)' text-anchor='start'>The writer model fills a schema at each stage; fixed templates draw the pages at Build.</text><rect x='600.0' y='136.0' width='112' height='48' rx='8' fill='var(--sheet)' stroke='var(--rule2)' stroke-width='1.25'/><text x='656' y='164' font-size='13' font-weight='400' fill='var(--ink)' text-anchor='middle'>Fact-check</text><text x='656' y='204' font-size='11.5' font-weight='400' fill='var(--ink2)' text-anchor='middle'>No other-family model?</text><text x='656' y='220' font-size='11.5' font-weight='400' fill='var(--ink2)' text-anchor='middle'>The claim becomes a high flag.</text><polygon points='360,160 432,124 504,160 432,196' fill='var(--sheet)' stroke='var(--rule2)' stroke-width='1.25'/><text x='432' y='164' font-size='12' font-weight='400' fill='var(--ink)' text-anchor='middle'>High flag open?</text><rect x='130.0' y='136.0' width='140' height='48' rx='8' fill='var(--sheet)' stroke='var(--rule2)' stroke-width='1.25'/><text x='200' y='164' font-size='13' font-weight='400' fill='var(--ink)' text-anchor='middle'>Export and publish</text><rect x='322.0' y='250.0' width='220' height='48' rx='8' fill='#e8eff7' stroke='var(--blue)' stroke-width='2'/><text x='432' y='278' font-size='13' font-weight='600' fill='var(--ink)' text-anchor='middle'>A person decides each flag</text><text x='336' y='152' font-size='11.5' font-weight='400' fill='var(--ink2)' text-anchor='middle'>no</text><text x='442' y='224' font-size='11.5' font-weight='400' fill='var(--ink2)' text-anchor='start'>yes</text><text x='210' y='296' font-size='11.5' font-weight='400' fill='var(--ink2)' text-anchor='start'>each decision logged</text></svg></div>
+  <p class="small">If no model from another family is connected, the checker can't be independent, so the claim is flagged high for a person instead.</p>
+  <aside class="notes">Appendix. In the measured 13 Dec run one connection both wrote and checked, so that run shows the pipeline and the review gate, not yet the cross-family check. Say so if asked.</aside>
+</section>
+
+<!-- Appendix: built in ten days -->
+<section class="s" data-t="0" data-title="Built in ten days" data-appendix>
+  <h2 style="font-size:54px">Built by a first-year medical student, mostly in December</h2>
+  <div class="stats" style="gap:72px">
+    <div class="stat"><b>283</b><span>pull requests merged into Knowsis,<br>5 to 14 Dec 2026</span></div>
+    <div class="stat"><b>162</b><span>of 168 Knowsis issues closed</span></div>
+    <div class="stat"><b>339</b><span>pull requests merged in 2026,<br>across all projects</span></div>
+    <div class="stat"><b>16</b><span>merged into Docchula apps used<br>by MDCU students</span></div>
+  </div>
+  <p class="lead" style="font-size:30px">19 merged from July to November. 320 in the first 14 days of December.</p>
+  <p class="small">Docchula work includes FlickPlayer (transcript beside the lecture video, AI quiz card), FlickMan (AI review quiz, source timestamps) and FeedbackSMCU. Counted with GitHub search on 14 Dec 2026, over the repositories this account can see.</p>
+  <aside class="notes">Appendix, for "who built this and how fast". The pace is the point: about 20 merged pull requests a day in December.
+SAY in your own words how much of the code you wrote with coding agents (the repo is set up for Claude Code and Antigravity through AGENTS.md). Judges at an AI event will ask; a straight answer helps.</aside>
+</section>
+
+<!-- Appendix: models -->
+<section class="s" data-t="0" data-title="Any model, even a local one" data-appendix>
+  <h2>Any model can fill the roles. Even one on your own laptop.</h2>
+  <div class="row" style="gap:40px;flex:1">
+    <div class="grow"><div class="shot" style="height:520px"><img src="shots/roles-best.jpg" alt="AI connections with the Best quality preset: Claude Opus 5.5 plans and writes, Gemini 4 Carbon verifies, marked Other family" style="object-fit:contain;background:#f2f4f7"></div>
+      <p class="cap"><b style="color:var(--ink)">Best quality.</b> Claude writes, Gemini checks: another family.</p></div>
+    <div class="grow"><div class="shot" style="height:520px"><img src="shots/roles-local.jpg" alt="AI connections with the Fully local preset: gpt-oss 20B writes, Gemma 4 12B verifies, Whisper large-v3 transcribes" style="object-fit:contain;background:#f2f4f7"></div>
+      <p class="cap"><b style="color:var(--ink)">Fully local.</b> gpt-oss writes, Gemma checks. No key, no cloud, no bill.</p></div>
+  </div>
+  <p class="small">Connect with a ChatGPT plan, an API key, or models on your own computer. Real screens from AI connections.</p>
+  <aside class="notes">SAY: "The pipeline never names a model. It asks for a writer and a verifier, and you decide who fills them." Point at "Other family".
+Then: "Or fully local. No key, no cloud, no bill. A lecture that isn't public never leaves your computer."
+IF ASKED about speed: measured on a MacBook Air M2 with 16 GB, local runs work but are slow (a 10-minute lecture took about 1 hour 18 minutes to transcribe). A GPU PC is the real target.</aside>
+</section>
+
+<!-- Appendix: outputs -->
+<section class="s dark" data-t="0" data-title="Real outputs" data-appendix>
+  <h2>Already made for our own classes.</h2>
+  <div class="stats" style="gap:72px">
+    <div class="stat"><b>21</b><span>lecture handouts</span></div>
+    <div class="stat"><b>5</b><span>peer-tutoring decks</span></div>
+    <div class="stat"><b>695</b><span>exam-style questions in four decks</span></div>
+    <div class="stat"><b>3</b><span>cases and games</span></div>
+  </div>
+  <div class="wall">
+    <div><div class="shot"><img src="shots/out-gi-index.jpg" alt="GI I handouts index listing 19 lectures"></div><p class="t">GI I handouts</p><p class="d">19 lectures, tape targets, past-paper items</p></div>
+    <div><div class="shot"><img src="shots/out-cvs-deck.jpg" alt="CVS I peer-tutoring deck cover with 54 concepts and 223 questions"></div><p class="t">CVS I tutoring deck</p><p class="d">54 concepts, 223 questions</p></div>
+    <div><div class="shot"><img src="shots/out-ali-case.jpg" alt="Acute limb ischemia case presentation cover with a QR code"></div><p class="t">Acute limb ischemia</p><p class="d">Case presentation, scan to join</p></div>
+    <div><div class="shot"><img src="shots/out-pft-game.jpg" alt="PFT Labyrinth Escape game start screen"></div><p class="t">PFT Labyrinth Escape</p><p class="d">A spirometry maze game</p></div>
+  </div>
+  <p class="small">All live at kaopunnawit.github.io. Counts are taken from each page.</p>
+  <aside class="notes">SAY: "This isn't a concept. These are live, and our class has been using them." (Only say "using them" if true. Add a number if you have one.)
+Handouts: 19 GI lectures plus 2 NS. Decks: CVS, RS, Cell Bio, Metabolism, NS. 695 questions = 223 + 219 + 112 + 141.
+CHECK BEFORE STAGE: these were made with the prompt workflows that Knowsis packages (see prompts/PROVENANCE.md). If any was made inside the Studio itself, you can say so; otherwise say "made with the pipelines Knowsis runs".</aside>
+</section>
+
+<!-- Appendix: measured run -->
+<section class="s" data-t="0" data-title="The evidence" data-appendix>
+  <div class="row" style="justify-content:space-between;align-items:flex-end"><h2>One measured run, start to finish: 9 minutes.</h2></div>
+  <div class="row" style="gap:80px;flex:1">
+    <div style="flex:0 0 620px;display:flex;flex-direction:column;gap:34px">
+      <div class="stats" style="gap:56px"><div class="stat"><b>107</b><span>claims checked</span></div><div class="stat"><b>3</b><span>flags, all medium</span></div></div>
+      <div class="stats"><div class="stat"><b>9</b><span>handout pages</span></div><div class="stat"><b>$0</b><span>model cost on a ChatGPT plan</span></div></div>
+    </div>
+    <div class="grow" style="display:flex;flex-direction:column;gap:22px">
+      <p class="small" style="font-family:var(--fm)">13 DEC 2026 · MEDICINE SAMPLE · TIME PER STAGE</p>
+      <div class="bars" id="bars"></div>
+      <p class="small">One run, not an accuracy score. In this run the writer and the checker were the same model.</p>
+      <div class="ph" style="font-size:24px">[Accuracy scorecard from evals/results, with the Preset beside it. Leave this box out until a scorecard exists.]</div>
+    </div>
+  </div>
+  <aside class="notes">SAY: "We timed one real run on a ChatGPT plan: nine pages, 107 claims checked, three flags, nine minutes, no model cost."
+Then the scorecard if you have one. If not: "We built the test sets and the harness; the scored run is next."
+DON'T: quote "under a minute" or any cost from the recorded demo. Don't pair this run with "another family": on a ChatGPT plan alone the writer and checker are the same model.</aside>
+</section>
+
+<!-- Appendix: reach -->
+<section class="s dark" data-t="0" data-title="How it reaches people" data-appendix>
+  <h2>Live today. Free to use with your own key.</h2>
+  <div class="list4">
+    <div class="card"><h3>knowsis.vercel.app</h3><p>Runs in the browser. Lectures and jobs stay in that browser.</p></div>
+    <div class="card"><h3>Your model, your bill</h3><p>A ChatGPT plan, an API key, or local models. Knowsis charges nothing.</p></div>
+    <div class="card"><h3>283 changes in 10 days</h3><p>Pull requests merged into Knowsis from 5 to 14 Dec 2026.</p></div>
+    <div class="card"><h3>Knowsis App for Mac</h3><p>Lectures that aren't public are transcribed on your own computer.</p></div>
+  </div>
+  <div class="ph" style="font-size:24px">[Traction: how many classmates use it, and since when. Leave out if you have no number.] [Open source: the repo has been private since 7 Dec. Say "open source" here only once it is public.]</div>
+  <aside class="notes">SAY: "It is live today, and free to run with your own key. I built it in the last ten days: 283 changes merged into Knowsis since 5 December."
+DON'T say "open source" until the repo is public again. It has been private since 7 Dec. If it is public by the pitch, add: "The code is open under the MIT licence."</aside>
+</section>
+
+<!-- Appendix: review (demo) -->
+<section class="s" data-t="0" data-title="Review, simulated" data-appendix data-demo="review" data-dwell="6000,7000,9000" style="gap:26px;padding-top:72px">
+  <div class="row" style="align-items:flex-end;justify-content:space-between"><h2 style="font-size:56px">You decide every high-severity flag.</h2><p class="sim">Simulated screen · <b>sample lecture</b></p></div>
+  <div class="mock win"></div>
+  <aside class="notes">Appendix. The interactive version of the review screen, if a judge wants to click through it. SAY: read the claim. Press →: "The checker says the cited slide says the opposite." Press →: approve the fix. "Publish opens only now, and the decision is logged under my name."</aside>
+</section>
+
+<!-- Appendix B -->
+<section class="s" data-t="0" data-title="What's simulated here" data-appendix>
+  <h2 style="font-size:54px">What's real in this presentation, and what's simulated</h2>
+  <div class="row" style="gap:48px">
+    <div class="grow card"><h3>Real</h3><ul class="plain">
+      <li>Screenshots of the Studio home and AI connections, taken from knowsis.vercel.app</li>
+      <li>The browser-framed screens on the two "In the real app" slides and in the appendix: the live site on 12–13 Dec 2026, with recorded model replies and a sample lecture</li>
+      <li>Screenshots of finished handouts, decks, a case and a game, from kaopunnawit.github.io</li>
+      <li>The 9-minute run: measured on 13 Dec 2026 on a ChatGPT plan</li>
+      <li>The architecture and the GitHub counts, from the Knowsis code and GitHub on 14 Dec 2026</li>
+      <li>The lecture's title and length (CVS EP.1, 1:38:11)</li>
+      <li>Handout, AC deck, YouTube and lecture-player screenshots on the opening slides, from the live pages and your own screen captures</li></ul></div>
+    <div class="grow card"><h3>Simulated</h3><ul class="plain">
+      <li>The moving Studio screens, rebuilt from the Studio's own design so nothing waits on a network</li>
+      <li>The handout run, its 18 claims and 2 flags: the sample lecture with recorded replies</li>
+      <li>The lecture transcript, quiz and the 15:05 flag: recorded replies</li>
+      <li>Speed: the run plays in seconds, not minutes</li></ul></div>
+  </div>
+  <aside class="notes">Keep this for judges at the booth who ask what's live.</aside>
+</section>
+
+<!-- Intro (plays before the cover) -->
+<div id="intro" aria-label="Intro: a book flies across the desert, through a lively desert city, to an oasis. Know plus Oasis equals Knowsis. Knowledge for all.">
+  <canvas id="igl" width="1344" height="756"></canvas>
+  <div class="ly" id="inight"></div>
+  <div class="ly" id="icard">
+    <div class="lockup"><svg viewBox="36 21 88 88" aria-hidden="true"><path class="fl" data-in="fill" d="M39,33.9 C52,32.4 64,35 73.2,40.2 C66.2,44.6 63,49.8 63,56 C63,63.6 66.6,70.6 73,76 L73,82.9 C65,78.4 52,76.3 39,76.9 Z M121,33.9 C108,32.4 96,35 86.8,40.2 C93.8,44.6 97,49.8 97,56 C97,63.6 93.4,70.6 87,76 L87,82.9 C95,78.4 108,76.3 121,76.9 Z M80,37.6 C80.6,48 83.4,54.4 92.6,55.6 C83.4,56.8 80.6,63 80,72.6 C79.4,63 76.6,56.8 67.4,55.6 C76.6,54.4 79.4,48 80,37.6 Z M54.6,88.3 Q80,92.2 105.4,88.3 Q80,101.7 54.6,88.3 Z"/><path class="st" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M39,33.9 C52,32.4 64,35 73.2,40.2 C66.2,44.6 63,49.8 63,56 C63,63.6 66.6,70.6 73,76 L73,82.9 C65,78.4 52,76.3 39,76.9 Z M121,33.9 C108,32.4 96,35 86.8,40.2 C93.8,44.6 97,49.8 97,56 C97,63.6 93.4,70.6 87,76 L87,82.9 C95,78.4 108,76.3 121,76.9 Z M80,37.6 C80.6,48 83.4,54.4 92.6,55.6 C83.4,56.8 80.6,63 80,72.6 C79.4,63 76.6,56.8 67.4,55.6 C76.6,54.4 79.4,48 80,37.6 Z M54.6,88.3 Q80,92.2 105.4,88.3 Q80,101.7 54.6,88.3 Z"/></svg><span class="word" data-in="word">Knowsis</span></div>
+    <div class="eq"><span class="ik" data-in="e1">Know</span><span class="op" data-in="e2">+</span><span class="o" data-in="e3">Oasis</span><span class="op" data-in="e4">=</span><span class="r" data-in="e5">Knowsis</span></div>
+    <div class="itag" data-in="tag">Knowledge for all.</div>
+    <div class="gn" data-in="gn"><b>Gnosis</b> &nbsp;·&nbsp; γνῶσις &nbsp;·&nbsp; GREEK FOR “KNOWLEDGE”</div>
+  </div>
+</div>
+<div id="booth"><b>Try Knowsis</b><div class="qr" data-qr="https://knowsis.vercel.app"></div><span style="font:600 18px var(--fm)">knowsis.vercel.app</span><span id="bmsg">Tap the screen to explore. It plays on its own again after a minute.</span></div>
+</div></div>
+
+<div id="hud"><span id="hs"></span><span id="hc"></span><div class="tb"><i id="hp"></i><u id="hm"></u></div><span id="ht"></span><span id="hd"></span></div>
+<div id="notes"></div>
+<div id="nav"><button id="bp" aria-label="Previous">‹</button><button id="bn" aria-label="Next">›</button></div>
+<div id="ov"><button class="x" data-close>Close</button><div class="g" id="ovg"></div></div>
+<div id="help"><button class="x" data-close>Close</button><div class="box">
+  <h2 style="font-family:var(--fd)">Keys</h2>
+  <table>
+    <tr><td><kbd>→</kbd> <kbd>Space</kbd> <kbd>Page Down</kbd></td><td>Next step or slide (a clicker works)</td></tr>
+    <tr><td><kbd>←</kbd> <kbd>Page Up</kbd></td><td>Back</td></tr>
+    <tr><td><kbd>I</kbd></td><td>Play the intro (it also plays by itself when you move onto the Knowsis cover). During the intro, → skips to the logo, and → again closes it</td></tr>
+    <tr><td><kbd>F</kbd></td><td>Full screen</td></tr>
+    <tr><td><kbd>N</kbd></td><td>Speaker notes (for rehearsal: the audience sees them too on a mirrored screen)</td></tr>
+    <tr><td><kbd>H</kbd></td><td>Timer bar: elapsed, the slide's planned window, ahead or behind</td></tr>
+    <tr><td><kbd>T</kbd></td><td>Restart the timer</td></tr>
+    <tr><td><kbd>B</kbd></td><td>Booth mode: plays on a loop with a QR code; a tap pauses it for a minute</td></tr>
+    <tr><td><kbd>G</kbd></td><td>Slide list</td></tr>
+    <tr><td><kbd>S</kbd></td><td>Script: every slide's time, lines and clicks on one page, for a phone</td></tr>
+    <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>First slide, appendix</td></tr>
+    <tr><td><kbd>?</kbd> <kbd>Esc</kbd></td><td>This help, close</td></tr>
+  </table>
+  <p>Links: add #booth to the address for booth mode, #script for the script.</p>
+</div></div>
+<div id="script"><button class="x" data-close>Close</button><div class="box"><h2 style="font-family:var(--fd)">Knowsis pitch · 7-minute script</h2><div id="scr"></div></div></div>
+<div id="hint">Press F for full screen · ? for keys</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
+const stage=$('#stage'), S=$$('.s'), main=S.filter(s=>!s.hasAttribute('data-appendix'));
+const MARK='<svg viewBox="36 21 88 88" aria-hidden="true"><path d="'+$('.mark path').getAttribute('d')+'"/></svg>';
+
+/* scale the 1920x1080 stage to the window */
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
+addEventListener('resize',fit);fit();
+
+/* plan: planned start of each slide */
+let acc=0;const plan=S.map(s=>{const t=+s.dataset.t||0,a=acc;acc+=t;return{a,t}});const TOTAL=acc;
+const mmss=x=>{x=Math.max(0,Math.round(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+
+/* timers that a slide change cancels */
+let timers=[];const later=(ms,f)=>timers.push(setTimeout(f,ms));const clear=()=>{timers.forEach(clearTimeout);timers=[]};
+const press=b=>{if(!b)return;b.classList.remove('press');void b.offsetWidth;b.classList.add('press')};
+
+/* ---------- mock Studio ---------- */
+const NAV=['Home','For MDCU','Lecture Digested™','Peer Tutoring Studio','Handout ProMax™'];
+function frame(url,cur,body,preset){
+  const p=preset||['Best quality','Claude Opus 5.5 writes','Gemini 4 Carbon checks'];
+  return `<div class="wbar"><i></i><i></i><i></i><span class="u">${url}</span><span class="sm">Simulated</span></div>
+  <div class="ks"><aside class="side"><div class="brand">${MARK}Knowsis™</div><span class="btn pri">New material</span>
+  <nav class="nav">${NAV.map(n=>`<a class="${n===cur?'cur':''}">${n}</a>`).join('')}</nav>
+  <div class="model"><span class="eb">Preset · ${p[0]}</span><span>${p[1]}</span><span>${p[2]}</span></div></aside>
+  <main class="main">${body}</main></div>`}
+
+/* Handout run */
+const HS=[['Inventory and numbering','Printed slide numbers read from page images','8 slides numbered'],
+['Topic plan','Topics in the lecturer’s order','3 topics, in the lecturer’s order'],
+['Past-paper pool','Items on this lecture, repeats merged','Items matched to each topic'],
+['Pages','Cited bullets, tape targets, items and a hook','3 topics written'],
+['Build and check','Page fit, diagrams and equations','Pages fit'],
+['Fact-check','A model from another family checks every claim blind','18 claims checked · 2 Flags'],
+['Review','You approve, edit or reject each flag','2 flags to decide'],
+['Export','GoodNotes PDF and study page','Locked until the high flag has a decision']];
+const TOP=['Heme synthesis','Lead poisoning','Porphyrias'];
+const demos={};
+demos.run={build(m){m.innerHTML=frame('knowsis.vercel.app/#/handout','Handout ProMax™',`
+  <div class="head"><div><p class="crumbs">Handout ProMax™ / Medicine / sample</p><h1>Heme metabolism</h1><p class="lede">8 slides · 2 past papers · Preset: Best quality</p></div>
+  <div class="acts"><span class="btn pri" id="hstart">Start</span></div></div>
+  <div class="cols"><section class="cn sheet"><h2 class="pad" style="padding-bottom:4px">Stages</h2><ol class="steps">${HS.map((h,i)=>`<li class="step"><span class="dot">${i+1}</span><span class="t">${h[0]}</span><span class="d">${h[1]}</span></li>`).join('')}</ol></section>
+  <div class="cw"><section class="sheet pad"><p class="live" id="hlive">Ready. Press Start.</p><div class="pb"><i id="hbar"></i></div></section>
+  <section class="sheet pad fade off" id="hplan"><div class="head" style="align-items:baseline"><h2>Topic plan</h2><span class="tag">In the lecturer’s order</span></div><ol class="tl">${TOP.map((t,i)=>`<li><span class="n">${i+1}</span>${t}<span class="ok" data-i="${i}"></span></li>`).join('')}</ol></section>
+  <section class="sheet pad fade off" id="hchk"><h2>Checks so far</h2><p style="margin-top:6px" id="hchkt"></p><div class="segs" id="hsegs">${'<i></i>'.repeat(18)}</div></section>
+  <section class="sheet pad fade off" id="hdone" style="border-color:var(--ok)"><p style="font-weight:600">Made · 18 claims checked · 2 Flags</p><p class="lede" style="margin-top:4px">Publishing stays locked until the high-severity flag is approved, edited or rejected.</p><div class="acts" style="margin-top:10px"><span class="btn pri">Review flags</span><span class="btn" aria-disabled="true">Export</span></div></section>
+  </div></div>`);
+  $('#hstart',m).onclick=e=>{e.stopPropagation();if(cur.st<1)go(si,1)}},
+ set(m,st,anim){
+  const steps=$$('.step',m),live=$('#hlive',m),bar=$('#hbar',m);
+  const mark=(i,c,d)=>{steps[i].className='step '+c;if(d)$('.d',steps[i]).textContent=d};
+  const reset=()=>{steps.forEach((s,i)=>{s.className='step';$('.d',s).textContent=HS[i][1]});live.innerHTML='Ready. Press Start.';bar.style.width='0';
+   ['#hplan','#hchk','#hdone'].forEach(q=>$(q,m).classList.add('off'));$$('.ok',m).forEach(o=>o.textContent='');$$('#hsegs i',m).forEach(i=>i.className='');$('#hchkt',m).textContent='';$('#hstart',m).removeAttribute('aria-disabled')};
+  reset();if(st<1)return;
+  $('#hstart',m).setAttribute('aria-disabled','true');
+  const L=(t)=>live.innerHTML=`<span class="pulse"></span>${t}`;
+  const segs=$$('#hsegs i',m),cls=['g','g','g','g','g','r','g','g','g','g','g','g','a','g','g','g','g','g'];
+  const seq=[[0,()=>{press($('#hstart',m));mark(0,'now');L('Inventory and numbering…');bar.style.width='8%'}],
+   [1300,()=>{mark(0,'done',HS[0][2]);mark(1,'now');L('Topic plan…');bar.style.width='16%'}],
+   [2700,()=>{mark(1,'done',HS[1][2]);$('#hplan',m).classList.remove('off');mark(2,'now');L('Past-paper pool…');bar.style.width='24%'}],
+   [3900,()=>{mark(2,'done',HS[2][2]);mark(3,'now');L('Writing topic 1 of 3: Heme synthesis');bar.style.width='34%'}],
+   [5100,()=>{$('[data-i="0"]',m).textContent='written';L('Writing topic 2 of 3: Lead poisoning');bar.style.width='44%'}],
+   [6300,()=>{$('[data-i="1"]',m).textContent='written';L('Writing topic 3 of 3: Porphyrias');bar.style.width='54%'}],
+   [7500,()=>{$('[data-i="2"]',m).textContent='written';L('Writing the summary pages and hooks…');bar.style.width='62%'}],
+   [8600,()=>{mark(3,'done',HS[3][2]);mark(4,'now');L('Build and check…');bar.style.width='70%'}],
+   [9500,()=>{mark(4,'done',HS[4][2]);mark(5,'now');L('Fact-check: a model from another family checks every claim blind');$('#hchk',m).classList.remove('off')}]];
+  for(let k=0;k<18;k++)seq.push([9900+k*170,()=>{segs[k].className=cls[k];$('#hchkt',m).textContent=`${k+1} of 18 claims checked blind by Gemini 4 Carbon`;bar.style.width=(70+k*1.6)+'%'}]);
+  seq.push([13200,()=>{mark(5,'done',HS[5][2]);mark(6,'now',HS[6][2]);live.innerHTML='Done. 2 flags wait for you (1 high).';bar.style.width='100%';
+   $('#hchkt',m).textContent='18 claims checked blind by Gemini 4 Carbon: 16 supported, 1 contradicted, 1 unsupported or uncertain. 2 Flags, 2 still to review (1 high).';$('#hdone',m).classList.remove('off')}]);
+  if(anim)seq.forEach(([t,f])=>later(t,f));else seq.forEach(([,f])=>f());
+ }};
+
+/* Result slide: bar of 18 */
+demos.result={build(){},set(){const g=$('#segs');if(g.children.length)return;const c='gggggrggggggaggggg';g.innerHTML=[...c].map(x=>`<i class="${x}" style="height:34px"></i>`).join('')}};
+
+/* Review */
+demos.review={build(m){m.innerHTML=frame('knowsis.vercel.app/#/review','Handout ProMax™',`
+  <div class="head"><div><p class="crumbs">Review / Heme metabolism / sample</p><h1>Heme metabolism</h1><p class="lede" id="rl">2 flags. Publishing stays locked until the high-severity flag is approved, edited or rejected.</p></div>
+  <div class="acts"><span class="btn">Export draft PDF</span><span class="btn pri" id="rpub" aria-disabled="true">Publish</span></div></div>
+  <div class="cols"><section class="cn" style="display:flex;flex-direction:column;gap:8px"><h2>Flags</h2>
+   <div class="flag sel"><span class="top"><span class="sev" style="color:var(--bad)">High</span><span class="v vb" id="rv">Contradicted</span></span><span id="rft">Lead inhibits ⟨ALA synthase⟩</span><span class="tag" style="align-self:flex-start">Cites slide 4</span></div>
+   <div class="flag"><span class="top"><span class="sev" style="color:var(--warn)">Medium</span><span class="v vw">Unsupported</span></span><span>Barbiturates induce ALAS2 in the liver.</span><span class="tag" style="align-self:flex-start">Cites slide 7 · Porphyrias</span></div>
+   <div class="field" style="margin-top:6px"><span class="lab">Reviewer</span><span class="inp">Punnawit</span></div></section>
+  <div class="cw">
+   <section class="sheet pad" style="display:flex;flex-direction:column;gap:6px"><div class="head" style="align-items:baseline"><h2>Claim on the Lead poisoning page</h2><span class="sev" style="color:var(--bad)">High</span></div>
+    <p style="font-size:17px" id="rclaim"><span class="k">Lead poisoning</span>: lead inhibits <span class="enz">⟨ALA synthase⟩</span> → ↑ ALA in urine</p><p class="tag" style="align-self:flex-start">Bullet 2 · cites slide 4 · written by Claude Opus 5.5</p></section>
+   <div class="cols fade off" id="rsrc" style="flex:none"><figure style="margin:0;flex:1"><figcaption class="lab" style="margin-bottom:6px">Cited source · slide 4</figcaption>
+     <div class="slide"><p class="st">Lead poisoning</p><ul><li>Lead inhibits <span class="hl">ALA dehydratase</span> and ferrochelatase</li><li>ALA and protoporphyrin build up</li><li>Microcytic anemia with basophilic stippling</li></ul><span class="pg">4</span></div></figure>
+    <section class="inset" style="flex:0 0 250px;display:flex;flex-direction:column;gap:8px"><h3 class="lab">Verifier · Gemini 4 Carbon</h3><p><b>The cited page says the opposite.</b> Slide 4 names ALA dehydratase, not ALA synthase.</p><p style="font-size:12.5px;color:var(--ink2)">Checked blind: it saw only this claim and slide 4.</p></section></div>
+   <section class="sheet pad fade off" id="rfix" style="display:flex;flex-direction:column;gap:10px"><h2>Suggested fix</h2><p style="font-size:17px">Lead inhibits <span class="enz">⟨ALA dehydratase⟩</span></p>
+    <div class="acts"><span class="btn pri" id="rok">Approve fix</span><span class="btn">Edit</span><span class="btn">Reject flag</span></div>
+    <p style="font-size:12.5px;color:var(--ink2)" id="rlog">Keys: <kbd>A</kbd> approve · <kbd>E</kbd> edit · <kbd>R</kbd> reject. Every decision is logged with the handout.</p></section>
+  </div></div>`);
+  $('#rok',m).onclick=e=>{e.stopPropagation();if(cur.st<2)go(si,2)}},
+ set(m,st,anim){
+  $('#rsrc',m).classList.toggle('off',st<1);$('#rfix',m).classList.toggle('off',st<1);
+  const done=()=>{$('#rclaim',m).innerHTML='<span class="k">Lead poisoning</span>: lead inhibits <span class="enz">⟨ALA dehydratase⟩</span> → ↑ ALA in urine';
+   $('#rv',m).className='v vok';$('#rv',m).textContent='Approved';$('#rft',m).textContent='Lead inhibits ⟨ALA dehydratase⟩';
+   $('#rpub',m).removeAttribute('aria-disabled');$('#rl',m).textContent='2 flags, 1 still to review. Every high-severity flag has a decision; the handout can be exported and published.';
+   $('#rlog',m).textContent='Approved by Punnawit · logged with the handout.';$('#rok',m).setAttribute('aria-disabled','true')};
+  if(st<2){$('#rclaim',m).innerHTML='<span class="k">Lead poisoning</span>: lead inhibits <span class="enz">⟨ALA synthase⟩</span> → ↑ ALA in urine';$('#rv',m).className='v vb';$('#rv',m).textContent='Contradicted';$('#rft',m).textContent='Lead inhibits ⟨ALA synthase⟩';$('#rpub',m).setAttribute('aria-disabled','true');$('#rl',m).textContent='2 flags. Publishing stays locked until the high-severity flag is approved, edited or rejected.';$('#rok',m).removeAttribute('aria-disabled');$('#rlog',m).innerHTML='Keys: <kbd>A</kbd> approve · <kbd>E</kbd> edit · <kbd>R</kbd> reject. Every decision is logged with the handout.';return}
+  if(anim){press($('#rok',m));later(450,done);later(900,()=>press($('#rpub',m)))}else done();
+ }};
+
+/* Lecture */
+const CH=[['0:00','Intro'],['10:00','Electrolytes'],['20:00','ECG']];
+const QZ=[['A','Hypocalcemia'],['B','Hypercalcemia'],['C','Hypokalemia'],['D','Hyponatremia']];
+demos.lecture={build(m){m.innerHTML=frame('knowsis.vercel.app/#/lecture','Lecture Digested™',`
+  <div class="head"><div><p class="crumbs">Lecture Digested™ / CVS I</p><h1 id="lt">CVS EP.1</h1><p class="lede" id="ll">YouTube · 1:38:11</p></div><div class="acts"><span class="btn pri" id="lgo">Start</span></div></div>
+  <div class="cols"><div class="cw" style="flex:0 0 470px"><div class="player"><span class="lt">CVS EP.1</span><span class="pl">▶</span><span class="tc" id="ltc">0:00 / 1:38:11</span></div>
+   <section class="sheet pad fade off" id="lch"><h2>Chapters</h2><div class="chs" style="margin-top:6px">${CH.map((c,i)=>`<div class="ch" data-c="${i}"><b>${c[0]}</b>${c[1]}</div>`).join('')}</div></section></div>
+  <div class="cw"><section class="sheet pad" id="lform"><div class="field"><span class="lab">YouTube, Google Drive, MP4 or E-Learning link</span><span class="inp">YouTube link to CVS EP.1</span></div><p class="live" id="llive" style="margin-top:12px">Link checked: CVS EP.1 · 1:38:11</p><div class="pb"><i id="lbar" style="background:var(--blue)"></i></div></section>
+   <section class="sheet pad fade off" id="lres" style="display:flex;flex-direction:column;gap:10px"><div class="tabs"><span id="tT" class="cur">Transcript</span><span id="tQ">Quiz</span><span>Flags (1)</span></div>
+    <div id="lT"><div class="tr"><b>9:58</b><span>Next, electrolytes and the resting membrane.</span></div><div class="tr"><b>10:04</b><span>Calcium changes how easily the cell reaches threshold.</span></div><div class="tr fl"><b>15:05</b><span>Hypercalcemia lowers the threshold, so the cell fires more easily.</span></div></div>
+    <div id="lQ" style="display:none;flex-direction:column;gap:7px"><p style="font-weight:600">Nerve and muscle cells become harder to excite. Which change fits?</p>${QZ.map(q=>`<div class="opt" data-o="${q[0]}"><b>${q[0]}</b>${q[1]}</div>`).join('')}<p id="lex" class="fade off" style="font-size:13.5px"><b style="color:var(--ok)">Right.</b> Calcium raises the threshold. <span class="tag">▶ 10:00 Electrolytes</span></p></div>
+   </section></div></div>`);
+  $('#lgo',m).onclick=e=>{e.stopPropagation();if(cur.st<1)go(si,1)};
+  $$('.opt',m).forEach(o=>o.onclick=e=>{e.stopPropagation();if(cur.st<2){go(si,2);return}pick(m,o.dataset.o)})},
+ set(m,st,anim){
+  const live=$('#llive',m),bar=$('#lbar',m);
+  const L=t=>live.innerHTML=`<span class="pulse"></span>${t}`;
+  const fin=()=>{live.textContent='Done · chapters, summary, quiz · 1 Flag';bar.style.width='100%';$('#lch',m).classList.remove('off');$('#lres',m).classList.remove('off');$('#lgo',m).setAttribute('aria-disabled','true')};
+  $('#lch',m).classList.add('off');$('#lres',m).classList.add('off');live.textContent='Link checked: CVS EP.1 · 1:38:11';bar.style.width='0';$('#lgo',m).removeAttribute('aria-disabled');
+  tab(m,'T');pick(m,null);$('#ltc',m).textContent='0:00 / 1:38:11';$$('.ch',m).forEach(c=>c.classList.remove('cur'));
+  if(st<1)return;
+  if(st===1&&anim){const w=['0:00–15:00','15:00–30:00','30:00–45:00','45:00–1:00:00','1:00:00–1:15:00','1:15:00–1:30:00','1:30:00–1:38:11'];
+   later(0,()=>press($('#lgo',m)));w.forEach((x,i)=>later(200+i*(i<2?1200:350),()=>{L(`Transcribing ${x} of 1:38:11`);bar.style.width=(8+i*11)+'%'}));
+   later(4400,()=>{L('Writing chapters, summary, quiz and flags…');bar.style.width='88%'});later(6200,fin);return}
+  fin();if(st<2)return;
+  tab(m,'Q');const go2=()=>pick(m,'B');if(anim)later(900,go2);else go2()}};
+function tab(m,w){$('#lT',m).style.display=w==='T'?'block':'none';$('#lQ',m).style.display=w==='Q'?'flex':'none';$('#tT',m).className=w==='T'?'cur':'';$('#tQ',m).className=w==='Q'?'cur':''}
+function pick(m,o){$$('.opt',m).forEach(x=>x.className='opt'+(o&&x.dataset.o===o?(o==='B'?' right':' wrong'):'')+(o&&o!=='B'&&x.dataset.o==='B'?' right':''));
+  $('#lex',m).classList.toggle('off',!o);
+  if(o){$('#ltc',m).textContent='10:00 / 1:38:11';$$('.ch',m).forEach(c=>c.classList.toggle('cur',c.dataset.c==='1'));
+   $('#lex',m).innerHTML=o==='B'?'<b style="color:var(--ok)">Right.</b> Calcium raises the threshold. <span class="tag">▶ 10:00 Electrolytes</span>':'<b style="color:var(--bad)">Not quite.</b> Calcium raises the threshold, so the answer is B. <span class="tag">▶ 10:00 Electrolytes</span>'}}
+
+/* Tutor fact-check */
+demos.tutor={build(m){m.innerHTML=frame('knowsis.vercel.app/#/lecture','Lecture Digested™',`
+  <div class="head"><div><p class="crumbs">Lecture Digested™ / CVS I / checked against: CVS handout</p><h1>CVS EP.1 · Flags</h1><p class="lede">What was said, checked against the class handout, line by line.</p></div></div>
+  <div class="cols"><div class="cw"><section class="sheet pad" style="display:flex;flex-direction:column;gap:10px">
+    <div class="head" style="align-items:center"><span class="v vw">Not what the handout says · handout page 2</span><span class="tag">15:05</span></div>
+    <div><span class="lab">Said in the video</span><p style="font-size:16px;margin-top:4px">“Hypercalcemia lowers the threshold, so the cell fires more easily.”</p></div>
+    <div class="inset"><span class="lab">Handout page 2</span><p style="margin-top:4px">Ca²⁺ <span class="hl">raises the threshold potential</span>.</p></div>
+    <div><span class="lab">Fix</span><p style="font-size:16px;margin-top:4px;font-weight:600">Ca²⁺ raises the threshold potential.</p></div>
+    <div class="acts"><span class="btn pri" id="tpin">Approve and pin</span><span class="btn">Reject</span></div><p id="tok" class="fade off" style="color:var(--ok);font-weight:600">Pinned to the description</p></section></div>
+  <div class="cw" style="flex:0 0 400px"><section class="sheet pad"><span class="lab">YouTube description</span><div class="desc" style="margin-top:8px"><span class="pin fade off" id="tblk"><b>Corrections</b>
+15:05 Ca²⁺ raises the threshold potential. (CVS handout, page 2)</span>Chapters
+0:00 Intro
+10:00 Electrolytes
+20:00 ECG</div></section></div></div>`);
+  $('#tpin',m).onclick=e=>{e.stopPropagation();if(cur.st<1)go(si,1)}},
+ set(m,st,anim){const on=st>=1;const f=()=>{$('#tok',m).classList.toggle('off',!on);$('#tblk',m).classList.toggle('off',!on);if(on)$('#tpin',m).setAttribute('aria-disabled','true');else $('#tpin',m).removeAttribute('aria-disabled')};
+  if(on&&anim){press($('#tpin',m));later(500,f)}else f()}};
+
+/* step counts per slide */
+const STEPS={run:1,result:0,review:2,lecture:2,tutor:1};
+S.forEach(s=>{const d=s.dataset.demo;let n=d?STEPS[d]:0;$$('[data-step]',s).forEach(e=>n=Math.max(n,+e.dataset.step));s._n=n;
+  if(d){const m=$('.mock',s);demos[d].build(m||s);s._m=m||s}});
+
+/* evidence bars: measured stage times, 13 Dec 2026 run */
+{const B=[['Inventory',5],['Topic plan',17],['Pages, six topics',221],['Summary and hooks',74],['Build',1],['Fact-check, 107 claims',220]];
+ $('#bars').innerHTML=B.map(b=>`<div class="bar"><span>${b[0]}</span><i style="width:${Math.max(.6,b[1]/221*100)}%"></i><em>${b[1]<60?b[1]+' s':mmss(b[1])}</em></div>`).join('')}
+
+/* ---------- navigation ---------- */
+let si=0;const cur={st:0};let t0=null;
+function apply(s,st,anim){$$('[data-step]',s).forEach(e=>e.classList.toggle('off',+e.dataset.step>st));$$('[data-cur]',s).forEach(e=>e.classList.toggle('cur',+e.dataset.cur===st));const d=s.dataset.demo;if(d)demos[d].set(s._m,st,anim)}
+function go(i,st=0,anim=true){i=Math.max(0,Math.min(S.length-1,i));clear();
+  const fwd=i===si&&st===cur.st+1;
+  if(i!==si){S[si].classList.remove('on');si=i;S[si].classList.add('on')}
+  cur.st=Math.max(0,Math.min(S[si]._n,st));apply(S[si],cur.st,anim&&(fwd||(cur.st===0)));
+  if(history.replaceState&&!booth&&!/^#(script)$/.test(location.hash))history.replaceState(null,'',si?'#s'+(si+1):location.pathname+location.search);
+  notes();hud();setTimeout(autoPlay)}
+/* stage: walkthroughs and demos play their own steps; one press goes to the next slide */
+var apT=null;
+function isAuto(s){return !!s._n&&!s.hasAttribute('data-appendix')}
+function autoPlay(){clearTimeout(apT);if(booth||!isAuto(S[si])||cur.st>=S[si]._n)return;const at=si;
+  apT=setTimeout(()=>{if(booth||si!==at)return;if(typeof iOn!=='undefined'&&iOn){autoPlay();return}if(cur.st<S[si]._n)go(si,cur.st+1)},dwell())}
+function next(){if(t0===null&&!booth)t0=Date.now();if(!booth&&isAuto(S[si])&&si<S.length-1){clearTimeout(apT);go(si+1,0);if(S[si].hasAttribute('data-intro'))introPlay(true);return}if(cur.st<S[si]._n)go(si,cur.st+1);else if(si<S.length-1){go(si+1,0);if(S[si].hasAttribute('data-intro'))introPlay(true)}else if(booth)go(0,0)}
+function prev(){if(!booth&&isAuto(S[si])&&si>0){clearTimeout(apT);go(si-1,S[si-1]._n,false);return}if(cur.st>0)go(si,cur.st-1,false);else if(si>0)go(si-1,S[si-1]._n,false)}
+
+/* notes and HUD */
+const notesEl=$('#notes'),hudEl=$('#hud');
+function notes(){const a=$('aside.notes',S[si]);const nx=S[si+1];notesEl.innerHTML='';const h=document.createElement('h4');
+  h.textContent=`Slide ${si+1} of ${main.length}${S[si].hasAttribute('data-appendix')?' (appendix)':''} · ${S[si].dataset.title} · step ${cur.st} of ${S[si]._n}${nx?' · next: '+nx.dataset.title:''}`;
+  notesEl.append(h,document.createTextNode(a?a.textContent.trim():''))}
+function hud(){const p=plan[si],el=t0===null?0:(Date.now()-t0)/1000;
+  $('#hs').textContent=`${si+1}/${main.length} ${S[si].dataset.title}`;
+  $('#hc').textContent=S[si].hasAttribute('data-appendix')?'appendix':`plan ${mmss(p.a)}–${mmss(p.a+p.t)}`;
+  $('#ht').textContent=t0===null?'timer starts on →':`${mmss(el)} / ${mmss(TOTAL)}`;
+  const d=t0===null?0:el-(p.a+p.t),hd=$('#hd');
+  if(t0===null||S[si].hasAttribute('data-appendix')){hd.textContent='';hd.className=''}
+  else if(el<p.a){hd.textContent=`${mmss(p.a-el)} ahead`;hd.className='early'}
+  else if(d>0){hd.textContent=`${mmss(d)} behind`;hd.className='late'}else{hd.textContent='on time';hd.className='early'}
+  $('#hp').style.width=Math.min(100,el/TOTAL*100)+'%';$('#hp').style.background=el>TOTAL?'#d0574a':'#4f9a74';$('#hm').style.left=(p.a/TOTAL*100)+'%'}
+setInterval(hud,500);
+
+/* ---------- booth mode ---------- */
+let booth=false,idle=0,bt=null;
+function dwell(){const s=S[si],d=(s.dataset.dwell||'').split(',').map(Number);return d[cur.st]||(s.dataset.demo?7000:9000)}
+function tick(){clearTimeout(bt);if(!booth)return;if(iOn){bt=setTimeout(tick,1000);return}if(Date.now()<idle){bt=setTimeout(tick,1000);return}
+  $('#bmsg').textContent='Tap the screen to explore. It plays on its own again after a minute.';
+  bt=setTimeout(()=>{if(!booth)return;if(Date.now()<idle){tick();return}
+    if(cur.st<S[si]._n)go(si,cur.st+1);else{let n=si+1;if(n>=main.length)n=0;go(n,0);if(S[si].hasAttribute('data-intro'))introPlay(true)}tick()},dwell())}
+function setBooth(on){booth=on;document.body.classList.toggle('booth',on);if(on){if(S[si].hasAttribute('data-appendix'))go(0);idle=0;tick();history.replaceState(null,'','#booth')}else{clearTimeout(bt);history.replaceState(null,'','#s'+(si+1))}}
+function poke(){if(!booth)return;idle=Date.now()+60000;$('#bmsg').textContent='Paused while you explore. Use the arrows bottom right.';tick()}
+
+/* ---------- overlays ---------- */
+const ov=$('#ov'),help=$('#help'),scr=$('#script');
+function closeAll(){[ov,help,scr].forEach(x=>x.classList.remove('show'))}
+function overview(){$('#ovg').innerHTML=S.map((s,i)=>`<button data-i="${i}" class="${i===si?'cur':''}"><b>${i+1} · ${s.hasAttribute('data-appendix')?'appendix':mmss(plan[i].a)}</b>${s.dataset.title}</button>`).join('');ov.classList.add('show')}
+$('#ovg').onclick=e=>{const b=e.target.closest('button');if(b){closeAll();go(+b.dataset.i)}};
+function script(){$('#scr').innerHTML='';S.forEach((s,i)=>{const d=document.createElement('div');d.className='it';
+  const tm=document.createElement('div');tm.className='tm';tm.textContent=s.hasAttribute('data-appendix')?'Appendix':`${mmss(plan[i].a)} to ${mmss(plan[i].a+plan[i].t)} · ${plan[i].t} s · ${isAuto(s)?'screens move on by themselves':'one press to the next slide'}`;
+  const h=document.createElement('h3');h.textContent=(i+1)+'. '+s.dataset.title;const p=document.createElement('p');p.textContent=($('aside.notes',s)||{}).textContent?.trim()||'';
+  d.append(tm,h,p);$('#scr').append(d)});scr.classList.add('show')}
+$$('[data-close]').forEach(b=>b.onclick=()=>{closeAll();if(location.hash==='#script')history.replaceState(null,'','#s'+(si+1))});
+
+/* ---------- input ---------- */
+function fs(){const d=document;try{if(!d.fullscreenElement)d.documentElement.requestFullscreen().catch(()=>{});else d.exitFullscreen()}catch(e){}}
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+  if(k==='Escape'){closeAll();return}
+  if(scr.classList.contains('show')||ov.classList.contains('show')||help.classList.contains('show')){if(k==='?'){closeAll()}return}
+  if(iOn){poke();if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(k)){e.preventDefault();introNext()}else if(k==='f'||k==='F')fs();else if(k==='b'||k==='B')setBooth(!booth);return}
+  poke();
+  if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(k)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','Backspace','ArrowUp'].includes(k)){e.preventDefault();prev()}
+  else if(k==='Home')go(0);else if(k==='End')go(main.length);
+  else if(k==='f'||k==='F')fs();else if(k==='n'||k==='N')notesEl.classList.toggle('show');
+  else if(k==='h'||k==='H')hudEl.classList.toggle('show');else if(k==='t'||k==='T'){t0=Date.now();hud()}
+  else if(k==='b'||k==='B')setBooth(!booth);else if(k==='g'||k==='G')overview();else if(k==='s'||k==='S')script();
+  else if(k==='i'||k==='I')introPlay();
+  else if(k==='?')help.classList.add('show')});
+$('#bn').onclick=e=>{e.stopPropagation();poke();next()};$('#bp').onclick=e=>{e.stopPropagation();poke();prev()};
+let mt;addEventListener('mousemove',()=>{$('#nav').classList.add('show');clearTimeout(mt);mt=setTimeout(()=>$('#nav').classList.remove('show'),2500)});
+$('#vp').addEventListener('click',e=>{if(iOn){poke();introNext();return}if(booth){poke();return}if(e.target.closest('.btn,.opt,a,.qr'))return;const x=e.clientX/innerWidth;if(x<.25)prev();else next()});
+let tx=null;$('#vp').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+$('#vp').addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(iOn){poke();introNext();return}if(Math.abs(dx)>50){poke();dx<0?next():prev()}},{passive:true});
+
+/* QR codes */
+$$('[data-qr]').forEach(el=>{try{new QRCode(el,{text:el.dataset.qr,width:400,height:400,colorDark:'#18202c',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){el.textContent=el.dataset.qr;el.style.cssText+=';font:600 22px var(--fm);line-height:1.4;padding:20px'}});
+
+/* ---------- intro: 3D desert drawn by a WebGL shader, flying book, oasis, logo ---------- */
+const IGL=(function(){
+const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}';
+const FS=`precision highp float;
+uniform vec2 uRes;uniform float uT,uFlap,uRip,uGlow,uBeam,uFade,uRoll;
+uniform vec3 uCam,uTgt,uBk,uBF,uBU;uniform vec4 uTr[14];
+#define SUN vec3(0.3059,0.1392,0.9418)
+#define WB 0.55
+#define LB 0.76
+float hash(vec2 p){vec3 p3=fract(vec3(p.xyx)*0.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.0-2.0*f);
+ return mix(mix(hash(i),hash(i+vec2(1.0,0.0)),u.x),mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),u.x),u.y);}
+float prof(float u,float k){float f=fract(u);float a=f<k?f/k:(1.0-f)/(1.0-k);return a*a*(2.0-a);}
+float cxz(float z){return -1.2*sin(z*0.06);}
+float cityM(float z){return smoothstep(-64.0,-60.0,z)*(1.0-smoothstep(-20.0,-16.0,z));}
+float terrain(vec2 p){
+ vec2 w=vec2(noise(p*0.018),noise(p*0.018+vec2(5.2,1.3)))*16.0;
+ vec2 q=p+w;
+ float m=noise(p*0.011+3.7);
+ float h=3.4*(0.55+0.45*m)*prof(dot(q,vec2(0.8,0.6))/27.0,0.76);
+ h+=(0.35+0.65*m)*prof(dot(q+w*0.5,vec2(-0.37,0.93))/10.5,0.7);
+ h+=2.6*noise(p*0.0075);
+ float cz=1.0-smoothstep(-10.0,4.0,p.y);
+ float corr=smoothstep(2.5,15.0,abs(p.x-cxz(p.y)));
+ h*=mix(1.0,mix(0.28,1.0,corr),cz);
+ h*=mix(1.0,0.12,cityM(p.y)*(1.0-smoothstep(17.0,23.0,abs(p.x-cxz(p.y)))));
+ float r2=dot(p,p);
+ if(r2<256.0){float r=sqrt(r2)*(1.0+0.22*(noise(p*0.35)-0.5));
+  float hb=-0.55+0.95*smoothstep(2.2,7.0,r);
+  h=mix(hb,h,smoothstep(5.5,13.0,r));}
+ return h;}
+vec3 tnorm(vec2 p,float e){float h=terrain(p);return normalize(vec3(h-terrain(p+vec2(e,0.0)),e,h-terrain(p+vec2(0.0,e))));}
+float marchT(vec3 ro,vec3 rd,float tmax){
+ float t=0.2,lt=0.0;
+ for(int i=0;i<180;i++){
+  vec3 p=ro+rd*t;float h=p.y-terrain(p.xz);
+  if(h<0.0015*t){float a=lt,b=t;
+   for(int j=0;j<5;j++){float m=0.5*(a+b);vec3 q=ro+rd*m;if(q.y-terrain(q.xz)<0.0)b=m;else a=m;}
+   return 0.5*(a+b);}
+  lt=t;t+=max(0.5*h,0.003*t+0.01);
+  if(t>tmax||(rd.y>0.0&&p.y>9.0))break;}
+ return -1.0;}
+vec3 fogc(vec3 rd){float sd=max(dot(rd,SUN),0.0);
+ return vec3(0.66,0.40,0.46)+vec3(1.0,0.55,0.25)*pow(sd,5.0)*0.55+vec3(1.0,0.78,0.5)*pow(sd,60.0)*0.9;}
+vec3 stars(vec3 rd){
+ vec2 a=vec2(atan(rd.z,rd.x),asin(clamp(rd.y,-1.0,1.0)))*95.0;vec2 id=floor(a),f=fract(a)-0.5;
+ float h=hash(id);if(h<0.972)return vec3(0.0);
+ vec2 o=vec2(hash(id+7.13),hash(id+3.31))-0.5;float d=length(f-o*0.6);
+ float b=(h-0.972)/0.028;float tw=0.55+0.45*sin(uT*2.6+h*71.0);
+ return mix(vec3(0.75,0.82,1.0),vec3(1.0,0.86,0.66),hash(id+1.7))*smoothstep(0.16,0.0,d)*(0.4+2.6*b*b)*tw;}
+vec3 skyc(vec3 rd){
+ float sd=max(dot(rd,SUN),0.0);float y=max(rd.y,0.0);
+ vec3 c=mix(vec3(0.74,0.44,0.46),mix(vec3(0.36,0.24,0.48),vec3(0.05,0.06,0.20),smoothstep(0.03,0.20,y)),pow(y,0.30));
+ float sm=smoothstep(0.03,0.22,y)*(1.0-0.85*pow(sd,3.0));
+ c+=stars(rd)*sm;
+ float bd=rd.y-0.30-0.10*sin(rd.x*2.2+0.6)-0.05*sin(rd.z*3.1);
+ float au=exp(-bd*bd*42.0)*smoothstep(0.08,0.25,y)*(0.45+0.55*noise(vec2(rd.x*7.0+uT*0.05,rd.z*7.0)));
+ c+=mix(vec3(0.10,0.55,0.50),vec3(0.45,0.25,0.75),0.5+0.5*sin(rd.x*3.0+rd.z*2.0))*au*0.22;
+ c+=vec3(1.0,0.55,0.25)*pow(sd,5.0)*0.55*(1.0-0.5*y)+vec3(1.0,0.78,0.5)*pow(sd,60.0)*0.9;
+ if(rd.y>0.005){vec2 uv=rd.xz/(rd.y+0.06);
+  float n=noise(uv*vec2(0.35,2.6)+vec2(uT*0.015,0.0))*0.65+noise(uv*vec2(0.9,6.0))*0.35;
+  float cl=smoothstep(0.52,0.85,n)*smoothstep(0.02,0.14,rd.y)*(1.0-smoothstep(0.45,0.85,rd.y));
+  c=mix(c,vec3(0.95,0.66,0.62)*(0.75+1.8*pow(sd,6.0)),cl*0.32);}
+ c+=vec3(1.0,0.93,0.8)*40.0*smoothstep(0.99975,0.99988,sd)+vec3(1.0,0.7,0.4)*pow(sd,800.0)*3.0;
+ return c;}
+float sdCap(vec3 p,vec3 a,vec3 b,float ra,float rb){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.0,1.0);return length(pa-ba*h)-mix(ra,rb,h);}
+float leaf(vec3 p,vec3 a,vec3 b,float h0,float h1){
+ vec3 ba=b-a,pa=p-a;float L=length(ba);vec3 d=ba/L;
+ float pr=dot(pa,d);float h=clamp(pr/L,0.0,1.0);
+ vec3 e=pa-d*(h*L);
+ vec3 s=normalize(cross(d,vec3(0.0,1.0,0.0)));vec3 u=cross(s,d);
+ float hh=mix(h0,h1,h);
+ float w=0.03+0.3*sin(3.1416*min(hh*1.08,1.0));
+ float es=dot(e,s);float lf=abs(sin(hh*130.0+abs(es)*9.0));
+ w*=0.2+0.8*pow(lf,0.6);
+ float eu=dot(e,u)+0.55*abs(es);
+ float ea=max(-pr,pr-L);
+ return max(max(abs(es)-w,abs(eu)-0.02),ea);}
+float palmAng(int i){if(i==0)return 0.25;if(i==1)return 0.95;if(i==2)return 1.62;if(i==3)return 2.35;if(i==4)return 2.95;return -2.25;}
+vec2 palms(vec3 p){
+ float d=1e5,id=0.0;
+ for(int i=0;i<6;i++){
+  float fi=float(i);float a=palmAng(i);
+  float R=i==5?6.2:5.3+0.9*fract(fi*0.618);
+  float H=3.3+1.6*fract(fi*0.437+0.2);
+  float ln=(0.7+0.9*fract(fi*0.71+0.3))*(mod(fi,2.0)<0.5?-1.0:1.0);
+  vec2 dr=vec2(cos(a),sin(a));
+  vec3 b=vec3(dr.x*R,0.05,dr.y*R);
+  vec3 tp=b+vec3(dr.x*ln,H,dr.y*ln);
+  if(length(p-(b+tp)*0.5)-(H*0.5+2.7)>d)continue;
+  vec3 m=b+vec3(dr.x*ln*0.15,H*0.5,dr.y*ln*0.15);
+  vec3 q1=mix(mix(b,m,0.333),mix(m,tp,0.333),0.333),q2=mix(mix(b,m,0.667),mix(m,tp,0.667),0.667);
+  float dt=min(min(sdCap(p,b,q1,0.2,0.16),sdCap(p,q1,q2,0.16,0.13)),sdCap(p,q2,tp,0.13,0.11));
+  dt=min(dt,length(p-tp+vec3(0.0,0.18,0.0))-0.24);
+  if(dt<d){d=dt;id=1.0;}
+  if(length(p-tp)-2.8>d)continue;
+  for(int j=0;j<9;j++){
+   float fj=float(j);float ph=fj*0.6981+fi*1.7+0.3*sin(fj*2.3);
+   vec3 fd=vec3(cos(ph),0.0,sin(ph));
+   float L=1.9+0.5*fract(fj*0.37+fi*0.13);
+   float dp=0.25+0.5*fract(fj*0.53+fi*0.29);
+   vec3 B=tp+fd*L*0.48+vec3(0.0,0.2*L,0.0),C=tp+fd*L*0.9-vec3(0.0,dp*L,0.0);
+   float df=min(leaf(p,tp,B,0.0,0.5),leaf(p,B,C,0.5,1.0));
+   if(df<d){d=df;id=2.0;}}}
+ return vec2(d,id);}
+vec2 marchP(vec3 ro,vec3 rd,float tmax){
+ vec3 oc=ro-vec3(0.0,2.6,0.0);float b=dot(oc,rd);float c=dot(oc,oc)-110.0;float h=b*b-c;if(h<0.0)return vec2(-1.0);
+ h=sqrt(h);float t=max(-b-h,0.0),t1=min(-b+h,tmax);
+ for(int i=0;i<90;i++){if(t>t1)break;vec2 r=palms(ro+rd*t);if(r.x<0.0015*t+0.002)return vec2(t,r.y);t+=r.x*0.8;}
+ return vec2(-1.0);}
+vec3 bookLocal(vec3 p){vec3 q=p-uBk;vec3 R=normalize(cross(uBU,uBF));return vec3(dot(q,R),dot(q,uBU),dot(q,uBF));}
+float sdBox(vec3 p,vec3 b){vec3 q=abs(p)-b;return length(max(q,0.0))+min(max(q.x,max(q.y,q.z)),0.0);}
+vec2 book(vec3 l){
+ float ax=abs(l.x);float c=cos(uFlap),s=sin(uFlap);
+ vec3 cp=vec3(c*ax+s*l.y-WB*0.5,-s*ax+c*l.y,l.z);
+ float dc=sdBox(cp,vec3(WB*0.5,0.011,LB*0.5))-0.004;
+ vec3 pp=vec3(cp.x+WB*0.03,cp.y-0.034,cp.z);
+ float dp=sdBox(pp,vec3(WB*0.455,0.02,LB*0.47))-0.002;
+ float ds=sdBox(l,vec3(0.02,0.022,LB*0.5))-0.012;
+ vec2 r=vec2(dc,1.0);if(dp<r.x)r=vec2(dp,2.0);if(ds<r.x)r=vec2(ds,1.0);
+ return r;}
+float bookD(vec3 p){return book(bookLocal(p)).x;}
+vec2 marchB(vec3 ro,vec3 rd,float tmax){
+ vec3 oc=ro-uBk;float b=dot(oc,rd);float c=dot(oc,oc)-0.64;float h=b*b-c;if(h<0.0)return vec2(-1.0);
+ h=sqrt(h);float t=max(-b-h,0.0),t1=min(-b+h,tmax);
+ for(int i=0;i<56;i++){if(t>t1)break;vec2 r=book(bookLocal(ro+rd*t));if(r.x<0.0007)return vec2(t,r.y);t+=r.x;}
+ return vec2(-1.0);}
+#define CCS 3.0
+#define CC0 3.0
+float cityQ(vec3 p,out vec3 q,out vec4 hh,out float H,out float kind){
+ float u=p.x-cxz(p.z);float au=abs(u);float sg=u<0.0?-1.0:1.0;
+ float lu=au-CC0;
+ q=vec3(0.0);hh=vec4(0.0);H=0.0;kind=0.0;
+ if(lu<0.0)return -lu*0.9+0.05;
+ if(lu>4.0*CCS)return 2.0;
+ float iu=min(floor(lu/CCS),3.0);float iz=floor(p.z/CCS);
+ q=vec3(lu-(iu+0.5)*CCS,p.y,p.z-(iz+0.5)*CCS);
+ float bd=min(CCS*0.5-abs(q.x),CCS*0.5-abs(q.z))+0.06;
+ float zc=(iz+0.5)*CCS;
+ vec2 id=vec2(iu*sg,iz);
+ float h0=hash(id+vec2(3.1,7.7));
+ if(zc<-62.0||zc>-18.0||h0<0.12)return bd;
+ hh=vec4(hash(id+1.3),hash(id+4.9),hash(id+8.2),hash(id+2.6));
+ float d;
+ if(h0>0.9){kind=2.0;H=5.4+1.6*hh.w;
+  d=sdCap(q,vec3(0.0,-1.0,0.0),vec3(0.0,H,0.0),0.34,0.24);
+  d=min(d,length(q-vec3(0.0,H+0.25,0.0))-0.36);
+  d=min(d,sdBox(q-vec3(0.0,H*0.62,0.0),vec3(0.44,0.06,0.44)));}
+ else{kind=1.0;H=1.3+2.6*hh.z*hh.z+0.45*iu;
+  vec2 hs=vec2(0.75+0.5*hh.x,0.75+0.5*hh.y);
+  d=sdBox(q-vec3(0.0,(H-1.0)*0.5,0.0),vec3(hs.x,(H+1.0)*0.5,hs.y));
+  if(hh.w>0.55)d=min(d,length(q-vec3(0.0,H,0.0))-min(hs.x,hs.y)*0.8);
+  else d=min(d,sdBox(q-vec3(hs.x*0.4,H+0.35,hs.y*0.3),vec3(hs.x*0.45,0.35,hs.y*0.45)));}
+ return min(d,bd);}
+float cityD(vec3 p){vec3 q;vec4 hh;float H,k;return cityQ(p,q,hh,H,k);}
+float cinv(float x){return 1.0/(abs(x)<1e-5?1e-5:x);}
+vec2 marchC(vec3 ro,vec3 rd,float tmax){
+ vec3 inv=vec3(cinv(rd.x),cinv(rd.y),cinv(rd.z));
+ vec3 t1=(vec3(-19.0,-1.0,-63.0)-ro)*inv,t2=(vec3(19.0,8.0,-17.0)-ro)*inv;
+ vec3 tn=min(t1,t2),tf=max(t1,t2);
+ float t=max(max(tn.x,tn.y),max(tn.z,0.0)),te=min(min(tf.x,tf.y),min(tf.z,tmax));
+ if(t>=te)return vec2(-1.0);
+ for(int i=0;i<80;i++){if(t>te)break;float d=cityD(ro+rd*t);if(d<0.002*t+0.003)return vec2(t,1.0);t+=max(d*0.8,0.01);}
+ return vec2(-1.0);}
+float tshadow(vec3 p){float res=1.0,t=0.2;
+ for(int i=0;i<22;i++){vec3 q=p+SUN*t;float h=q.y-terrain(q.xz);res=min(res,8.0*h/t);if(res<0.01||q.y>9.0)break;t+=clamp(h*0.7,0.25,4.0);}
+ return clamp(res,0.0,1.0);}
+float pshadow(vec3 p){float res=1.0,t=0.1;
+ for(int i=0;i<24;i++){float h=palms(p+SUN*t).x;res=min(res,7.0*h/t);if(res<0.02||t>18.0)break;t+=max(h,0.08);}
+ return clamp(res,0.0,1.0);}
+float bshadow(vec3 p){vec3 d=uBk-p;float al=dot(d,SUN);if(al<0.0)return 1.0;float ds=length(d-SUN*al);return 1.0-0.7*(1.0-smoothstep(0.1,0.42+al*0.012,ds));}
+const vec3 SUNC=vec3(1.0,0.60,0.32)*3.6;
+vec3 ambc(vec3 n){return mix(vec3(0.40,0.26,0.30),vec3(0.26,0.26,0.58),0.5+0.5*n.y)*0.45;}
+vec3 glowL(vec3 p,vec3 n){vec3 ld=vec3(uBk.x,0.3,uBk.z)-p;float dl=dot(ld,ld);return vec3(1.0,0.78,0.45)*uGlow*6.0*max(dot(n,ld/sqrt(dl+1e-4)),0.0)/(1.0+dl*0.6);}
+vec3 shadeCity(vec3 p,vec3 rd){
+ vec3 q;vec4 hh;float H,kind;cityQ(p,q,hh,H,kind);
+ vec2 k=vec2(1.0,-1.0);float e=0.003;
+ vec3 n=normalize(k.xyy*cityD(p+k.xyy*e)+k.yyx*cityD(p+k.yyx*e)+k.yxy*cityD(p+k.yxy*e)+k.xxx*cityD(p+k.xxx*e));
+ vec3 alb=kind>1.5?vec3(0.88,0.78,0.62):mix(vec3(0.80,0.56,0.38),vec3(0.94,0.85,0.71),hh.y);
+ bool dome=kind<1.5&&hh.w>0.55&&q.y>H-0.02;
+ if(dome)alb=mix(vec3(0.10,0.32,0.55),vec3(0.86,0.62,0.26),step(0.5,hh.x));
+ float dif=max(dot(n,SUN),0.0);
+ vec3 col=alb*(dif*SUNC*0.75+ambc(n)*1.15);
+ col+=alb*vec3(1.0,0.58,0.28)*0.9*exp(-max(p.y,0.0)*0.9);
+ if(dome)col+=SUNC*0.10*pow(max(dot(n,normalize(SUN-rd)),0.0),30.0);
+ if(kind<1.5&&!dome&&abs(n.y)<0.4){
+  float w=abs(n.x)>abs(n.z)?q.z:q.x;float y=q.y;
+  vec2 g=vec2(w/0.5,y/0.62);vec2 f=fract(g),ic=floor(g);
+  float win=step(0.28,f.x)*step(f.x,0.72)*step(0.22,f.y)*step(f.y,0.74)*step(0.25,y)*step(y,H-0.3);
+  float r=hash(ic+hh.zw*31.0+n.xz*7.0);
+  float lit=step(0.40,r);
+  vec3 em=mix(vec3(1.0,0.55,0.20),vec3(1.0,0.82,0.52),fract(r*13.7))*(2.2+0.5*sin(uT*3.0+r*40.0));
+  col=mix(col,col*0.35,win*(1.0-lit));
+  col=mix(col,em,win*lit);}
+ if(kind>1.5){
+  float ring=1.0-smoothstep(0.05,0.09,abs(q.y-H*0.62-0.08));
+  col+=vec3(1.0,0.75,0.40)*(ring*1.6+step(H+0.02,q.y)*2.6)*(0.85+0.15*sin(uT*4.0+hh.x*20.0));}
+ return col;}
+vec3 shadeSand(vec3 p,vec3 rd,float t){
+ vec3 n=tnorm(p.xz,0.03+0.0015*t);
+ float fad=exp(-t*0.09);
+ vec2 rw=vec2(0.8,0.6);
+ float ph=dot(p.xz,rw)*15.0+noise(p.xz*1.1)*7.0+noise(p.xz*0.23)*9.0;
+ n=normalize(n+vec3(rw.x,0.0,rw.y)*cos(ph)*0.13*fad*smoothstep(0.8,0.97,n.y));
+ float r=length(p.xz);
+ vec3 alb=vec3(0.86,0.54,0.29)*(0.86+0.28*noise(p.xz*0.15));
+ float near=1.0-smoothstep(8.0,11.0,r);
+ float wet=(1.0-smoothstep(0.0,0.3,p.y))*near;
+ float veg=smoothstep(0.05,0.18,p.y)*(1.0-smoothstep(6.5,9.5,r+2.0*noise(p.xz*0.7)))*smoothstep(0.55,0.66,noise(p.xz*6.0)*0.55+noise(p.xz*17.0)*0.45);
+ alb=mix(alb,alb*0.55,wet);
+ alb=mix(alb,vec3(0.10,0.15,0.04),veg);
+ float dif=max(dot(n,SUN),0.0);
+ float sh=1.0;
+ if(dif>0.0){sh=tshadow(p+n*0.05);if(r<22.0&&sh>0.0)sh*=pshadow(p+n*0.05);sh*=bshadow(p);}
+ float bnc=max(0.0,dot(n,normalize(vec3(-SUN.x,0.0,-SUN.z))))*0.12;
+ vec3 col=alb*(dif*sh*SUNC+ambc(n)+bnc*vec3(1.0,0.6,0.35));
+ vec3 hv=normalize(SUN-rd);
+ col+=SUNC*0.05*pow(max(dot(n,hv),0.0),20.0)*sh*(1.0-veg);
+ float gl=step(0.992,hash(floor(p.xz*48.0)));
+ col+=vec3(1.0,0.9,0.7)*gl*sh*dif*fad*3.0*(1.0-veg);
+ col+=alb*glowL(p,n);
+ {float cm=cityM(p.z);if(cm>0.0){float u=abs(p.x-cxz(p.z));col+=alb*vec3(1.0,0.58,0.28)*cm*(0.9*exp(-(u-2.6)*(u-2.6)*1.5)+0.25*(1.0-smoothstep(3.0,16.0,u)))*(0.7+0.3*noise(p.xz*0.9));}}
+ return col;}
+float wh(vec2 q){
+ float h=0.012*noise(q*2.2+vec2(uT*0.3,uT*0.2))+0.006*noise(q*5.0-vec2(uT*0.45,0.0));
+ if(uRip>0.0){vec2 d=q-uBk.xz;float r=length(d);
+  for(int k=0;k<3;k++){float fr=(uRip-float(k)*0.45)*1.5;if(fr>0.0){float x=r-fr;h+=0.03*sin(x*11.0)*exp(-x*x*3.0)*exp(-uRip*0.35)/(1.0+r*0.4);}}}
+ return h;}
+vec3 shadeBook(vec3 p,vec3 rd,float id);
+vec3 shadeWater(vec3 p,vec3 rd){
+ vec2 q=p.xz;float e=0.02;float h0=wh(q);
+ vec3 n=normalize(vec3(h0-wh(q+vec2(e,0.0)),e,h0-wh(q+vec2(0.0,e))));
+ float fr=0.02+0.98*pow(1.0-max(dot(-rd,n),0.0),5.0);
+ vec3 rr=reflect(rd,n);
+ vec3 refl=skyc(rr);
+ vec2 pr=marchP(p+rr*0.02,rr,24.0);
+ if(pr.x>0.0){vec3 pp=p+rr*pr.x;refl=(pr.y<1.5?vec3(0.10,0.07,0.05):vec3(0.05,0.09,0.03))*(1.0+0.6*max(dot(normalize(pp.xz),SUN.xz),0.0))+vec3(0.3,0.2,0.1)*uGlow*0.3;}
+ vec2 br=marchB(p+rr*0.02,rr,4.0);
+ if(br.x>0.0)refl=shadeBook(p+rr*(br.x+0.02),rr,br.y);
+ float depth=-terrain(q);
+ vec3 body=mix(vec3(0.30,0.22,0.13),mix(vec3(0.05,0.14,0.12),vec3(0.01,0.04,0.05),smoothstep(0.15,0.45,depth)),smoothstep(0.0,0.14,depth))*(vec3(0.6,0.5,0.4)+SUNC*0.1);
+ vec3 col=mix(body,refl,fr);
+ col+=vec3(1.0,0.8,0.55)*pow(max(dot(rr,SUN),0.0),500.0)*40.0;
+ col+=vec3(0.9,0.85,0.75)*(1.0-smoothstep(0.0,0.05,depth))*0.12;
+ vec2 dq=q-uBk.xz;col+=vec3(1.0,0.78,0.45)*uGlow*1.3/(1.0+dot(dq,dq)*1.2);
+ return col;}
+vec3 shadeBook(vec3 p,vec3 rd,float id){
+ vec3 l=bookLocal(p);
+ vec2 e=vec2(0.0015,0.0);
+ vec3 n=normalize(vec3(bookD(p+e.xyy)-bookD(p-e.xyy),bookD(p+e.yxy)-bookD(p-e.yxy),bookD(p+e.yyx)-bookD(p-e.yyx)));
+ if(dot(n,rd)>0.0)n=-n;
+ float ax=abs(l.x);float c=cos(uFlap),s=sin(uFlap);
+ vec3 cp=vec3(c*ax+s*l.y-WB*0.5,-s*ax+c*l.y,l.z);
+ vec3 alb;float em=0.0;
+ if(id<1.5){
+  if(cp.y>0.006&&ax>0.03)alb=vec3(0.90,0.84,0.72);
+  else{alb=vec3(0.46,0.06,0.09);
+   float m=max(abs(cp.x)/(WB*0.5),abs(cp.z)/(LB*0.5));
+   float g=smoothstep(0.80,0.82,m)*(1.0-smoothstep(0.86,0.88,m));
+   float rr=length(cp.xz);g=max(g,1.0-smoothstep(0.006,0.012,abs(rr-0.085)));
+   g=max(g,(1.0-smoothstep(0.02,0.03,rr)));
+   alb=mix(alb,vec3(0.86,0.62,0.26),g);em=g;}}
+ else{alb=vec3(0.97,0.94,0.86);
+  vec3 pp=vec3(cp.x+WB*0.03,cp.y-0.034,cp.z);
+  if(pp.y>0.012){float row=floor(l.z*32.0);float ln=step(0.62,fract(l.z*32.0))*step(abs(pp.x),WB*(0.24+0.12*hash(vec2(row,sign(l.x)))))*step(abs(l.z),LB*0.40);alb*=1.0-0.22*ln;}
+  else alb*=0.86;}
+ float dif=max(dot(n,SUN),0.0);
+ vec3 col=alb*(dif*SUNC*bshadow(p+SUN*2.0)+ambc(n)+vec3(0.6,0.42,0.28)*max(-n.y,0.0)*0.6);
+ col+=SUNC*0.12*pow(max(dot(n,normalize(SUN-rd)),0.0),40.0);
+ if(id>1.5)col+=alb*SUNC*0.22*pow(max(dot(rd,SUN),0.0),2.0);
+ col+=vec3(1.0,0.85,0.55)*uGlow*(id>1.5?0.9:0.35);
+ col+=vec3(1.0,0.72,0.32)*em*(1.1+0.5*sin(uT*4.0));
+ return col;}
+vec3 shadePalm(vec3 p,vec3 rd,float id){
+ vec2 k=vec2(1.0,-1.0);float e=0.004;
+ vec3 n=normalize(k.xyy*palms(p+k.xyy*e).x+k.yyx*palms(p+k.yyx*e).x+k.yxy*palms(p+k.yxy*e).x+k.xxx*palms(p+k.xxx*e).x);
+ if(dot(n,rd)>0.0)n=-n;
+ vec3 alb=id<1.5?vec3(0.27,0.19,0.12)*(0.82+0.12*sin(p.y*30.0)+0.18*noise(vec2(p.y*12.0,atan(p.z,p.x)*6.0))):vec3(0.055,0.10,0.025)*(0.75+0.5*noise(p.xz*9.0+p.y*3.0));
+ float dif=max(dot(n,SUN),0.0);
+ float oc=id>1.5?0.55:1.0;
+ vec3 col=alb*(dif*SUNC*0.55*oc+ambc(n)*0.8);
+ if(id>1.5)col+=vec3(0.30,0.42,0.06)*SUNC*0.07*pow(max(dot(rd,SUN),0.0),6.0);
+ col+=alb*glowL(p,n);
+ return col;}
+void main(){
+ vec2 uv=(gl_FragCoord.xy*2.0-uRes)/uRes.y;
+ vec3 ro=uCam;vec3 ww=normalize(uTgt-ro);vec3 upv=vec3(sin(uRoll),cos(uRoll),0.0);
+ vec3 uu=normalize(cross(upv,ww));vec3 vv=cross(ww,uu);
+ vec3 rd=normalize(uv.x*uu+uv.y*vv+2.75*ww);
+ float tmax=480.0;
+ float tt=marchT(ro,rd,tmax);
+ float tw=-1.0;
+ if(rd.y<0.0){float t0=-ro.y/rd.y;vec3 wp=ro+rd*t0;if(dot(wp.xz,wp.xz)<220.0&&(tt<0.0||t0<tt)&&terrain(wp.xz)<0.0)tw=t0;}
+ float tH=tt<0.0?tmax:tt;if(tw>0.0)tH=tw;
+ vec2 pr=marchP(ro,rd,tH);if(pr.x>0.0)tH=pr.x;
+ vec2 cr=marchC(ro,rd,tH);if(cr.x>0.0)tH=cr.x;
+ vec2 br=marchB(ro,rd,tH);
+ vec3 col;bool sky=false;
+ if(br.x>0.0){tH=br.x;col=shadeBook(ro+rd*tH,rd,br.y);}
+ else if(cr.x>0.0)col=shadeCity(ro+rd*tH,rd);
+ else if(pr.x>0.0)col=shadePalm(ro+rd*tH,rd,pr.y);
+ else if(tw>0.0)col=shadeWater(ro+rd*tw,rd);
+ else if(tt>0.0)col=shadeSand(ro+rd*tt,rd,tt);
+ else{col=skyc(rd);sky=true;}
+ if(!sky)col=mix(col,fogc(rd),1.0-exp(-tH*0.0044));
+ vec3 lp=vec3(uBk.x,0.2,uBk.z);
+ if(uGlow>0.0){vec3 oc=lp-ro;float tc=dot(oc,rd);if(tc>0.0&&tc<tH+0.6){float d2=dot(oc,oc)-tc*tc;col+=vec3(1.0,0.78,0.45)*uGlow*0.05/(d2+0.03);}}
+ if(uBeam>0.0){vec2 o2=ro.xz-lp.xz,d2v=rd.xz;float tcb=-dot(o2,d2v)/max(dot(d2v,d2v),1e-4);
+  if(tcb>0.0&&tcb<tH){float dxz=length(o2+d2v*tcb);float y=ro.y+rd.y*tcb;col+=vec3(1.0,0.85,0.55)*uBeam*0.06/(dxz*dxz*2.5+0.06)*smoothstep(-0.1,0.6,y)*exp(-max(y,0.0)*0.12);}}
+ for(int k=0;k<14;k++){vec4 s=uTr[k];if(s.w>0.001){vec3 oc=s.xyz-ro;float tc=dot(oc,rd);
+  if(tc>0.05&&tc<tH+0.3){float a=(dot(oc,oc)-tc*tc)/(tc*tc);col+=vec3(1.0,0.80,0.45)*s.w*(5.0e-5/(a+9.0e-6))+vec3(1.0,0.9,0.7)*s.w*(4.0e-6/(a+4.0e-7));}}}
+ for(int k=0;k<8;k++){float zk=-58.5+float(k)*5.4;float cxk=cxz(zk);
+  for(int j=0;j<9;j++){float s=float(j)/4.0-1.0;float hj=hash(vec2(float(k),float(j)+0.5));
+   vec3 lp2=vec3(cxk+s*2.9,2.55-0.38*(1.0-s*s)+0.04*sin(uT*1.6+float(k)),zk+0.05*sin(uT*1.3+float(j)));
+   vec3 oc=lp2-ro;float tc=dot(oc,rd);
+   if(tc>0.05&&tc<tH+0.2){float a=(dot(oc,oc)-tc*tc)/(tc*tc);
+    vec3 lc=hj<0.6?vec3(1.0,0.62,0.25):(hj<0.8?vec3(1.0,0.35,0.30):vec3(0.45,0.95,0.80));
+    col+=lc*(0.75+0.25*sin(uT*5.0+hj*30.0))*(3.0e-5/(a+5.0e-6));}}}
+ for(int k=0;k<14;k++){float fk=float(k);float h1=hash(vec2(fk,2.9)),h2=hash(vec2(fk,5.3)),h3=hash(vec2(fk,9.1));
+  float zz=-60.0+h2*40.0;float yy=mod(uT*0.32*(0.6+h3)+h3*7.0,7.0);
+  vec3 mp=vec3(cxz(zz)+(h1-0.5)*26.0+0.3*sin(uT*0.5+fk),3.0+yy,zz);vec3 oc=mp-ro;float tc=dot(oc,rd);
+  if(tc>0.05&&tc<tH+0.3){float a=(dot(oc,oc)-tc*tc)/(tc*tc);
+   col+=vec3(1.0,0.60,0.28)*smoothstep(0.0,0.8,yy)*smoothstep(7.0,5.5,yy)*(0.8+0.2*sin(uT*3.0+fk))*(4.0e-5/(a+1.2e-5));}}
+ if(uGlow>0.0){for(int k=0;k<18;k++){float fk=float(k);float h1=hash(vec2(fk,1.3)),h2=hash(vec2(fk,7.7)),h3=hash(vec2(fk,4.1));
+  float an=6.2832*h1+uT*0.12*(h2-0.5);float rr=1.2+5.0*h2;float yy=mod(0.25*uT*(0.5+h3)+h3*3.0,3.6);
+  vec3 mp=vec3(cos(an)*rr,0.15+yy,sin(an)*rr);vec3 oc=mp-ro;float tc=dot(oc,rd);
+  if(tc>0.05&&tc<tH+0.3){float a=(dot(oc,oc)-tc*tc)/(tc*tc);float fl=0.6+0.4*sin(uT*5.0+fk*2.1);
+   col+=mix(vec3(1.0,0.82,0.45),vec3(0.55,1.0,0.80),h3)*uGlow*fl*smoothstep(3.6,2.4,yy)*smoothstep(0.0,0.4,yy)*(2.4e-5/(a+6.0e-6));}}}
+ col*=uFade*0.82;
+ col=(col*(2.51*col+0.03))/(col*(2.43*col+0.59)+0.14);
+ col=pow(clamp(col,0.0,1.0),vec3(0.4545));
+ float lu=dot(col,vec3(0.299,0.587,0.114));
+ col=mix(vec3(lu),col,1.22);
+ col=mix(col,col*col*(3.0-2.0*col),0.35);
+ col+=vec3(-0.015,-0.025,0.045)*(1.0-lu)+vec3(0.035,0.012,-0.03)*lu;
+ vec2 q=gl_FragCoord.xy/uRes;col*=0.6+0.4*pow(16.0*q.x*q.y*(1.0-q.x)*(1.0-q.y),0.2);
+ col+=(hash(gl_FragCoord.xy+fract(uT*7.0)*413.0)-0.5)*0.02;
+ gl_FragColor=vec4(col,1.0);}`;
+const ss=(a,b,x)=>{let t=(x-a)/(b-a);t=t<0?0:t>1?1:t;return t*t*(3-2*t)};
+const cx=z=>-1.2*Math.sin(z*0.06);
+const bx=z=>cx(z)+0.7*Math.sin(z*0.17+1.0)*ss(-1,-16,z);
+const by=z=>0.06+(2.75+0.45*Math.sin(z*0.09+0.5)-0.06)*ss(-0.4,-21,z);
+const gap=z=>-4+10.5*ss(-70,-50,z)+2.2*ss(-25,0,z);
+const TL=7.8;
+function uni(t){
+  const x=Math.min(1,Math.max(0,t/TL)),zb=-70+70*(1-Math.pow(1-x,2));
+  const land=ss(-5,-0.2,zb),after=Math.max(0,t-TL);
+  const flap=0.42+0.55*Math.sin(2*Math.PI*1.7*t);
+  const bk=[bx(zb),by(zb)+0.06*Math.sin(2*Math.PI*1.7*t-1.2)*(1-land)+0.015*Math.sin(t*2.4)*land,zb];
+  const dz=0.05,F0=[bx(zb+dz)-bx(zb),by(zb+dz)-by(zb),dz],fl=Math.hypot(...F0),F=F0.map(v=>v/fl);
+  const curv=(bx(zb+0.5)-2*bx(zb)+bx(zb-0.5))/0.25,bank=Math.max(-0.5,Math.min(0.5,-curv*25))*(1-land);
+  const R=[F[2],0,-F[0]],rl=Math.hypot(...R);for(let i=0;i<3;i++)R[i]/=rl;
+  const U0=[F[1]*R[2]-F[2]*R[1],F[2]*R[0]-F[0]*R[2],F[0]*R[1]-F[1]*R[0]];
+  const U=U0.map((v,i)=>v*Math.cos(bank)+R[i]*Math.sin(bank));
+  const zc=zb-gap(zb);
+  const cam=[bx(zc)*0.5-0.9+0.25*Math.sin(t*0.5),Math.max(by(zc),2.3)+1.05+0.07*Math.sin(t*1.3)+0.16*after,zc-0.22*after];
+  const w=ss(-24,-3,zb),early=[bk[0]+F[0]*7,bk[1]-0.6+F[1]*7,bk[2]+F[2]*7];
+  const tgt=[early[0]*(1-w),early[1]*(1-w)+0.85*w,early[2]*(1-w)];
+  const uTr=new Float32Array(56),inF=ss(0.3,1.2,t)*(1-land);
+  for(let k=0;k<14;k++){const tk=Math.max(0,t-(k+1)*0.035),xk=Math.min(1,tk/TL),zk=-70+70*(1-Math.pow(1-xk,2)),age=(k+1)*0.035;
+    const sw=Math.sin(k*2.39+t*3.1),cw=Math.cos(k*1.73+t*2.3);
+    uTr[k*4]=bx(zk)+sw*0.03*(k+1)*0.5;uTr[k*4+1]=by(zk)-0.03-0.6*age*age-0.012*k;uTr[k*4+2]=zk-0.25+cw*0.03*(k+1)*0.4;
+    uTr[k*4+3]=inF*(1-k/14)*(0.55+0.45*Math.sin(t*13+k*1.9))*(1+0.6*(k%3===0))}
+  return {uTr,uT:t,uFlap:flap*(1-land)+land*(0.07+0.02*Math.sin(t*2.3)),uRip:t-7.4,uGlow:ss(7.5,8.4,t),uBeam:Math.sin(Math.min(1,Math.max(0,(t-7.6)/1.6))*Math.PI),
+    uFade:ss(0,0.8,t),uRoll:0.05*Math.sin(t*0.9)*(1-land),uCam:cam,uTgt:tgt,uBk:bk,uBF:F,uBU:U};
+}
+function create(gl){
+  const ext=gl.getExtension('KHR_parallel_shader_compile');
+  const mk=(type,src)=>{const o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return o};
+  const vs=mk(gl.VERTEX_SHADER,VS),fs=mk(gl.FRAGMENT_SHADER,FS);
+  const pg=gl.createProgram();gl.attachShader(pg,vs);gl.attachShader(pg,fs);gl.bindAttribLocation(pg,0,'a');gl.linkProgram(pg);
+  let ok=false,loc=null,buf=null;
+  function ready(){if(ok)return true;if(ext&&!gl.getProgramParameter(pg,ext.COMPLETION_STATUS_KHR))return false;
+    if(!gl.getProgramParameter(pg,gl.LINK_STATUS))throw new Error('intro shader: '+(gl.getShaderInfoLog(fs)||'')+(gl.getProgramInfoLog(pg)||''));
+    buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    loc={};['uRes','uTr','uT','uFlap','uRip','uGlow','uBeam','uFade','uRoll','uCam','uTgt','uBk','uBF','uBU'].forEach(k=>loc[k]=gl.getUniformLocation(pg,k==='uTr'?'uTr[0]':k));
+    ok=true;return true}
+  return {ready,draw(t,w,h){if(!ready())return;const u=uni(t);gl.viewport(0,0,w,h);gl.useProgram(pg);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+    gl.uniform2f(loc.uRes,w,h);for(const k in u){if(k==='uTr')gl.uniform4fv(loc[k],u[k]);else if(Array.isArray(u[k]))gl.uniform3fv(loc[k],u[k]);else gl.uniform1f(loc[k],u[k])}gl.drawArrays(gl.TRIANGLES,0,3)}};
+}
+return {create,uni};
+})();
+
+const intro=$('#intro'),IEND=14.4;let iOn=false,iT0=0,iRaf=0,iAuto=false,iSkip=false,iDone=0;
+const icl=(x)=>x<0?0:x>1?1:x,iseg=(t,a,b)=>icl((t-a)/(b-a)),ie=(x)=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,ieo=(x)=>1-Math.pow(1-x,3);
+const iCv=$('#igl');let iG=null,iGL=null,iQ=.7,iFt=[],iLock=false,iReady=false,iWait=0,iFb=false,iDrawn=-1;
+try{iGL=iCv.getContext('webgl',{antialias:false,alpha:false,depth:false,stencil:false,powerPreference:'high-performance'});if(iGL)iG=IGL.create(iGL)}catch(e){iG=null}
+iCv.addEventListener('webglcontextlost',e=>{e.preventDefault();iG=null});
+const iEl={night:$('#inight'),st:$('#icard .st'),ins:Object.fromEntries($$('#icard [data-in]').map(e=>[e.dataset.in,e]))};
+function iSize(){const r=iCv.getBoundingClientRect(),base=r.width>0?Math.min(2560,r.width*(devicePixelRatio||1)):1920,w=Math.max(480,Math.round(base*iQ/16)*16),h=Math.round(w*9/16);
+  if(iCv.width!==w||iCv.height!==h){iCv.width=w;iCv.height=h}}
+function iTune(dt){iFt.push(dt);if(iFt.length<20)return;const a=iFt.reduce((x,y)=>x+y,0)/iFt.length;iFt=[];
+  if(a>.026&&iQ>.42){iQ=Math.max(.42,iQ-.12);iLock=true}else if(a<.0185&&!iLock&&iQ<1)iQ=Math.min(1,iQ+.1)}
+function iFrame(t,dt){
+  const night=iseg(t,8.5,9.5),gt=Math.min(t,12.5);
+  if(iG&&iReady&&gt!==iDrawn){if(dt>0)iTune(dt);iSize();try{iG.draw(gt,iCv.width,iCv.height);iDrawn=gt}catch(e){iG=null}}
+  iEl.night.style.opacity=iG&&iReady?night*.9:1;
+  /* end card */
+  const I=iEl.ins,fu=(el,a,d=.6,dy=18)=>{const p=ieo(iseg(t,a,a+d));el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dy}px)`};
+  iEl.st.setAttribute('stroke-dashoffset',1-ie(iseg(t,9.2,10.7)));iEl.st.style.opacity=1-iseg(t,10.9,11.5);
+  I.fill.style.opacity=ie(iseg(t,10.2,11.0));
+  {const p=ieo(iseg(t,10.5,11.3));I.word.style.opacity=p;I.word.style.transform=`translateX(${(1-p)*-30}px)`;I.word.style.filter=p<1?`blur(${(1-p)*6}px)`:'none'}
+  fu(I.e1,11.4);fu(I.e2,11.7,.4);fu(I.e3,11.85);fu(I.e4,12.2,.4);fu(I.e5,12.35,.7,24);
+  fu(I.tag,13.0,.8);fu(I.gn,13.7,.8,0);
+}
+function iLoop(now){if(!iOn)return;
+  if(iG&&!iReady){let ok=false;try{ok=iG.ready()}catch(e){iG=null}
+    if(ok)iReady=true;else if(iG&&now-iWait<5000){iT0=now;iRaf=requestAnimationFrame(iLoop);return}else iG=null}
+  if(!iG&&!iSkip&&!iFb){iFb=true;iT0=Math.min(iT0,now-8200)}
+  const t=iSkip?IEND:(now-iT0)/1000,dt=iLast?Math.min(.05,(now-iLast)/1000):0;iLast=now;
+  iFrame(Math.min(t,IEND),iSkip?0:dt);
+  if(t>=IEND){if(!iDone)iDone=now;if(iAuto&&now-iDone>4500){introClose(false);return}}
+  iRaf=requestAnimationFrame(iLoop)}
+function introPlay(auto=false){cancelAnimationFrame(iRaf);iOn=true;iAuto=auto;iDone=0;iLast=0;iFb=false;iDrawn=-1;iWait=performance.now();
+  iSkip=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  intro.classList.remove('out');intro.classList.add('show');iT0=performance.now();iRaf=requestAnimationFrame(iLoop)}
+function introNext(){if(!iOn)return;const t=(performance.now()-iT0)/1000;if(!iSkip&&t<IEND-.2){iT0=performance.now()-IEND*1000;iLast=0;return}introClose(true)}
+function introClose(startTimer){if(!iOn)return;iOn=false;intro.classList.add('out');
+  setTimeout(()=>{if(!iOn){intro.classList.remove('show');cancelAnimationFrame(iRaf)}},700);
+  if(startTimer&&!booth&&t0===null){t0=Date.now();hud()}if(booth)tick()}
+
+/* start */
+const h=location.hash;S[0].classList.add('on');
+const m=h.match(/^#s(\d+)$/);go(m?(+m[1]-1):0,0,true);
+if(h==='#booth')setBooth(true);if(h==='#script')script();
+setTimeout(()=>$('#hint').style.opacity=0,3500);
+}
+</script>
+</body>
+</html>
