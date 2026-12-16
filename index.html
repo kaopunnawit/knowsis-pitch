@@ -46,6 +46,20 @@ button{font:inherit;color:inherit}
 .dark .aitag{color:#b9c2cf}
 body.booth .aitag{right:450px}
 .dark .ev b{color:#eef1f5}
+.kqr{display:flex;align-items:center;gap:14px;flex:none}
+.kqr .qr{width:104px;padding:7px;border-radius:10px}
+.kqr span{font:600 20px/1.3 var(--fm);color:var(--ink2)}
+.dark .kqr span{color:#b9c2cf}
+body.booth .kqr{display:none}
+.cmp{border-collapse:collapse;width:100%;font-size:25px;line-height:1.3}
+.cmp th{font:600 18px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:0 18px 12px;vertical-align:bottom}
+.cmp td{padding:14px 18px;border-top:1px solid var(--rule);color:var(--ink2);vertical-align:top}
+.cmp td:first-child{color:var(--ink);font-weight:600;width:430px}
+.cmp td small{display:block;font:500 18px var(--fm);color:var(--ink2);margin-top:4px}
+.cmp .no{color:var(--bad)}
+.cmp .yes{color:var(--ok)}
+.cmp tr.k td{background:#fef3c7;color:#3b2a05;border-top:3px solid #c58a1a;font-weight:600}
+.cmp tr.k td:first-child{color:#3b2a05;font-size:30px}
 body.booth .s{padding-right:430px}
 body.booth .foot{right:430px}
 body.booth .ks{zoom:1.05}
@@ -352,11 +366,11 @@ body.booth #booth{display:flex}
   <div class="mark cov-mark" role="img" aria-label="Knowsis"><svg viewBox="36 21 88 88" aria-hidden="true"><path d="M39,33.9 C52,32.4 64,35 73.2,40.2 C66.2,44.6 63,49.8 63,56 C63,63.6 66.6,70.6 73,76 L73,82.9 C65,78.4 52,76.3 39,76.9 Z M121,33.9 C108,32.4 96,35 86.8,40.2 C93.8,44.6 97,49.8 97,56 C97,63.6 93.4,70.6 87,76 L87,82.9 C95,78.4 108,76.3 121,76.9 Z M80,37.6 C80.6,48 83.4,54.4 92.6,55.6 C83.4,56.8 80.6,63 80,72.6 C79.4,63 76.6,56.8 67.4,55.6 C76.6,54.4 79.4,48 80,37.6 Z M54.6,88.3 Q80,92.2 105.4,88.3 Q80,101.7 54.6,88.3 Z"/></svg></div>
   <aside class="notes">Only the Knowsis mark, glowing in the dark. Walk on, wait a beat, then press → as you start: the timer starts on the first press.
 SAY: "Good afternoon. Quick question: how many of you used AI this week?"
-TIME: the whole talk is planned at 6:44, leaving about 16 seconds spare inside 7:00. Each slide's notes are sized to its time. If you fall behind, cut the lines marked "If behind".</aside>
+TIME: the whole talk is planned at 6:26, under the mentor's 6:30 target and 34 seconds inside 7:00. Each slide's notes are sized to its time. If you fall behind, cut the lines marked "If behind".</aside>
 </section>
 
 <!-- 2 Issue: everyone uses AI -->
-<section class="s" data-t="13" data-title="Students use AI">
+<section class="s" data-t="12" data-title="Students use AI">
   <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI today: used by almost every student</span></div>
   <h2>Almost every student now studies with <span class="ai">AI</span>.</h2>
   <p class="lead">It's fast, it's easy, and it genuinely helps. Students who don't use it risk falling behind the ones who do.</p>
@@ -370,7 +384,7 @@ TIME: the whole talk is planned at 6:44, leaving about 16 seconds spare inside 7
 </section>
 
 <!-- 3 Issue: the risk -->
-<section class="s dark" data-t="18" data-title="The risk">
+<section class="s dark" data-t="17" data-title="The risk">
   <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI today: fast, but it can be wrong</span></div>
   <h2>But <span class="ai">AI</span> makes mistakes, and it can do our thinking for us.</h2>
   <div class="row" style="gap:40px">
@@ -382,7 +396,7 @@ IF ASKED: in the same PNAS study, a tutor version that gave hints instead of ans
 </section>
 
 <!-- 4 Team and stance -->
-<section class="s" data-t="50" data-title="Who we are">
+<section class="s" data-t="46" data-title="Who we are">
   <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>How we use AI: three jobs, a second AI checks, a person signs off</span></div>
   <h2>We're medical students. We see how hard medicine is to learn, because we live it.</h2>
   <p class="punch" style="font-size:42px;max-width:none;color:var(--red);margin:-12px 0 0">A misconception from <span class="ai">AI</span> slop today can become a wrong diagnosis tomorrow.</p>
@@ -417,8 +431,8 @@ IF ASKED: in the same PNAS study, a tutor version that gave hints instead of ans
   <aside class="notes">SAY: "We're medical students, so we live this problem." Pause, then slowly: "A misconception from AI slop today can become a wrong diagnosis tomorrow."
 Then: "I hold three roles in our student union: academic, IT and class vice president. And we built this bottom-up, for ourselves first, then our class."
 Point at the first highlight: "AI is a tool, not our brain. Scripts check every page, and a second AI cross-checks the first."
-Point at the second highlight: "Today a person still signs off. But in our parents' time, Wikipedia and Google weren't trusted either. Now we find PubMed papers through Google daily. In five years, we believe AI will be the next Google."
-Point at the GitHub card: "And AI helped us build it: over a hundred thousand lines of code and seventeen hundred commits, while doing well in medical school."
+Point at the second highlight: "Today a person still signs off. But in our parents' time, Wikipedia and Google weren't trusted either. In five years, we believe AI will be the next Google."
+Point at the GitHub card: "And AI helped us build it: over a hundred thousand lines of code, while doing well in medical school."
 If behind: drop the roles sentence. Name your teammates here once the box is filled.</aside>
 </section>
 
@@ -441,13 +455,13 @@ If behind: drop the roles sentence. Name your teammates here once the box is fil
 </section>
 
 <!-- What can be done -->
-<section class="s dark one" data-t="15" data-title="What can be done">
+<section class="s dark one" data-t="12" data-title="What can be done">
   <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>Made with AI, checked by people, used by our class</span></div>
   <h1 style="font-size:112px">What can be done using our product.</h1>
   <p class="q gold">Not just an idea.</p>
   <p class="sub" style="max-width:1400px">Everything you'll see next <span style="background:#fde68a;color:#3b2a05;padding:0 10px;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone">was sent to our class</span> to help medical students learn, and the feedback was overwhelmingly positive.</p>
   <p class="q" style="font-size:44px;max-width:1500px">Rest assured, the tool that made this possible is <span style="background:#fde68a;color:#3b2a05;padding:0 10px;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone">completely original</span>. This is the first time we present it.</p>
-  <aside class="notes">SAY: "Here's what our product can already do. Not just an idea: all of it went to our class, with overwhelmingly positive feedback. And the tool is completely original, shown here for the first time."</aside>
+  <aside class="notes">SAY: "Here's what our product already does. Not just an idea: it all went to our class, with overwhelmingly positive feedback. And it's completely original."</aside>
 </section>
 
 <!-- Handout ProMax -->
@@ -507,7 +521,7 @@ Say what AC stands for in your own words the first time.</aside>
 </section>
 
 <!-- Traction (our YouTube channel) -->
-<section class="s" data-t="13" data-title="Traction">
+<section class="s" data-t="12" data-title="Traction">
   <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>Made with AI, used by our class</span></div>
   <p style="margin:0 0 -24px;font:600 26px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--red)">Our YouTube Channel</p>
   <h2>We shipped it to our own class first.</h2>
@@ -519,7 +533,7 @@ Say what AC stands for in your own words the first time.</aside>
     </div>
     <div class="grow" style="min-height:0;position:relative"><div class="shot" style="position:absolute;top:0;right:0;width:88%;aspect-ratio:1180/620;background:#0f0f0f;border-color:#222"><img src="shots/yt-stats-crop.jpg" alt="YouTube Studio for Academic MDCU82, 3 Nov to 13 Dec: 4,038 views, 354.8 watch hours, top video CVS I episode 1 with 500 views"></div><div class="shot" style="position:absolute;left:0;bottom:0;width:60%;aspect-ratio:1400/665;background:#0f0f0f;border-color:#222;box-shadow:0 24px 60px -20px rgba(24,32,44,.55)"><img src="shots/yt-channel-crop.jpg" alt="The Academic MDCU82 channel page: 118 followers, 23 videos, with NS I and CVS I episodes"></div></div>
   </div>
-  <aside class="notes">SAY: "And we shipped it to our own class first. Our peer-tutoring videos passed four thousand views and three hundred and fifty hours watched during exams." Point at the QR code: "Scan it to see them."</aside>
+  <aside class="notes">SAY: "We shipped it to our own class first. Our tutoring videos passed four thousand views and three hundred and fifty hours watched during exams." Point at the QR code.</aside>
 </section>
 
 
@@ -534,7 +548,7 @@ Say what AC stands for in your own words the first time.</aside>
   <p class="sub">From <span class="ai">AI</span> transcription of <b style="color:#f2c46a">ANY</b> video.</p>
   <aside class="notes">SAY, then stop: "Pillar two: a lecture, easy to digest. From AI transcription of any video."</aside>
 </section>
-<section class="s" data-t="15" data-title="AI transcription">
+<section class="s" data-t="14" data-title="AI transcription">
   <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI transcribes the lecture, maps it and writes the quiz</span></div>
   <p style="margin:0 0 -24px;font:600 26px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--red)">Part of Knowsis · built into Flick, our student-made lecture platform</p>
   <h2 style="font-size:58px">Knowsis <span class="ai">AI</span>, built into Flick: the lecture player our class already uses.</h2>
@@ -548,11 +562,11 @@ Say what AC stands for in your own words the first time.</aside>
       <div><div class="shot" style="aspect-ratio:1158/720;max-height:420px"><img src="shots/flick-quiz.jpg" alt="Quiz from the lecture, question 2 of 7: the wrong pick C is marked red, the right answer E green, with Not quite, the answer is E, and a Watch this part (3:24) link" style="object-fit:contain"></div><p class="cap">A quiz from the lecture. A wrong pick shows the answer and the minute to rewatch.</p></div>
     </div>
   </div>
-  <aside class="notes">SAY: "Knowsis AI is built into Flick, our class's lecture player. The transcript sits beside the video, every timestamp jumps to that moment, and the quiz sends you back to the minute you missed."
+  <aside class="notes">SAY: "Knowsis AI is built into Flick, our class's lecture player: the transcript beside the video, every timestamp clickable, and a quiz that sends you back to the minute you missed."
 CHECK the wording on stage: say "we built" only for the parts you built (your FlickPlayer changes: the transcript beside the video, the AI quiz card, jumping to a timestamp). The quiz screenshot is the earlier tab version from your pull request; the merged version shows it as a card above the timer.</aside>
 </section>
 
-<section class="s" data-t="13" data-title="Fact-checked videos">
+<section class="s" data-t="11" data-title="Fact-checked videos">
   <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI fact-checks the tutoring videos and writes their notes</span></div>
   <p style="margin:0 0 -24px;font:600 26px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--red)">Knowsis <span class="ai">AI</span> fact-checks and writes the summary notes for our peer-tutoring studio</p>
   <h2 style="font-size:58px">Every tutoring video gets chapters and timestamps, and every correction is pinned to the minute.</h2>
@@ -562,7 +576,7 @@ CHECK the wording on stage: say "we built" only for the parts you built (your Fl
     <div style="flex:0 0 470px"><div class="shot" style="aspect-ratio:2808/1341;border-color:#222"><img src="shots/yt-insights-nov.jpg" alt="Channel insights for Academic MDCU82, November 2026: about 4 thousand views, 330.4 hours watched, 56 new followers, 118 followers in all"></div><p class="cap">November on our channel: 4 thousand views, 330 hours watched, 56 new followers.</p></div>
     <div style="flex:1;min-width:0"><div class="shot" style="aspect-ratio:1169/376;border-color:#222;background:#0f0f0f"><img src="shots/yt-comment.jpg" alt="A viewer comment on CVS I episode 1, hearted by the channel: please make good clips like this more often"></div><p class="cap"><b>Overwhelmingly positive feedback.</b> A viewer on CVS I episode 1 (503 views): "Please keep making clips like this."</p></div>
   </div>
-  <aside class="notes">SAY: "We use Knowsis AI to fact-check and write the notes for our peer-tutoring studio. Every correction is pinned to the minute, and the feedback has been overwhelmingly positive."</aside>
+  <aside class="notes">SAY: "We use Knowsis AI to fact-check and write the notes for our peer-tutoring studio, with every correction pinned to the minute."</aside>
 </section>
 
 <!-- 10 Bridge -->
@@ -603,26 +617,26 @@ Press → for the next slide: the desert intro plays and lands on the Knowsis co
 SAY: "Knowsis. Know, plus oasis. Study material you can check."</aside>
 </section>
 
-<!-- 11b The 2x2 -->
-<section class="s dark" data-t="11" data-title="Fast, or accurate">
-  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI speed, with checks for accuracy</span></div>
-  <h2>Fast, or accurate. Until now, never both.</h2>
-  <div class="quad">
-    <div class="ax x"></div><div class="ax y"></div>
-    <span class="lab" style="left:calc(50% + 18px);top:0">Accurate</span>
-    <span class="lab" style="left:calc(50% + 18px);bottom:0">Inaccurate</span>
-    <span class="lab" style="left:0;top:calc(50% + 14px)">Slow to use</span>
-    <span class="lab" style="right:0;top:calc(50% + 14px)">Fast to use</span>
-    <div class="dot" style="left:23%;top:22%"><i></i>Textbooks, slides</div>
-    <div class="dot" style="left:27%;top:80%"><i></i>Notes in group chats</div>
-    <div class="dot" style="left:79%;top:76%"><i></i><span class="ai">AI</span> chatbots</div>
-    <div class="dot k" style="left:77%;top:20%"><i></i>Knowsis</div>
-  </div>
-  <aside class="notes">SAY: "Today you choose. Textbooks are accurate but slow. AI chatbots are fast but get things wrong." Point to the top right: "Knowsis is both: AI speed, with checks."</aside>
+<!-- Competitors -->
+<section class="s" data-t="18" data-title="Competitors" style="gap:30px">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>Two AIs and a person, on your own lectures</span></div>
+  <p style="margin:0 0 -18px;font:600 26px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--red)">Competitors</p>
+  <h2 style="font-size:58px">Only Knowsis is built from your lectures, checked, and free.</h2>
+  <table class="cmp">
+    <tr><th></th><th>Built from your lecturer's slides?</th><th>Is every line checked?</th><th>Cost to students</th></tr>
+    <tr><td><span class="ai">AI</span> chatbots<small>ChatGPT, Gemini</small></td><td>Only if you paste them in</td><td class="no">No: errors and made-up references</td><td>Free tier; the best models are paid</td></tr>
+    <tr><td>Video courses and question banks<small>USMLE prep, Osmosis, AMBOSS</small></td><td class="no">No: a general syllabus</td><td class="yes">Yes, by experts</td><td class="no">Paid subscription</td></tr>
+    <tr><td>Tutoring schools</td><td>Sometimes</td><td>Depends on the tutor</td><td class="no">Paid by the course</td></tr>
+    <tr><td>Notes in group chats</td><td class="yes">Yes</td><td class="no">No</td><td class="yes">Free</td></tr>
+    <tr class="k"><td>Knowsis</td><td>Yes, your lecturer's own slides</td><td>Cited, checked by a second <span class="ai">AI</span>, signed by a person</td><td>Free, run as a non-profit</td></tr>
+  </table>
+  <div class="ev"><b>WHERE WE'RE WEAKER TODAY</b><span>Slower than a chatbot, because every line is checked</span><span>A person still has to sign off</span><span>Used in one class so far</span></div>
+  <aside class="notes">SAY: "Chatbots are fast but unchecked. Paid courses and question banks are checked, but generic, and you pay. Knowsis is built from your own lecturer's slides, checked line by line, and free. Where we're weaker: we're slower, a person still signs off, and we're in one class so far."
+Name no prices for the paid products unless you've checked them. The weaknesses strip is on purpose: the mentor asked us to show weaknesses.</aside>
 </section>
 
 <!-- 12 What Knowsis is -->
-<section class="s" data-t="14" data-title="What Knowsis is">
+<section class="s" data-t="12" data-title="What Knowsis is">
   <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>Runs on the AI you already have</span></div>
   <h2>One web app for all three parts, on the <span class="ai">AI</span> you already have.</h2>
   <div class="row" style="gap:64px;flex:1">
@@ -639,15 +653,16 @@ SAY: "Knowsis. Know, plus oasis. Study material you can check."</aside>
         <li>An API key, such as a university's Google Vertex <span class="ai">AI</span> quota (Chula has one)</li>
         <li>Models on your own laptop, fully offline</li>
       </ul>
+  <div style="margin-top:auto"><div class="kqr"><div class="qr" data-qr="https://knowsis.vercel.app"></div><span>Try it<br>knowsis.vercel.app</span></div></div>
     </div>
   </div>
-  <aside class="notes">SAY: "One web app for all three pillars, on the AI you already have: free pre-made decks, a twenty-dollar ChatGPT plan, your university's API key, or models on your own laptop."
+  <aside class="notes">SAY: "One web app for all three pillars, on the AI you already have: free decks, a ChatGPT plan, your university's key, or models on your own laptop."
 Point at the three cards on the home page from right to left if there's time.
 CHECK BEFORE STAGE: Thailand Business News (6 Dec 2026) reports AiPASS 3.0 with Nvidia will give up to 50,000 free API keys to eligible developers, with registration opening 4 January 2027. It doesn't say whether students qualify, so it's off the slide. Mention it only once you've checked eligibility on the official AiPASS page.</aside>
 </section>
 
 <!-- 13 Three gates -->
-<section class="s dark" data-t="16" data-title="Three gates">
+<section class="s dark" data-t="15" data-title="Three gates">
   <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI writes · code checks · a second AI checks · a person signs</span></div>
   <p style="margin:0 0 -24px;font:600 26px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:#f2c46a">What's new: what no <span class="ai">AI</span> chatbot does</p>
   <h2>Three checks stand between an <span class="ai">AI</span>'s answer and your class.</h2>
@@ -667,7 +682,7 @@ CHECK BEFORE STAGE: Thailand Business News (6 Dec 2026) reports AiPASS 3.0 with 
 
 
 <!-- 16 Real app: handout walk -->
-<section class="s" data-t="23" data-title="1 · In the real app" data-dwell="4000,4500,5000,5500,4000" style="gap:22px;padding-top:64px">
+<section class="s" data-t="21" data-title="1 · In the real app" data-dwell="3500,4000,4500,5000,4000" style="gap:22px;padding-top:64px">
   <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI wrote it · a second AI caught the error · a person approved</span></div>
   <h2 style="font-size:52px">Now you're the student. Heme metabolism, in the real app.</h2>
   <div class="row walkrow">
@@ -687,7 +702,7 @@ CHECK BEFORE STAGE: Thailand Business News (6 Dec 2026) reports AiPASS 3.0 with 
       <li data-cur="4"><b>Decided.</b> With the high flag settled, Exports and Publish unlock, logged under your name.</li>
     </ol>
   </div>
-  <p class="sim">Real Knowsis screens, 12–13 Dec 2026 · <b>sample lecture with recorded model replies</b></p>
+  <div class="row" style="align-items:center;justify-content:space-between;gap:24px;flex:none"><p class="sim">Real Knowsis screens, 12–13 Dec 2026 · <b>sample lecture with recorded model replies</b></p><div class="kqr"><div class="qr" data-qr="https://knowsis.vercel.app"></div><span>Try it<br>knowsis.vercel.app</span></div></div>
   <aside class="notes">Real screens from the live site. The screens move on by themselves, and the list on the right follows. Press → only to move to the next slide.
 SAY: "Now you're the student. Heme metabolism, in the real app." → "Done: the second AI flagged two lines." → "Here's your page. Look at this line." → "Lead inhibits ALA synthase. Wrong, and caught against the lecturer's own slide. I approve the fix." → "Only now can it be published, under my name."
 The simulated demo screens (handout running, result, recorded lecture, tutoring) are now in the appendix.</aside>
@@ -700,7 +715,7 @@ The simulated demo screens (handout running, result, recorded lecture, tutoring)
 
 
 <!-- 18b Real app: lecture and tutoring walk -->
-<section class="s" data-t="21" data-title="2 · 3 · In the real app" data-dwell="5000,4000,4500,4000,4000" style="gap:22px;padding-top:64px">
+<section class="s" data-t="20" data-title="2 · 3 · In the real app" data-dwell="4500,4000,4000,3500,4000" style="gap:22px;padding-top:64px">
   <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI transcribes, writes the quiz and builds both decks</span></div>
   <h2 style="font-size:52px">The recorded lecture, and the night before the exam.</h2>
   <div class="row walkrow">
@@ -720,7 +735,7 @@ The simulated demo screens (handout running, result, recorded lecture, tutoring)
       <li data-cur="4"><b>In class,</b> everyone scans in and answers from their own phone.</li>
     </ol>
   </div>
-  <p class="sim">Real Knowsis screens, 12–13 Dec 2026 · <b>recorded model replies; deck cards are previews</b></p>
+  <div class="row" style="align-items:center;justify-content:space-between;gap:24px;flex:none"><p class="sim">Real Knowsis screens, 12–13 Dec 2026 · <b>recorded model replies; deck cards are previews</b></p><div class="kqr"><div class="qr" data-qr="https://knowsis.vercel.app"></div><span>Try it<br>knowsis.vercel.app</span></div></div>
   <aside class="notes">Real screens from the live site. The screens move on by themselves. Press → only to move to the next slide.
 SAY: "A ninety-eight-minute lecture in Thai, transcribed with the English terms kept." → "Every quiz answer jumps back to the moment it was taught." → "Your notes become a deck to test yourself on." → "Your tutor gets the same card, with what to say." → "And the whole class answers from their phones."</aside>
 </section>
@@ -737,40 +752,95 @@ The research strip stays on screen; don't read it. IF ASKED for evidence, point 
 </section>
 
 <!-- Vision -->
-<section class="s dark" data-t="20" data-title="Vision" style="gap:36px">
+<section class="s dark" data-t="18" data-title="Vision" style="gap:36px">
   <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI you can check, for every student</span></div>
   <p style="margin:0 0 -20px;font:600 26px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:#f2c46a">Our vision</p>
   <h2>Every student learns with <span class="ai">AI</span> they can check.</h2>
   <div class="row" style="gap:28px;align-items:stretch">
     <div class="grow card" style="border-top:6px solid #7d93b2"><span class="small" style="font-family:var(--fm);font-size:20px">NOW · 2026</span><h3>Our class</h3><p style="font-size:24px">Handouts, lecture transcripts and tutoring videos made with <span class="ai">AI</span>, checked, and used by our class at MDCU.</p></div>
     <div class="grow card" style="border-top:6px solid #c58a1a"><span class="small" style="font-family:var(--fm);font-size:20px">NEXT · WITH THIS PRIZE</span><h3>Every MDCU student</h3><p style="font-size:24px">Free shared <span class="ai">AI</span> access with a Docchula account, and an accuracy scorecard on real lectures.</p></div>
-    <div class="grow card" style="border-top:6px solid #4f9a74"><span class="small" style="font-family:var(--fm);font-size:20px">THEN</span><h3>Every school, every content-heavy course</h3><p style="font-size:24px">Thai medical schools first, then life sciences, law, languages and more. Any model, even one on a laptop.</p></div>
+    <div class="grow card" style="border-top:6px solid #4f9a74"><span class="small" style="font-family:var(--fm);font-size:20px">THEN</span><h3>Every school, every content-heavy course</h3><p style="font-size:24px">23 Thai medical schools, planned to train over 3,000 doctors a year. Then life sciences, law, languages and more.</p></div>
     <div class="grow card" style="border-top:6px solid #d9a441"><span class="small" style="font-family:var(--fm);font-size:20px">IN 5 YEARS</span><h3><span class="ai">AI</span> as trusted as Google</h3><p style="font-size:24px">Because every line is cited, checked by a second <span class="ai">AI</span>, and signed by a person.</p></div>
   </div>
   <p class="punch" style="font-size:54px">Know + Oasis. Knowledge for all.</p>
-  <aside class="notes">SAY: "Our vision: every student learns with AI they can check. Today, our class. With this prize, every MDCU student, for free. Then every Thai medical school, and every content-heavy course. In five years, AI as trusted as Google. Knowledge for all."
+  <aside class="notes">SAY: "Our vision: every student learns with AI they can check. Today, our class. With this prize, every MDCU student, free. Then twenty-three Thai medical schools, and every content-heavy course. In five years, AI as trusted as Google."
+MARKET SIZE sources: 23 institutions offer medical programmes (Wikipedia, List of medical schools in Thailand); the higher education ministry plans over 3,000 new doctors a year from 2018 to 2027 (Bangkok Post, "Take care of our doctors"). The 3,000 is a plan, not a head count.
 The steps after "With this prize" are plans, not results: say them as goals.</aside>
 </section>
 
 
-<section class="s dark" data-t="17" data-title="Why 30,000 baht">
+<section class="s dark" data-t="27" data-title="Business model" style="gap:28px">
   <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>Most of the money pays for students' AI</span></div>
-  <div class="row" style="flex:1;gap:80px;align-items:center">
-    <div class="grow" style="display:flex;flex-direction:column;gap:40px">
-      <h2 style="font-size:60px">30,000 baht means no MDCU student has to pay for <span class="ai">AI</span> to study this way.</h2>
-      <div class="budget"><p style="font:500 22px var(--fm);color:#8b97a8;letter-spacing:.04em">WHAT IT PAYS FOR · ESTIMATES FROM LIST PRICES, 14 DEC 2026</p>
-        <p><b>22,000 ฿</b>Shared <span class="ai">AI</span> access: sign in with a Docchula account, no key needed, monthly cap</p>
+  <p style="margin:0 0 -16px;font:600 26px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:#f2c46a">Feasibility and business model</p>
+  <h2 style="font-size:58px">Free for students, run as a non-profit.</h2>
+  <div class="row" style="gap:40px;align-items:stretch;flex:1;min-height:0">
+    <div class="grow" style="display:flex;flex-direction:column;gap:22px">
+      <div class="card" style="border-top:6px solid #c58a1a;gap:8px;padding:24px 30px"><span class="small" style="font-family:var(--fm);font-size:20px">PHASE 1 · SEED, 2027</span><h3 style="font-size:32px">Grants and donations</h3><p style="font-size:24px">This prize starts it. Next, we'll ask our faculty, medical education bodies and government grants for support.</p></div>
+      <div class="card" style="border-top:6px solid #4f9a74;gap:8px;padding:24px 30px"><span class="small" style="font-family:var(--fm);font-size:20px">PHASE 2 · SCALE</span><h3 style="font-size:32px">Each school brings its own <span class="ai">AI</span></h3><p style="font-size:24px">A school plugs in its own <span class="ai">AI</span> quota or key, so each new student costs almost nothing. Any model works.</p></div>
+      <div class="card" style="border-top:6px solid #7d93b2;gap:8px;padding:24px 30px"><span class="small" style="font-family:var(--fm);font-size:20px">IT SUPPORT AND SECURITY</span><p style="font-size:24px">Built and run by our team. Students sign in with a Docchula account, so no student ever holds an <span class="ai">AI</span> key.</p></div>
+    </div>
+    <div class="grow card" style="gap:16px">
+      <p style="font:500 20px var(--fm);color:#8b97a8;letter-spacing:.04em">30,000 BAHT · ESTIMATES FROM LIST PRICES, 14 DEC 2026</p>
+      <div class="budget" style="font-size:25px"><p><b>22,000 ฿</b>Shared <span class="ai">AI</span> access for MDCU students, with a monthly cap</p>
         <p><b>5,000 ฿</b>An accuracy scorecard on real MDCU lectures</p>
         <p><b>3,000 ฿</b>Hosting, about 4 months</p></div>
-      <p class="lead">We'll publish every baht in a public spend log.</p>
+      <p style="font:500 20px var(--fm);color:#8b97a8;letter-spacing:.04em;margin-top:10px">WHAT <span class="ai">AI</span> COSTS PER ITEM · ESTIMATES</p>
+      <div class="budget" style="font-size:25px"><p><b>70–140 ฿</b>One checked handout</p>
+        <p><b>about 14 ฿</b>One lecture digest</p></div>
+      <p class="lead" style="font-size:28px;margin-top:auto">Every baht goes in a public spend log.</p>
     </div>
   </div>
-  <aside class="notes">SAY: "Thirty thousand baht means no MDCU student pays for AI to study this way: twenty-two thousand for shared AI access, five thousand for an accuracy scorecard on real lectures, three thousand for hosting. Every baht goes in a public log."
-22,000 baht is about $646: roughly 160 to 320 handouts, or about 1,600 lecture digests (estimates).</aside>
+  <aside class="notes">SAY: "How does it stay free? We run it as a non-profit. Phase one: this prize is our seed, then faculty and education grants. Phase two: each school plugs in its own AI, so each new student costs almost nothing. Thirty thousand baht: twenty-two for students' AI, five for an accuracy scorecard, three for hosting. Every baht in a public log."
+Say the donors as asks: no faculty, body or ministry has committed yet.
+Per-item costs come from 22,000 baht (about $646) buying roughly 160 to 320 handouts or about 1,600 lecture digests at list prices (estimates).
+IF ASKED about risks: AI errors slipping through (a second AI from another family plus a person's sign-off); costs growing (a monthly cap, then each school's own quota); privacy (Docchula sign-in, students hold no keys, lectures can stay on a local model); the team graduating (handover through the student union).
+IF ASKED what we build first with the money: shared AI access for every MDCU student, then the accuracy scorecard.</aside>
+</section>
+
+
+<!-- 21 Q&A -->
+<section class="s dark" data-t="11" data-title="Q&amp;A">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>Effort, with AI as a tool</span></div>
+  <div class="row" style="flex:1;gap:80px;align-items:center">
+    <div class="grow" style="display:flex;flex-direction:column;gap:36px">
+      <div class="vision">
+        <p>Effort alone makes good work.</p>
+        <p><span class="ai">AI</span> alone makes slop.</p>
+        <p class="gold">Effort, with <span class="ai">AI</span> as a tool, makes a masterpiece.</p>
+      </div>
+      <p class="punch" style="font-size:46px">Remember one thing: study with <span class="ai">AI</span> you can check.</p>
+      <h2 style="font-size:64px">Thank you. Questions?</h2>
+      <p class="lead">Try it at our booth, and vote for Knowsis. <span class="ph" style="padding:2px 12px;font-size:28px">[Booth number]</span></p>
+    </div>
+    <div style="flex:0 0 400px;text-align:center"><div class="qr" data-qr="https://knowsis.vercel.app" style="width:400px"></div><p class="qrt">knowsis.vercel.app</p></div>
+  </div>
+  <aside class="notes">SAY the three lines slowly: "Effort alone makes good work. AI alone makes slop. Effort, with AI as a tool, makes a masterpiece." Then: "Remember one thing: study with AI you can check. Thank you."
+EVENT PAGE (MIT Media Lab, read 14 Dec): pitches run 16-17 Dec, no times posted; 7 minutes plus 3 minutes of live Q&amp;A, Thai or English. Judges weigh Vision 30%, Innovation 25%, Impact 20%, Use of AI 15%, Communication 10%. The page posts no booth rules.
+IF ASKED "How can a medical student code?": tell your own story in about 30 seconds: how you started, what you built first, and how you use coding agents now. Be straight about how much AI wrote.
+Other answers (accuracy, both models wrong, why not just ChatGPT, data, after the prize, other schools) are in the pitch note and on the "If asked" appendix slide (End key).</aside>
+</section>
+
+<!-- Appendix: spare slides -->
+<!-- 11b The 2x2 -->
+<section class="s dark" data-t="0" data-title="Fast, or accurate (spare)" data-appendix>
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI speed, with checks for accuracy</span></div>
+  <h2>Fast, or accurate. Until now, never both.</h2>
+  <div class="quad">
+    <div class="ax x"></div><div class="ax y"></div>
+    <span class="lab" style="left:calc(50% + 18px);top:0">Accurate</span>
+    <span class="lab" style="left:calc(50% + 18px);bottom:0">Inaccurate</span>
+    <span class="lab" style="left:0;top:calc(50% + 14px)">Slow to use</span>
+    <span class="lab" style="right:0;top:calc(50% + 14px)">Fast to use</span>
+    <div class="dot" style="left:23%;top:22%"><i></i>Textbooks, slides</div>
+    <div class="dot" style="left:27%;top:80%"><i></i>Notes in group chats</div>
+    <div class="dot" style="left:79%;top:76%"><i></i><span class="ai">AI</span> chatbots</div>
+    <div class="dot k" style="left:77%;top:20%"><i></i>Knowsis</div>
+  </div>
+  <aside class="notes">SAY: "Today you choose. Textbooks are accurate but slow. AI chatbots are fast but get things wrong." Point to the top right: "Knowsis is both: AI speed, with checks."</aside>
 </section>
 
 <!-- 20 BBL and MIT -->
-<section class="s" data-t="16" data-title="What Bangkok Bank and MIT get">
+<section class="s" data-t="0" data-title="What Bangkok Bank and MIT get (spare)" data-appendix>
   <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>Labelled data on where AI goes wrong</span></div>
   <h2>What Bangkok Bank and MIT get from this</h2>
   <div class="row" style="gap:40px;flex:1">
@@ -785,27 +855,6 @@ The steps after "With this prize" are plans, not results: say them as goals.</as
   </div>
   <aside class="notes">SAY: "Bangkok Bank gets a prize that reaches every MDCU student's study night, auditable to the baht. MIT gets a working answer to how students should use AI, and labelled data on where AI goes wrong."
 Don't state either partner's intentions as fact. Background (public record): Bangkok Bank and Chula's LGO signed an MOU on education in Nov 2025.</aside>
-</section>
-
-<!-- 21 Q&A -->
-<section class="s dark" data-t="9" data-title="Q&amp;A">
-  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>Effort, with AI as a tool</span></div>
-  <div class="row" style="flex:1;gap:80px;align-items:center">
-    <div class="grow" style="display:flex;flex-direction:column;gap:36px">
-      <div class="vision">
-        <p>Effort alone makes good work.</p>
-        <p><span class="ai">AI</span> alone makes slop.</p>
-        <p class="gold">Effort, with <span class="ai">AI</span> as a tool, makes a masterpiece.</p>
-      </div>
-      <h2 style="font-size:64px">Thank you. Questions?</h2>
-      <p class="lead">Try it at our booth, and vote for Knowsis. <span class="ph" style="padding:2px 12px;font-size:28px">[Booth number]</span></p>
-    </div>
-    <div style="flex:0 0 400px;text-align:center"><div class="qr" data-qr="https://knowsis.vercel.app" style="width:400px"></div><p class="qrt">knowsis.vercel.app</p></div>
-  </div>
-  <aside class="notes">SAY the three lines slowly: "Effort alone makes good work. AI alone makes slop. Effort, with AI as a tool, makes a masterpiece." Then: "Thank you."
-EVENT PAGE (MIT Media Lab, read 14 Dec): pitches run 16-17 Dec, no times posted; 7 minutes plus 3 minutes of live Q&amp;A, Thai or English. Judges weigh Vision 30%, Innovation 25%, Impact 20%, Use of AI 15%, Communication 10%. The page posts no booth rules.
-IF ASKED "How can a medical student code?": tell your own story in about 30 seconds: how you started, what you built first, and how you use coding agents now. Be straight about how much AI wrote.
-Other answers (accuracy, both models wrong, why not just ChatGPT, data, after the prize, other schools) are in the pitch note and on the "If asked" appendix slide (End key).</aside>
 </section>
 
 <!-- Appendix: simulated demos -->
@@ -865,6 +914,8 @@ The fix is approved and pinned by itself after a few seconds: "The correction go
     <li>Schroeder NL, Kucera AC. Refutation text facilitates learning: a meta-analysis of between-subjects experiments. Educational Psychology Review. 2022;34:957–987.</li>
     <li>Yu TC, Wilson NC, Singh PP, et al. Medical students-as-teachers: a systematic review of peer-assisted teaching during medical school. Advances in Medical Education and Practice. 2011;2:157–172.</li>
     <li><span class="ai">AI</span> Ready ASEAN survey of Thai students, as reported by The Nation, February 2026.</li>
+    <li>Bangkok Post. Take care of our doctors (opinion). Ministry plan for over 3,000 medical graduates a year, 2018–2027.</li>
+    <li>Wikipedia. List of medical schools in Thailand: 23 institutions offer medical programmes.</li>
   </ul>
   <aside class="notes">Appendix. Every figure on the issue slides and the "why it works" strips comes from here.</aside>
 </section>
@@ -895,7 +946,7 @@ The fix is approved and pinned by itself after a few seconds: "The correction go
       <li><b>At the booth.</b> A judge code runs every role on Knowsis's account.</li>
     </ul>
   </div>
-  <p class="sim">Real screen from the live site, 12–13 Dec 2026</p>
+  <div class="row" style="align-items:center;justify-content:space-between;gap:24px;flex:none"><p class="sim">Real screen from the live site, 12–13 Dec 2026</p><div class="kqr"><div class="qr" data-qr="https://knowsis.vercel.app"></div><span>Try it<br>knowsis.vercel.app</span></div></div>
   <aside class="notes">Appendix. Features from the Knowsis pitch draft, with the real Library screen. Check each before saying it on stage.</aside>
 </section>
 
@@ -949,7 +1000,7 @@ SAY in your own words how much of the code you wrote with coding agents (the rep
     <div class="grow"><div class="shot" style="height:520px"><img src="shots/roles-local.jpg" alt="AI connections with the Fully local preset: gpt-oss 20B writes, Gemma 4 12B verifies, Whisper large-v3 transcribes" style="object-fit:contain;background:#f2f4f7"></div>
       <p class="cap"><b style="color:var(--ink)">Fully local.</b> gpt-oss writes, Gemma checks. No key, no cloud, no bill.</p></div>
   </div>
-  <p class="small">Connect with a ChatGPT plan, an API key, or models on your own computer. Real screens from <span class="ai">AI</span> connections.</p>
+  <div class="row" style="align-items:center;justify-content:space-between;gap:24px;flex:none"><p class="small">Connect with a ChatGPT plan, an API key, or models on your own computer. Real screens from <span class="ai">AI</span> connections.</p><div class="kqr"><div class="qr" data-qr="https://knowsis.vercel.app"></div><span>Try it<br>knowsis.vercel.app</span></div></div>
   <aside class="notes">SAY: "The pipeline never names a model. It asks for a writer and a verifier, and you decide who fills them." Point at "Other family".
 Then: "Or fully local. No key, no cloud, no bill. A lecture that isn't public never leaves your computer."
 IF ASKED about speed: measured on a MacBook Air M2 with 16 GB, local runs work but are slow (a 10-minute lecture took about 1 hour 18 minutes to transcribe). A GPU PC is the real target.</aside>
