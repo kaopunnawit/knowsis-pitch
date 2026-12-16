@@ -40,6 +40,12 @@ button{font:inherit;color:inherit}
 .foot{position:absolute;left:120px;right:120px;bottom:56px;display:flex;justify-content:space-between;font-size:22px;color:var(--ink2)}
 .dark .foot{color:#8d98a8}
 .s aside.notes{display:none}
+.ai{background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff!important;padding:0 .16em;border-radius:.16em;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.aitag{position:absolute;top:24px;right:120px;display:flex;align-items:center;gap:12px;font:500 20px/1.2 var(--fb);color:var(--ink2);max-width:1200px;z-index:2}
+.aitag b{flex:none;font:700 17px var(--fm);letter-spacing:.08em;color:#fff;background:linear-gradient(135deg,#7c3aed,#2563eb);border-radius:7px;padding:5px 10px}
+.dark .aitag{color:#b9c2cf}
+body.booth .aitag{right:450px}
+.dark .ev b{color:#eef1f5}
 body.booth .s{padding-right:430px}
 body.booth .foot{right:430px}
 body.booth .ks{zoom:1.05}
@@ -345,39 +351,41 @@ body.booth #booth{display:flex}
   <div class="cov-halo" aria-hidden="true"></div>
   <div class="mark cov-mark" role="img" aria-label="Knowsis"><svg viewBox="36 21 88 88" aria-hidden="true"><path d="M39,33.9 C52,32.4 64,35 73.2,40.2 C66.2,44.6 63,49.8 63,56 C63,63.6 66.6,70.6 73,76 L73,82.9 C65,78.4 52,76.3 39,76.9 Z M121,33.9 C108,32.4 96,35 86.8,40.2 C93.8,44.6 97,49.8 97,56 C97,63.6 93.4,70.6 87,76 L87,82.9 C95,78.4 108,76.3 121,76.9 Z M80,37.6 C80.6,48 83.4,54.4 92.6,55.6 C83.4,56.8 80.6,63 80,72.6 C79.4,63 76.6,56.8 67.4,55.6 C76.6,54.4 79.4,48 80,37.6 Z M54.6,88.3 Q80,92.2 105.4,88.3 Q80,101.7 54.6,88.3 Z"/></svg></div>
   <aside class="notes">Only the Knowsis mark, glowing in the dark. Walk on, wait a beat, then press → as you start: the timer starts on the first press.
-SAY: "Good afternoon. Let me start with a question: how many of you used AI this week?"
-RHYTHM (after the 2007 iPhone launch): one idea per slide, short lines, pauses. Problem, then three things, then "one app", then the name. Show each part, then recap the three before the ask.</aside>
+SAY: "Good afternoon. Quick question: how many of you used AI this week?"
+TIME: the whole talk is planned at 6:41, leaving about 19 seconds spare inside 7:00. Each slide's notes are sized to its time. If you fall behind, cut the lines marked "If behind".</aside>
 </section>
 
 <!-- 2 Issue: everyone uses AI -->
-<section class="s" data-t="20" data-title="Students use AI">
-  <h2>Almost every student now studies with AI.</h2>
+<section class="s" data-t="13" data-title="Students use AI">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI today: used by almost every student</span></div>
+  <h2>Almost every student now studies with <span class="ai">AI</span>.</h2>
   <p class="lead">It's fast, it's easy, and it genuinely helps. Students who don't use it risk falling behind the ones who do.</p>
   <div class="stats" style="gap:96px;margin-top:20px">
-    <div class="stat"><b>95%</b><span>of UK undergraduates use AI<br>in their studies</span></div>
+    <div class="stat"><b>95%</b><span>of UK undergraduates use <span class="ai">AI</span><br>in their studies</span></div>
     <div class="stat"><b>86%</b><span>of students across 16 countries,<br>over half of them every week</span></div>
-    <div class="stat"><b>90%</b><span>of Thai students use<br>generative AI regularly</span></div>
+    <div class="stat"><b>90%</b><span>of Thai students use<br>generative <span class="ai">AI</span> regularly</span></div>
   </div>
   <p class="src" style="margin-top:auto">HEPI Student Generative AI Survey 2026 · Digital Education Council Global AI Student Survey 2024 (3,839 students) · AI Ready ASEAN, reported by The Nation, Feb 2026</p>
-  <aside class="notes">SAY: "Almost every student studies with AI now. Ninety-five percent in the UK, eighty-six percent across sixteen countries, and about ninety percent of Thai students. It's fast, it's easy, and it really helps. If you don't use it, you fall behind."
-Keep it quick: this slide sets up the next one.</aside>
+  <aside class="notes">SAY: "Almost all of you. Ninety-five percent of UK students, eighty-six percent across sixteen countries, ninety percent of Thai students. AI is fast, and it helps."</aside>
 </section>
 
 <!-- 3 Issue: the risk -->
-<section class="s dark" data-t="24" data-title="The risk">
-  <h2>But AI makes mistakes, and it can do our thinking for us.</h2>
+<section class="s dark" data-t="18" data-title="The risk">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI today: fast, but it can be wrong</span></div>
+  <h2>But <span class="ai">AI</span> makes mistakes, and it can do our thinking for us.</h2>
   <div class="row" style="gap:40px">
     <div class="grow card"><b class="big">47%</b><p>of the references ChatGPT wrote for medical articles were made up. Only 7% were fully accurate.</p><p class="src">Bhattacharyya et al., Cureus 2023 · 115 references checked</p></div>
     <div class="grow card"><b class="big">−17%</b><p>Students who practised with plain ChatGPT scored 48% higher in practice, then 17% lower on the exam once it was taken away.</p><p class="src">Bastani et al., PNAS 2025 · high-school maths, field experiment</p></div>
   </div>
-  <aside class="notes">SAY: "But AI makes mistakes. When researchers checked the references ChatGPT wrote for medical articles, almost half were made up. And it can do the thinking for you: students who practised with plain ChatGPT did better in practice, then worse on the real exam."
-IF ASKED: in the same PNAS study, a tutor version that gave hints instead of answers largely removed the harm. That's the point: how you use AI decides whether it helps.</aside>
+  <aside class="notes">SAY: "But AI makes mistakes. Almost half the references ChatGPT wrote for medical articles were made up. And it can think for us: students who practised with plain ChatGPT scored seventeen percent lower once it was gone."
+IF ASKED: in the same PNAS study, a tutor version that gave hints instead of answers largely removed the harm. How you use AI decides whether it helps.</aside>
 </section>
 
 <!-- 4 Team and stance -->
-<section class="s" data-t="34" data-title="Who we are">
+<section class="s" data-t="50" data-title="Who we are">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>How we use AI: three jobs, a second AI checks, a person signs off</span></div>
   <h2>We're medical students. We see how hard medicine is to learn, because we live it.</h2>
-  <p class="punch" style="font-size:42px;max-width:none;color:var(--red);margin:-12px 0 0">A misconception from AI slop today can become a wrong diagnosis tomorrow.</p>
+  <p class="punch" style="font-size:42px;max-width:none;color:var(--red);margin:-12px 0 0">A misconception from <span class="ai">AI</span> slop today can become a wrong diagnosis tomorrow.</p>
   <div class="row" style="gap:56px;flex:1;align-items:stretch">
     <div style="flex:0 0 760px;display:flex;flex-direction:column;gap:16px">
       <div class="row" style="gap:26px;align-items:center"><img src="shots/logo-mdcu.png" alt="Faculty of Medicine, Chulalongkorn University" style="height:150px;width:auto;flex:none;object-fit:contain"><img src="shots/logo-union.png" alt="Student union of the Faculty of Medicine, Chulalongkorn University" style="height:160px;width:auto;flex:none;object-fit:contain">
@@ -390,32 +398,33 @@ IF ASKED: in the same PNAS study, a tutor version that gave hints instead of ans
       <p style="font-size:28px">Punnawit holds all three roles. <span class="ph" style="padding:2px 12px;font-size:24px">[Teammates' names]</span> work in the Academic division.</p>
     </div>
     <div class="grow card stance" style="padding:26px 30px;gap:10px">
-      <h3 style="font-size:36px">AI is a tool, not our brain.</h3>
-      <p style="font-size:22px">In our handouts, AI does three jobs and nothing else:</p>
+      <h3 style="font-size:36px"><span class="ai">AI</span> is a tool, not our brain.</h3>
+      <p style="font-size:22px">In our handouts, <span class="ai">AI</span> does three jobs and nothing else:</p>
       <ol style="font-size:21px;gap:4px">
         <li>Read the lecture slides and condense them, adding nothing from outside</li>
         <li>Draw flowcharts from those slides</li>
         <li>Match past-paper questions with student answer keys, and flag any that disagree</li>
       </ol>
-      <p style="font-size:22px;line-height:1.45;color:var(--ink)"><span style="background:#fde68a;color:#3b2a05;padding:1px 6px;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone">Then scripts check every page, and a second AI cross-checks the first.</span></p>
-      <p style="font-size:22px;line-height:1.45;color:var(--ink)"><span style="background:#fde68a;color:#3b2a05;padding:1px 6px;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone">Today we still need a human as the final gatekeeper. But in 5 years, we believe AI will be the next Wikipedia and Google.</span></p>
-      <p style="margin:0;font:500 17px var(--fm);letter-spacing:.04em;color:var(--ink2)">LIBRARY ENCYCLOPEDIA → WIKIPEDIA → GOOGLE → PUBMED → AI IN 5 YEARS</p>
+      <p style="font-size:22px;line-height:1.45;color:var(--ink)"><span style="background:#fde68a;color:#3b2a05;padding:1px 6px;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone">Then scripts check every page, and a second <span class="ai">AI</span> cross-checks the first.</span></p>
+      <p style="font-size:22px;line-height:1.45;color:var(--ink)"><span style="background:#fde68a;color:#3b2a05;padding:1px 6px;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone">Today we still need a human as the final gatekeeper. But in 5 years, we believe <span class="ai">AI</span> will be the next Wikipedia and Google.</span></p>
+      <p style="margin:0;font:500 17px var(--fm);letter-spacing:.04em;color:var(--ink2)">LIBRARY ENCYCLOPEDIA → WIKIPEDIA → GOOGLE → PUBMED → <span class="ai">AI</span> IN 5 YEARS</p>
       <div class="row" style="gap:20px;align-items:center;border-top:2px solid var(--rule);padding-top:14px;margin-top:4px">
         <img src="shots/gh-commits.png" alt="GitHub contributions for kaopunnawit: 1,114 commits, 109,039 lines added, ranked number 1" style="height:96px;width:auto;flex:none;border-radius:10px">
-        <div style="display:flex;flex-direction:column;gap:4px;min-width:0"><p style="margin:0;font:600 24px/1.2 var(--fd);color:var(--ink)">But the process of making this tool was made possible by AI.</p><p style="margin:0;font-size:20px">Over 100,000 lines of code and 1,700 commits on GitHub, while still doing well in medical school.</p></div>
+        <div style="display:flex;flex-direction:column;gap:4px;min-width:0"><p style="margin:0;font:600 24px/1.2 var(--fd);color:var(--ink)">But the process of making this tool was made possible by <span class="ai">AI</span>.</p><p style="margin:0;font-size:20px">Over 100,000 lines of code and 1,700 commits on GitHub, while still doing well in medical school.</p></div>
       </div>
     </div>
   </div>
-  <aside class="notes">SAY: "We're medical students, so we're the real users here. We see every day how hard it is to learn medicine."
-Pause, and say the line slowly: "A misconception from AI slop today can become a wrong diagnosis tomorrow."
-Then: "I work in the student union's Academic division, its IT division, and I'm vice president of our year's class committee. My teammates are from the Academic division." Then, with weight: "And this was built bottom-up. We made all of it for ourselves first, then shared it with our class. We're real users, seeing and solving the real issues."
-Then: "So we use AI in a balanced way. It's a tool, not our brain. In our handouts it does three jobs only." Point at the highlight: "Then scripts check every page, and a second AI cross-checks the first."
-Then the story, point at the second highlight: "Today we still need a human as the final gatekeeper. But think back to when the internet was new, in our parents' time. Wikipedia wasn't trusted. You could only cite the library encyclopedia. Searching Google for information was nearly banned, because it was seen as unreliable. Now it's normal to find and cite sources through Google, like PubMed for medical research." Beat. "AI is growing exponentially. In 5 years, we believe AI will be the next Wikipedia and Google."
-Then, pointing at the GitHub card: "But making this tool was made possible by AI. Over a hundred thousand lines of code and seventeen hundred commits on GitHub, while still doing well in medical school."</aside>
+  <aside class="notes">SAY: "We're medical students, so we live this problem." Pause, then slowly: "A misconception from AI slop today can become a wrong diagnosis tomorrow."
+Then: "I hold three roles in our student union: academic, IT and class vice president. And we built this bottom-up, for ourselves first, then our class."
+Point at the first highlight: "AI is a tool, not our brain. Scripts check every page, and a second AI cross-checks the first."
+Point at the second highlight: "Today a person still signs off. But in our parents' time, Wikipedia and Google weren't trusted either. Now we find PubMed papers through Google daily. In five years, we believe AI will be the next Google."
+Point at the GitHub card: "And AI helped us build it: over a hundred thousand lines of code and seventeen hundred commits, while doing well in medical school."
+If behind: drop the roles sentence. Name your teammates here once the box is filled.</aside>
 </section>
 
 <!-- Three pillars of every course -->
-<section class="s dark" data-t="10" data-title="Three pillars" style="gap:28px">
+<section class="s dark" data-t="9" data-title="Three pillars" style="gap:28px">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI turns each pillar into active learning</span></div>
   <h2>Every course stands on the same three pillars.</h2>
   <div class="pl" role="img" aria-label="A temple with three pillars: 1 lecture handout, 2 recorded lecture, 3 summary notes">
     <div class="pl-ped"></div>
@@ -428,26 +437,29 @@ Then, pointing at the GitHub card: "But making this tool was made possible by AI
       <div><h3>Summary notes</h3><p>Made by students before the exam</p></div>
     </div>
   </div>
-  <aside class="notes">SAY: "Almost every class, in every course, has three things in common. One, the lecture handout. Two, the recorded lecture. Three, the summary notes students make before the exam." Point at each pillar as you name it. One press to the next slide.</aside>
+  <aside class="notes">SAY: "Every course stands on three pillars: the lecture handout, the recorded lecture, and the summary notes before the exam." Point at each pillar as you name it.</aside>
 </section>
 
 <!-- What can be done -->
-<section class="s dark one" data-t="8" data-title="What can be done">
+<section class="s dark one" data-t="15" data-title="What can be done">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>Made with AI, checked by people, used by our class</span></div>
   <h1 style="font-size:112px">What can be done using our product.</h1>
   <p class="q gold">Not just an idea.</p>
   <p class="sub" style="max-width:1400px">Everything you'll see next <span style="background:#fde68a;color:#3b2a05;padding:0 10px;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone">was sent to our class</span> to help medical students learn, and the feedback was overwhelmingly positive.</p>
   <p class="q" style="font-size:44px;max-width:1500px">Rest assured, the tool that made this possible is <span style="background:#fde68a;color:#3b2a05;padding:0 10px;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone">completely original</span>. This is the first time we present it.</p>
-  <aside class="notes">SAY: "So what can be done using our product?" Beat. "And this isn't just an idea. Everything you're about to see was sent to our class to help medical students learn, and the feedback was overwhelmingly positive." Then: "Rest assured, the tool that made this possible is completely original. This is the first time we present it." One press to the first pillar.</aside>
+  <aside class="notes">SAY: "Here's what our product can already do. Not just an idea: all of it went to our class, with overwhelmingly positive feedback. And the tool is completely original, shown here for the first time."</aside>
 </section>
 
 <!-- Handout ProMax -->
-<section class="s dark one" data-t="5" data-title="Pillar 1: a handout">
+<section class="s dark one" data-t="4" data-title="Pillar 1: a handout">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI condenses the slides, draws flowcharts and matches past papers</span></div>
   <div class="pills"><span class="on">Handout</span><span>Lecture</span><span>Summary Note</span></div>
   <h1>A handout that tests you.</h1>
   <p class="sub">From the lecture slides.</p>
-  <aside class="notes">SAY, slowly, then stop: "Pillar one: a handout that tests you." One press to Handout ProMax.</aside>
+  <aside class="notes">SAY, then stop: "Pillar one: a handout that tests you."</aside>
 </section>
-<section class="s" data-t="20" data-title="Handout ProMax" style="gap:24px">
+<section class="s" data-t="17" data-title="Handout ProMax" style="gap:24px">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI condenses the slides, draws flowcharts and matches past papers</span></div>
   <h2 style="font-size:58px">Handout ProMax turns each lecture into pages you test yourself on.</h2>
   <div class="trio">
     <div><div class="shot" style="background:var(--paper);border:0;box-shadow:none"><img src="shots/ho-sst-hidden.jpg" alt="An interactive handout page on somatostatin analogs with key terms and answers hidden" style="object-fit:contain;object-position:center top"></div><p class="cap">Online, key terms and answers start hidden. Tap to reveal.</p></div>
@@ -456,17 +468,20 @@ Then, pointing at the GitHub card: "But making this tool was made possible by AI
   </div>
   <p style="font-size:26px">Some pages also mark <b>[USMLE]</b> board-exam angles, <b>x.)</b> common misconceptions and <b>m.)</b> mnemonics.</p>
   <p class="small">GI hormones: 20 topics, 48 past-paper items, 347 things to reveal. One of 19 GI lectures made this way, also as a GoodNotes PDF.</p>
-  <aside class="notes">SAY: "This is Handout ProMax. Each lecture becomes pages you test yourself on, instead of re-reading. Key terms start hidden." Then: "Tap, and you get the slide, a diagram drawn from it, the past-paper questions on it, and at the bottom, a medical drama episode that shows the same case. We call that Netflix-based learning." Then: "Summary pages end with quiz and think questions. Some pages also flag USMLE angles, common misconceptions and mnemonics."</aside>
+  <aside class="notes">SAY: "Handout ProMax. AI condenses each lecture into pages you test yourself on. Key terms start hidden. Tap, and you get the slide, a flowchart, the past-paper questions, and a medical drama case. We call it Netflix-based learning."
+If behind: drop the last sentence.</aside>
 </section>
 
 <!-- 7 AC-based learning -->
 <section class="s dark one" data-t="5" data-title="Pillar 3: a summary note">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI matches past-paper questions and flags answer keys that disagree</span></div>
   <div class="pills"><span>Handout</span><span>Lecture</span><span class="on">Summary Note</span></div>
   <h1 style="font-size:104px">A high-yield active learning summary note for Exam review.</h1>
   <p class="sub">From summary notes and past papers.</p>
-  <aside class="notes">SAY, slowly, then stop: "Pillar three: a high-yield active learning summary note for exam review." One press to AC-based learning.</aside>
+  <aside class="notes">SAY, then stop: "Pillar three: a high-yield active learning summary note for exam review."</aside>
 </section>
-<section class="s" data-t="20" data-title="AC-based learning">
+<section class="s" data-t="17" data-title="AC-based learning">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI matches past-paper questions and flags answer keys that disagree</span></div>
   <h2 style="font-size:58px">AC-based learning: every past-paper question, tied to the concept it tests.</h2>
   <div class="row" style="gap:56px;flex:1;min-height:0">
     <div style="flex:0 0 340px;min-height:0;display:flex;flex-direction:column"><div class="shot" style="height:498px;flex:none;background:#fff"><img src="shots/ns-ac-contents.jpg" alt="First page of the NS I AC-based learning handout: 121 concepts, 529 questions, and a contents table of 15 sections" style="object-fit:contain;object-position:center top"></div><p class="cap">Page 1 of 229: the contents.</p></div>
@@ -487,12 +502,13 @@ Then, pointing at the GitHub card: "But making this tool was made possible by AI
       </ul>
     </div>
   </div>
-  <aside class="notes">SAY: "AC-based learning. We take years of past-paper questions and sort each one under the concept it tests. For one course, that's a hundred and twenty-one concepts and five hundred and twenty-nine questions, in fifteen sections." Then: "Inside, every concept has blanks to fill in, then the real past-paper questions on it. At the back, every concept is explained again in Thai." Then: "Our tutors teach live from it."
+  <aside class="notes">SAY: "AC-based learning. We sort years of past-paper questions under the concept each one tests, and AI flags answer keys that disagree. One course: a hundred and twenty-one concepts, five hundred and twenty-nine questions. Our tutors teach live from it."
 Say what AC stands for in your own words the first time.</aside>
 </section>
 
 <!-- Traction (our YouTube channel) -->
-<section class="s" data-t="20" data-title="Traction">
+<section class="s" data-t="13" data-title="Traction">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>Made with AI, used by our class</span></div>
   <p style="margin:0 0 -24px;font:600 26px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--red)">Our YouTube Channel</p>
   <h2>We shipped it to our own class first.</h2>
   <div class="row" style="gap:56px;flex:1;min-height:0">
@@ -503,7 +519,7 @@ Say what AC stands for in your own words the first time.</aside>
     </div>
     <div class="grow" style="min-height:0;position:relative"><div class="shot" style="position:absolute;top:0;right:0;width:88%;aspect-ratio:1180/620;background:#0f0f0f;border-color:#222"><img src="shots/yt-stats-crop.jpg" alt="YouTube Studio for Academic MDCU82, 3 Nov to 13 Dec: 4,038 views, 354.8 watch hours, top video CVS I episode 1 with 500 views"></div><div class="shot" style="position:absolute;left:0;bottom:0;width:60%;aspect-ratio:1400/665;background:#0f0f0f;border-color:#222;box-shadow:0 24px 60px -20px rgba(24,32,44,.55)"><img src="shots/yt-channel-crop.jpg" alt="The Academic MDCU82 channel page: 118 followers, 23 videos, with NS I and CVS I episodes"></div></div>
   </div>
-  <aside class="notes">SAY: "We didn't start with a pitch. We shipped to our own class first." "Our peer-tutoring videos passed four thousand views during the exam period. Scan the code if you want to see them." Point at the channel page: "This is the channel: 23 videos so far, and 118 classmates following it."</aside>
+  <aside class="notes">SAY: "And we shipped it to our own class first. Our peer-tutoring videos passed four thousand views and three hundred and fifty hours watched during exams." Point at the QR code: "Scan it to see them."</aside>
 </section>
 
 
@@ -511,31 +527,34 @@ Say what AC stands for in your own words the first time.</aside>
 
 
 <!-- 9 Transcription -->
-<section class="s dark one" data-t="5" data-title="Pillar 2: a lecture">
+<section class="s dark one" data-t="6" data-title="Pillar 2: a lecture">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI transcribes the lecture, maps it and writes the quiz</span></div>
   <div class="pills"><span>Handout</span><span class="on">Lecture</span><span>Summary Note</span></div>
   <h1>A lecture, easy to digest.</h1>
-  <p class="sub">From AI transcription of <b style="color:#f2c46a">ANY</b> video.</p>
-  <aside class="notes">SAY, slowly, then stop: "Pillar two: a lecture, easy to digest. From AI transcription of any video." One press to the Flick slide.</aside>
+  <p class="sub">From <span class="ai">AI</span> transcription of <b style="color:#f2c46a">ANY</b> video.</p>
+  <aside class="notes">SAY, then stop: "Pillar two: a lecture, easy to digest. From AI transcription of any video."</aside>
 </section>
 <section class="s" data-t="15" data-title="AI transcription">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI transcribes the lecture, maps it and writes the quiz</span></div>
   <p style="margin:0 0 -24px;font:600 26px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--red)">Part of Knowsis · built into Flick, our student-made lecture platform</p>
-  <h2 style="font-size:58px">Knowsis AI, built into Flick: the lecture player our class already uses.</h2>
+  <h2 style="font-size:58px">Knowsis <span class="ai">AI</span>, built into Flick: the lecture player our class already uses.</h2>
   <div class="row" style="gap:28px;flex:1;min-height:0">
     <div style="flex:0 0 960px;display:flex;flex-direction:column"><div class="shot" style="height:534px"><img src="shots/tx-transcript.jpg" alt="The class lecture player with the Cardiac Cycle recording beside its AI transcript, with headings and timestamp chips that jump the video"></div><p class="cap">The transcript sits beside the video. Each ▷ timestamp jumps to that moment.</p></div>
     <div class="grow" style="display:flex;flex-direction:column;gap:16px;min-width:0">
       <div class="row" style="gap:20px">
-        <div style="flex:1;min-width:0"><div class="shot" style="aspect-ratio:1459/812"><img src="shots/tx-notice.jpg" alt="A notice before the transcript opens: AI-generated content, AI can make mistakes, verify before relying on it" style="object-position:center"></div><p class="cap">It opens with a warning: AI can make mistakes.</p></div>
+        <div style="flex:1;min-width:0"><div class="shot" style="aspect-ratio:1459/812"><img src="shots/tx-notice.jpg" alt="A notice before the transcript opens: AI-generated content, AI can make mistakes, verify before relying on it" style="object-position:center"></div><p class="cap">It opens with a warning: <span class="ai">AI</span> can make mistakes.</p></div>
         <div style="flex:1;min-width:0"><div class="shot" style="aspect-ratio:1459/812"><img src="shots/tx-fullscreen.jpg" alt="Full-screen transcript with an outline and a lecture map flowchart"></div><p class="cap">An outline and a lecture map for the whole hour.</p></div>
       </div>
       <div><div class="shot" style="aspect-ratio:1158/720;max-height:420px"><img src="shots/flick-quiz.jpg" alt="Quiz from the lecture, question 2 of 7: the wrong pick C is marked red, the right answer E green, with Not quite, the answer is E, and a Watch this part (3:24) link" style="object-fit:contain"></div><p class="cap">A quiz from the lecture. A wrong pick shows the answer and the minute to rewatch.</p></div>
     </div>
   </div>
-  <aside class="notes">SAY: "Flick is our class's recorded-lecture platform, made by students. The AI in it is part of Knowsis: we built AI transcription into the player our class already uses. The transcript sits beside the video, and every timestamp jumps to the moment it was taught." Then: "It always opens with a warning that AI can make mistakes." Then: "And you get a map of the whole lecture." Then: "Then a quiz from the lecture. Get one wrong and it shows the answer and the exact minute to rewatch."
+  <aside class="notes">SAY: "Knowsis AI is built into Flick, our class's lecture player. The transcript sits beside the video, every timestamp jumps to that moment, and the quiz sends you back to the minute you missed."
 CHECK the wording on stage: say "we built" only for the parts you built (your FlickPlayer changes: the transcript beside the video, the AI quiz card, jumping to a timestamp). The quiz screenshot is the earlier tab version from your pull request; the merged version shows it as a card above the timer.</aside>
 </section>
 
-<section class="s" data-t="15" data-title="Fact-checked videos">
-  <p style="margin:0 0 -24px;font:600 26px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--red)">Knowsis AI fact-checks and writes the summary notes for our peer-tutoring studio</p>
+<section class="s" data-t="13" data-title="Fact-checked videos">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI fact-checks the tutoring videos and writes their notes</span></div>
+  <p style="margin:0 0 -24px;font:600 26px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--red)">Knowsis <span class="ai">AI</span> fact-checks and writes the summary notes for our peer-tutoring studio</p>
   <h2 style="font-size:58px">Every tutoring video gets chapters and timestamps, and every correction is pinned to the minute.</h2>
   <div><div class="shot" style="width:1380px;aspect-ratio:1170/290"><img src="shots/yt-corrections.jpg" alt="Description of NS I episode 2, Physiology of the nervous system, listing 5 corrections, each with its timestamp"></div><p class="cap">NS I episode 2: five corrections, each at the minute it happened.</p></div>
   <div class="row" style="gap:36px;align-items:flex-start">
@@ -543,11 +562,12 @@ CHECK the wording on stage: say "we built" only for the parts you built (your Fl
     <div style="flex:0 0 470px"><div class="shot" style="aspect-ratio:2808/1341;border-color:#222"><img src="shots/yt-insights-nov.jpg" alt="Channel insights for Academic MDCU82, November 2026: about 4 thousand views, 330.4 hours watched, 56 new followers, 118 followers in all"></div><p class="cap">November on our channel: 4 thousand views, 330 hours watched, 56 new followers.</p></div>
     <div style="flex:1;min-width:0"><div class="shot" style="aspect-ratio:1169/376;border-color:#222;background:#0f0f0f"><img src="shots/yt-comment.jpg" alt="A viewer comment on CVS I episode 1, hearted by the channel: please make good clips like this more often"></div><p class="cap"><b>Overwhelmingly positive feedback.</b> A viewer on CVS I episode 1 (503 views): "Please keep making clips like this."</p></div>
   </div>
-  <aside class="notes">SAY: "We use Knowsis AI to fact-check and write the summary notes for our peer-tutoring studio, and the feedback has been overwhelmingly positive." Then: "Our tutors are students, and students make mistakes too. So every video is checked after it goes up, and each correction is pinned in the description at the exact minute. This one had five." Point at the chapters: "And every video is split into chapters with timestamps. This two-hour lab review has more than sixty, so you jump straight to the topic you need." Point at the insights: "In November alone, the channel had about four thousand views and three hundred and thirty hours watched. And students ask for more, like this comment on our first cardio video."</aside>
+  <aside class="notes">SAY: "We use Knowsis AI to fact-check and write the notes for our peer-tutoring studio. Every correction is pinned to the minute, and the feedback has been overwhelmingly positive."</aside>
 </section>
 
 <!-- 10 Bridge -->
-<section class="s dark" data-t="26" data-title="The stress test">
+<section class="s dark" data-t="21" data-title="The stress test">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>One AI workflow for any content-heavy course</span></div>
   <h2>Medicine is the stress test for learning.</h2>
   <p class="lead">Medical schools teach to global standards set by the WFME. There is a huge amount to learn, and a wrong fact can reach a patient.</p>
   <p class="lead" style="color:#eef1f5;margin-bottom:-12px">If it works for medicine, it works just as easily for other content-heavy courses:</p>
@@ -555,28 +575,26 @@ CHECK the wording on stage: say "we built" only for the parts you built (your Fl
   <p style="margin:-8px 0 0;font:400 24px var(--fb);color:#8d97a6;max-width:1500px">Quantitative courses like math and physics need a different way of learning, and we can fine-tune Knowsis for them. For now, it is tuned for content-heavy subjects with a lot to remember.</p>
   <p class="lead" style="color:#eef1f5">What you've seen so far is not what we're pitching today.</p>
   <p class="punch" style="font-size:54px">Today we're bringing you a real product that lets anyone make work like this. Three things, in fact.</p>
-  <aside class="notes">SAY: "This works in any field, but medicine is the stress test. We learn to global standards, there's a huge amount of it, and a wrong fact can reach a patient."
-Then, pointing at the gold subjects: "If it works for medicine, it works just as easily for other content-heavy courses: medicine first, then life sciences, sociopolitical studies, law, languages, and many more, like history, economics, psychology, pharmacy and nursing."
-If there is time: "Quantitative courses like math and physics need a different way of learning, and we can fine-tune Knowsis for them. For now, it is tuned for content-heavy subjects with a lot to remember."
-Then: "What you've seen so far is not what we're pitching today."
-Then: "Today we're bringing you a real product, not an idea, that lets anyone make work like this. Three things, in fact."
-One press to the next slide.</aside>
+  <aside class="notes">SAY: "Medicine is the stress test: a huge amount to learn, and a wrong fact can reach a patient. If it works here, it works for life sciences, law, languages and more." Point at the gold subjects.
+Then: "And what you've seen isn't our pitch. Our pitch is the product that lets anyone make it."
+IF ASKED about maths or physics: "Quantitative courses need a different way of learning, and we can fine-tune Knowsis for them. For now, it is tuned for content-heavy subjects with a lot to remember."</aside>
 </section>
 
 
 
 
 
-<section class="s dark one" data-t="8" data-title="One app">
+<section class="s dark one" data-t="7" data-title="One app">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>Three AI workflows, one app</span></div>
   <div class="pills"><span class="on">Handout</span><span class="on">Lecture</span><span class="on">Summary Note</span></div>
   <p class="q">A handout. A lecture. A summary note.<br>A handout. A lecture. A summary note.</p>
   <p class="q gold">These are not three tools. This is one app.</p>
-  <aside class="notes">SAY, with a beat between each: "A handout. A lecture. A summary note." Repeat it once. Then: "Are you getting it? These are not three tools. This is one app. And we call it…"
+  <aside class="notes">SAY, with a beat between each: "A handout. A lecture. A summary note. Not three tools. One app. We call it…"
 Press → for the next slide: the desert intro plays and lands on the Knowsis cover. It closes by itself; → skips ahead.</aside>
 </section>
 
 <!-- 11 Cover -->
-<section class="s dark" data-t="10" data-title="Knowsis" data-intro style="justify-content:center;gap:52px">
+<section class="s dark" data-t="16" data-title="Knowsis" data-intro style="justify-content:center;gap:52px">
   <div class="mark" style="font-size:56px"><svg viewBox="36 21 88 88" aria-hidden="true" style="width:76px;height:76px;fill:#d9a441"><path d="M39,33.9 C52,32.4 64,35 73.2,40.2 C66.2,44.6 63,49.8 63,56 C63,63.6 66.6,70.6 73,76 L73,82.9 C65,78.4 52,76.3 39,76.9 Z M121,33.9 C108,32.4 96,35 86.8,40.2 C93.8,44.6 97,49.8 97,56 C97,63.6 93.4,70.6 87,76 L87,82.9 C95,78.4 108,76.3 121,76.9 Z M80,37.6 C80.6,48 83.4,54.4 92.6,55.6 C83.4,56.8 80.6,63 80,72.6 C79.4,63 76.6,56.8 67.4,55.6 C76.6,54.4 79.4,48 80,37.6 Z M54.6,88.3 Q80,92.2 105.4,88.3 Q80,101.7 54.6,88.3 Z"/></svg>Knowsis™</div>
   <h1>Study material<br>you can check.</h1>
   <p class="lead" style="font-size:40px">Know + Oasis = Knowsis. Knowledge for all.</p>
@@ -586,7 +604,8 @@ SAY: "Knowsis. Know, plus oasis. Study material you can check."</aside>
 </section>
 
 <!-- 11b The 2x2 -->
-<section class="s dark" data-t="12" data-title="Fast, or accurate">
+<section class="s dark" data-t="11" data-title="Fast, or accurate">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI speed, with checks for accuracy</span></div>
   <h2>Fast, or accurate. Until now, never both.</h2>
   <div class="quad">
     <div class="ax x"></div><div class="ax y"></div>
@@ -596,15 +615,16 @@ SAY: "Knowsis. Know, plus oasis. Study material you can check."</aside>
     <span class="lab" style="right:0;top:calc(50% + 14px)">Fast to use</span>
     <div class="dot" style="left:23%;top:22%"><i></i>Textbooks, slides</div>
     <div class="dot" style="left:27%;top:80%"><i></i>Notes in group chats</div>
-    <div class="dot" style="left:79%;top:76%"><i></i>AI chatbots</div>
+    <div class="dot" style="left:79%;top:76%"><i></i><span class="ai">AI</span> chatbots</div>
     <div class="dot k" style="left:77%;top:20%"><i></i>Knowsis</div>
   </div>
-  <aside class="notes">SAY: "Here is how studying looks today. Textbooks and lecture slides are accurate, but they're slow. AI chatbots are fast, but they get things wrong. Notes in the group chat are neither." Point to the top right: "We want to be here. Fast, and accurate."</aside>
+  <aside class="notes">SAY: "Today you choose. Textbooks are accurate but slow. AI chatbots are fast but get things wrong." Point to the top right: "Knowsis is both: AI speed, with checks."</aside>
 </section>
 
 <!-- 12 What Knowsis is -->
-<section class="s" data-t="15" data-title="What Knowsis is">
-  <h2>One web app for all three parts, on the AI you already have.</h2>
+<section class="s" data-t="14" data-title="What Knowsis is">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>Runs on the AI you already have</span></div>
+  <h2>One web app for all three parts, on the <span class="ai">AI</span> you already have.</h2>
   <div class="row" style="gap:64px;flex:1">
     <div style="flex:0 0 880px;position:relative;display:flex;flex-direction:column;gap:14px">
       <div class="row" style="gap:20px;align-items:flex-end"><div class="bw" style="width:690px"><div class="bar"><i></i><i></i><i></i><span class="url">knowsis.vercel.app</span></div><div class="vp" style="flex:none;height:388px"><img src="shots/st-home.jpg" alt="Knowsis Studio home page: What do you want to make today? Three cards: Lecture Digested from a lecture video, Peer Tutoring Studio from handouts and past papers, Handout ProMax from a lecture PDF"></div></div>
@@ -614,61 +634,41 @@ SAY: "Knowsis. Know, plus oasis. Study material you can check."</aside>
     <div class="grow card" style="gap:16px">
       <h3>Runs on</h3>
       <ul class="plain" style="font-size:25px;gap:10px">
-        <li>Our pre-made decks: free, no AI needed</li>
+        <li>Our pre-made decks: free, no <span class="ai">AI</span> needed</li>
         <li>A ChatGPT Plus plan, $20 a month</li>
-        <li>An API key, such as a university's Google Vertex AI quota (Chula has one)</li>
+        <li>An API key, such as a university's Google Vertex <span class="ai">AI</span> quota (Chula has one)</li>
         <li>Models on your own laptop, fully offline</li>
       </ul>
-      <div class="ph" style="font-size:21px;padding:12px 18px">[AI Passport 3.0: free developer API keys, sign-up opens 4 Jan 2027. Say it once you've checked students qualify]</div>
     </div>
   </div>
-  <aside class="notes">This is the real home page (live site), with the phone view beside it. Point at the three cards from right to left.
-SAY: "Knowsis is one web app for all three parts. Bring a lecture handout, and you get Handout ProMax. Bring a recorded lecture, and you get Lecture Digested. Bring summary notes, and you get a peer-tutoring deck. Our pre-made decks are free. To make your own, it works with a twenty-dollar ChatGPT Plus plan, an API key like the Google Vertex AI quota many universities have, including Chula, or models on your own laptop."
-CHECK BEFORE STAGE: Thailand Business News (6 Dec 2026) reports AiPASS 3.0 with Nvidia will give up to 50,000 free API keys to eligible developers, with registration opening 4 January 2027 and service from 1 February. It doesn't say who is eligible or whether students qualify. Say it only once you've checked eligibility on the official AiPASS page.</aside>
+  <aside class="notes">SAY: "One web app for all three pillars, on the AI you already have: free pre-made decks, a twenty-dollar ChatGPT plan, your university's API key, or models on your own laptop."
+Point at the three cards on the home page from right to left if there's time.
+CHECK BEFORE STAGE: Thailand Business News (6 Dec 2026) reports AiPASS 3.0 with Nvidia will give up to 50,000 free API keys to eligible developers, with registration opening 4 January 2027. It doesn't say whether students qualify, so it's off the slide. Mention it only once you've checked eligibility on the official AiPASS page.</aside>
 </section>
 
 <!-- 13 Three gates -->
-<section class="s dark" data-t="12" data-title="Three gates">
-  <h2>Three checks stand between a model's answer and your class.</h2>
+<section class="s dark" data-t="16" data-title="Three gates">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI writes · code checks · a second AI checks · a person signs</span></div>
+  <p style="margin:0 0 -24px;font:600 26px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:#f2c46a">What's new: what no <span class="ai">AI</span> chatbot does</p>
+  <h2>Three checks stand between an <span class="ai">AI</span>'s answer and your class.</h2>
   <div class="gates">
     <div class="gate" style="border-color:#7d93b2"><span class="who">Code</span><h3>Every line cites its source</h3><p>Each bullet carries the slide, page or timestamp it came from, and code checks that the citation is real.</p></div>
     <div class="gate" style="border-color:#c58a1a"><span class="who">A second model</span><h3>Checked blind, by another family</h3><p>The checker sees only the line and the slide it cites, not the writer's reasoning.</p></div>
     <div class="gate" style="border-color:#4f9a74"><span class="who">You</span><h3>A person approves</h3><p>Export and publish stay locked until every high-severity flag has a decision, logged under the reviewer's name.</p></div>
   </div>
   <div class="flow"><span>Model writes</span><em>→</em><span>Cites</span><em>→</em><span>Checked blind</span><em>→</em><span>You approve</span><em>→</em><span class="sh">Shared</span></div>
-  <aside class="notes">SAY: "Our own workflow, built into the app as three checks. First, code: every line cites its slide." Then: "Second, a model from another company checks it blind." Then: "Third, you. Nothing goes out until a person signs off."</aside>
+  <aside class="notes">SAY: "This is what's new. Three checks stand between an AI's answer and your class. Code checks every citation. A second AI, from another company, checks it blind. And nothing goes out until a person signs."</aside>
 </section>
 
 <!-- 14 Handout running (demo) -->
-<section class="s" data-t="20" data-title="1 · Handout, running" data-demo="run" data-dwell="7000,17000" style="gap:22px;padding-top:64px">
-  <div class="row" style="align-items:flex-end;justify-content:space-between"><h2 style="font-size:56px">1 · A lecture handout in. A checked, testable handout out.</h2><p class="sim">Simulated screen, sped up · <b>sample lecture</b></p></div>
-  <div class="mock win"></div>
-  <div class="ev"><b>WHY IT WORKS</b><span>Testing yourself beats re-reading: <em>g = 0.51</em> · Adesope 2017</span><span>Residents who were tested remembered <em>39% vs 26%</em> six months later · Larsen 2009</span></div>
-  <aside class="notes">SAY: "Feature one, the lecture handout. It numbers the slides, plans topics in the lecturer's order, pulls the past-paper questions for this lecture, writes the pages, and then a second model checks every claim."
-It starts and runs by itself after a few seconds. Press → only to move to the next slide. Point at the strip: "Testing yourself beats re-reading. Residents who were tested remembered half as much again six months later."</aside>
-</section>
+
 
 <!-- 15 Result -->
-<section class="s" data-t="20" data-title="1 · Handout, result" data-demo="result" style="gap:26px;padding-top:64px">
-  <h2 style="font-size:56px">It doesn't say the handout is right. It says which lines need a person.</h2>
-  <div class="row" style="flex:1;gap:48px;min-height:0">
-    <div style="flex:0 0 760px;display:flex;flex-direction:column;gap:22px">
-      <div class="card" style="gap:18px">
-        <span class="small" style="font-family:var(--fm)">FACT-CHECK · SAMPLE LECTURE</span>
-        <p style="font-size:32px;color:var(--ink);line-height:1.35"><b>18 claims</b> checked blind by Gemini 4 Carbon: <b style="color:var(--ok)">16 supported</b>, <b style="color:var(--bad)">1 contradicted</b>, <b style="color:var(--warn)">1 unsupported or uncertain</b>.</p>
-        <div class="segs" id="segs" style="gap:6px"></div>
-        <p style="font-size:26px">2 flags, 2 still to review (1 high). Export is locked.</p>
-      </div>
-      <p class="sim">Counts from the sample run in the recorded demo, not an accuracy score.</p>
-    </div>
-    <div class="grow" style="min-height:0"><div class="shot" style="height:560px"><img src="shots/out-gi-hormones-tape.jpg" alt="A finished GI hormones handout page with lecture slides above cited bullets and blank tape targets"></div></div>
-  </div>
-  <div class="ev"><b>ON EVERY PAGE</b><span>Blanks you fill in: <em>d = 0.40</em> · Bertsch 2007</span><span>Misconception notes: <em>g = 0.41</em> · Schroeder &amp; Kucera 2022</span><span>Flowcharts: <em>g = 0.43</em> · Schroeder 2018</span></div>
-  <aside class="notes">SAY: read the fact-check line. Then: "It doesn't say the handout is right. It says which lines need a person." Point at the strip: "And every page is built on what research says helps: blanks you fill in yourself, notes that name the common misconception, and flowcharts."</aside>
-</section>
+
 
 <!-- 16 Real app: handout walk -->
-<section class="s" data-t="20" data-title="1 · In the real app" data-dwell="5000,5000,6000,7000,6000" style="gap:22px;padding-top:64px">
+<section class="s" data-t="23" data-title="1 · In the real app" data-dwell="4000,4500,5000,5500,4000" style="gap:22px;padding-top:64px">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI wrote it · a second AI caught the error · a person approved</span></div>
   <h2 style="font-size:52px">Now you're the student. Heme metabolism, in the real app.</h2>
   <div class="row walkrow">
     <div class="bw"><div class="bar"><i></i><i></i><i></i><span class="url">knowsis.vercel.app · Handout ProMax™</span></div>
@@ -688,31 +688,20 @@ It starts and runs by itself after a few seconds. Press → only to move to the 
     </ol>
   </div>
   <p class="sim">Real Knowsis screens, 12–13 Dec 2026 · <b>sample lecture with recorded model replies</b></p>
-  <aside class="notes">Real screens from the live site. The screens move on by themselves every 5 to 7 seconds, and the list on the right follows. Press → only to move to the next slide.
-SAY: "Now you're the student. It's heme metabolism tonight." → "It's done, and it's flagged two lines." → "Here's your page. Look at this line: lead inhibits ALA synthase." → "That's wrong, and the checker caught it against the lecturer's own slide. I approve the fix." → "Only now can it be exported or published, and my name is on the decision."
-This replaces the simulated review screen, which is now in the appendix.</aside>
+  <aside class="notes">Real screens from the live site. The screens move on by themselves, and the list on the right follows. Press → only to move to the next slide.
+SAY: "Now you're the student. Heme metabolism, in the real app." → "Done: the second AI flagged two lines." → "Here's your page. Look at this line." → "Lead inhibits ALA synthase. Wrong, and caught against the lecturer's own slide. I approve the fix." → "Only now can it be published, under my name."
+The simulated demo screens (handout running, result, recorded lecture, tutoring) are now in the appendix.</aside>
 </section>
 
 <!-- 17 Lecture (demo) -->
-<section class="s" data-t="20" data-title="2 · Recorded lecture" data-demo="lecture" data-dwell="6000,10000,9000" style="gap:22px;padding-top:64px">
-  <div class="row" style="align-items:flex-end;justify-content:space-between"><h2 style="font-size:56px">2 · A lecture link becomes chapters and a quiz.</h2><p class="sim">Simulated screen · <b>real title and length, sample transcript</b></p></div>
-  <div class="mock win"></div>
-  <div class="ev"><b>WHY IT WORKS</b><span>Captions help understanding, across 100+ studies · Gernsbacher 2015</span><span>A quiz after watching: practice testing, <em>g = 0.61</em> · Adesope 2017</span></div>
-  <aside class="notes">SAY: "Feature two, the recorded lecture. A link becomes a transcript, chapters and a quiz, and each one jumps to the moment it was taught."
-It starts by itself, then the quiz comes up on its own: point at answer B and the jump to 10:00. Press → only to move to the next slide.</aside>
-</section>
+
 
 <!-- 18 Tutor fact-check (demo) -->
-<section class="s" data-t="20" data-title="3 · Summary notes and tutoring" data-demo="tutor" data-dwell="7000,9000" style="gap:22px;padding-top:64px">
-  <div class="row" style="align-items:flex-end;justify-content:space-between"><h2 style="font-size:56px">3 · Summary notes become a tutoring deck. Then the tutor gets checked too.</h2></div>
-  <div class="mock win"></div>
-  <div class="ev"><b>WHY IT WORKS</b><span>Peer teaching does as well as faculty teaching · Yu 2011, systematic review</span><span>Correcting a misconception directly: <em>g = 0.41</em> · Schroeder &amp; Kucera 2022</span></div>
-  <aside class="notes">SAY: "Feature three, summary notes. Knowsis turns them and the past papers into a student deck and a tutor deck. Then the same check turns on the tutor: what was said in the recording is checked against the handout."
-The fix is approved and pinned by itself after a few seconds: "The correction goes into the video description at 15:05. That's exactly what we've been doing by hand." (Simulated screen.)</aside>
-</section>
+
 
 <!-- 18b Real app: lecture and tutoring walk -->
-<section class="s" data-t="20" data-title="2 · 3 · In the real app" data-dwell="6000,5000,6000,5000,6000" style="gap:22px;padding-top:64px">
+<section class="s" data-t="21" data-title="2 · 3 · In the real app" data-dwell="5000,4000,4500,4000,4000" style="gap:22px;padding-top:64px">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI transcribes, writes the quiz and builds both decks</span></div>
   <h2 style="font-size:52px">The recorded lecture, and the night before the exam.</h2>
   <div class="row walkrow">
     <div class="bw"><div class="bar"><i></i><i></i><i></i><span class="url">Knowsis · Lecture Digested™ and Peer Tutoring Studio</span></div>
@@ -732,36 +721,57 @@ The fix is approved and pinned by itself after a few seconds: "The correction go
     </ol>
   </div>
   <p class="sim">Real Knowsis screens, 12–13 Dec 2026 · <b>recorded model replies; deck cards are previews</b></p>
-  <aside class="notes">Real screens from the live site. The screens move on by themselves every few seconds. Press → only to move to the next slide.
-SAY: "Here's the same thing with a recorded lecture: an hour and a half in Thai, with the English terms kept." → "Every quiz answer takes you back to the moment it was taught." → "The night before the exam, your notes become a deck you can test yourself on." → "Your tutor sees the same card, with what to say." → "And in the session, the whole class answers from their phones."
-If asked: the Library keeps every job and what still needs review; a paused job keeps its finished stages (see the appendix).</aside>
+  <aside class="notes">Real screens from the live site. The screens move on by themselves. Press → only to move to the next slide.
+SAY: "A ninety-eight-minute lecture in Thai, transcribed with the English terms kept." → "Every quiz answer jumps back to the moment it was taught." → "Your notes become a deck to test yourself on." → "Your tutor gets the same card, with what to say." → "And the whole class answers from their phones."</aside>
 </section>
 
 <!-- 19 Ask -->
-<section class="s dark one" data-t="8" data-title="Recap">
+<section class="s dark one" data-t="10" data-title="Recap">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI for speed, checks for accuracy</span></div>
   <div class="pills"><span class="on">Handout</span><span class="on">Lecture</span><span class="on">Summary Note</span></div>
   <h1>One app. Every line cited.</h1>
   <p class="sub">A handout that tests you. A lecture, easy to digest. A high-yield active learning summary note for exam review.</p>
-  <aside class="notes">SAY: "So: a handout that tests you, a lecture that is easy to digest, a high-yield active learning summary note for exam review. One app, and every line is cited." One press to the ask.</aside>
+  <div class="ev" style="justify-content:center;max-width:1600px"><b>BUILT ON WHAT RESEARCH SAYS WORKS</b><span>Testing yourself: <em>g = 0.51</em> · Adesope 2017</span><span>Fill-in blanks: <em>d = 0.40</em> · Bertsch 2007</span><span>Misconception notes: <em>g = 0.41</em> · Schroeder &amp; Kucera 2022</span><span>Peer teaching matches faculty · Yu 2011</span></div>
+  <aside class="notes">SAY: "A handout that tests you. A lecture, easy to digest. A summary note for exam review. One app, every line cited."
+The research strip stays on screen; don't read it. IF ASKED for evidence, point at it.</aside>
 </section>
 
-<section class="s dark" data-t="20" data-title="Why 30,000 baht">
+<!-- Vision -->
+<section class="s dark" data-t="20" data-title="Vision" style="gap:36px">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI you can check, for every student</span></div>
+  <p style="margin:0 0 -20px;font:600 26px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:#f2c46a">Our vision</p>
+  <h2>Every student learns with <span class="ai">AI</span> they can check.</h2>
+  <div class="row" style="gap:28px;align-items:stretch">
+    <div class="grow card" style="border-top:6px solid #7d93b2"><span class="small" style="font-family:var(--fm);font-size:20px">NOW · 2026</span><h3>Our class</h3><p style="font-size:24px">Handouts, lecture transcripts and tutoring videos made with <span class="ai">AI</span>, checked, and used by our class at MDCU.</p></div>
+    <div class="grow card" style="border-top:6px solid #c58a1a"><span class="small" style="font-family:var(--fm);font-size:20px">NEXT · WITH THIS PRIZE</span><h3>Every MDCU student</h3><p style="font-size:24px">Free shared <span class="ai">AI</span> access with a Docchula account, and an accuracy scorecard on real lectures.</p></div>
+    <div class="grow card" style="border-top:6px solid #4f9a74"><span class="small" style="font-family:var(--fm);font-size:20px">THEN</span><h3>Every school, every content-heavy course</h3><p style="font-size:24px">Thai medical schools first, then life sciences, law, languages and more. Any model, even one on a laptop.</p></div>
+    <div class="grow card" style="border-top:6px solid #d9a441"><span class="small" style="font-family:var(--fm);font-size:20px">IN 5 YEARS</span><h3><span class="ai">AI</span> as trusted as Google</h3><p style="font-size:24px">Because every line is cited, checked by a second <span class="ai">AI</span>, and signed by a person.</p></div>
+  </div>
+  <p class="punch" style="font-size:54px">Know + Oasis. Knowledge for all.</p>
+  <aside class="notes">SAY: "Our vision: every student learns with AI they can check. Today, our class. With this prize, every MDCU student, for free. Then every Thai medical school, and every content-heavy course. In five years, AI as trusted as Google. Knowledge for all."
+The steps after "With this prize" are plans, not results: say them as goals.</aside>
+</section>
+
+
+<section class="s dark" data-t="17" data-title="Why 30,000 baht">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>Most of the money pays for students' AI</span></div>
   <div class="row" style="flex:1;gap:80px;align-items:center">
     <div class="grow" style="display:flex;flex-direction:column;gap:40px">
-      <h2 style="font-size:60px">30,000 baht means no MDCU student has to pay for AI to study this way.</h2>
+      <h2 style="font-size:60px">30,000 baht means no MDCU student has to pay for <span class="ai">AI</span> to study this way.</h2>
       <div class="budget"><p style="font:500 22px var(--fm);color:#8b97a8;letter-spacing:.04em">WHAT IT PAYS FOR · ESTIMATES FROM LIST PRICES, 14 DEC 2026</p>
-        <p><b>22,000 ฿</b>Shared AI access: sign in with a Docchula account, no key needed, monthly cap</p>
+        <p><b>22,000 ฿</b>Shared <span class="ai">AI</span> access: sign in with a Docchula account, no key needed, monthly cap</p>
         <p><b>5,000 ฿</b>An accuracy scorecard on real MDCU lectures</p>
         <p><b>3,000 ฿</b>Hosting, about 4 months</p></div>
       <p class="lead">We'll publish every baht in a public spend log.</p>
     </div>
   </div>
-  <aside class="notes">SAY: "Why thirty thousand baht? Most of it pays the AI bill, so any MDCU student can sign in with their Docchula account and make a checked handout without paying for a model. Five thousand measures how accurate it is on real lectures, and the rest keeps it online. We'll publish every baht."
+  <aside class="notes">SAY: "Thirty thousand baht means no MDCU student pays for AI to study this way: twenty-two thousand for shared AI access, five thousand for an accuracy scorecard on real lectures, three thousand for hosting. Every baht goes in a public log."
 22,000 baht is about $646: roughly 160 to 320 handouts, or about 1,600 lecture digests (estimates).</aside>
 </section>
 
 <!-- 20 BBL and MIT -->
-<section class="s" data-t="20" data-title="What Bangkok Bank and MIT get">
+<section class="s" data-t="16" data-title="What Bangkok Bank and MIT get">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>Labelled data on where AI goes wrong</span></div>
   <h2>What Bangkok Bank and MIT get from this</h2>
   <div class="row" style="gap:40px;flex:1">
     <div class="grow card"><h3>Bangkok Bank</h3><ul class="plain" style="font-size:26px">
@@ -769,32 +779,73 @@ If asked: the Library keeps every job and what still needs review; a paused job 
       <li>A spend log you can audit, baht by baht</li>
       <li>Thai student talent, building tools for Thai education that any school can use</li></ul></div>
     <div class="grow card"><h3>MIT</h3><ul class="plain" style="font-size:26px">
-      <li>A working answer to how students should use AI: evidence and a human signature on every line</li>
-      <li>Every approved, edited or rejected flag is labelled data on where AI goes wrong (with consent)</li>
+      <li>A working answer to how students should use <span class="ai">AI</span>: evidence and a human signature on every line</li>
+      <li>Every approved, edited or rejected flag is labelled data on where <span class="ai">AI</span> goes wrong (with consent)</li>
       <li>Model-agnostic, down to models on a laptop: built for a Thai medical school, usable by any school</li></ul></div>
   </div>
-  <aside class="notes">SAY: "For Bangkok Bank, the prize reaches every MDCU student's study night, and you can audit every baht. For MIT, it's a working answer to how students should use AI: every line with its evidence and a person's signature. And every flag a person decides is data on where AI goes wrong."
+  <aside class="notes">SAY: "Bangkok Bank gets a prize that reaches every MDCU student's study night, auditable to the baht. MIT gets a working answer to how students should use AI, and labelled data on where AI goes wrong."
 Don't state either partner's intentions as fact. Background (public record): Bangkok Bank and Chula's LGO signed an MOU on education in Nov 2025.</aside>
 </section>
 
 <!-- 21 Q&A -->
-<section class="s dark" data-t="0" data-title="Q&amp;A">
+<section class="s dark" data-t="9" data-title="Q&amp;A">
+  <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>Effort, with AI as a tool</span></div>
   <div class="row" style="flex:1;gap:80px;align-items:center">
     <div class="grow" style="display:flex;flex-direction:column;gap:36px">
       <div class="vision">
         <p>Effort alone makes good work.</p>
-        <p>AI alone makes slop.</p>
-        <p class="gold">Effort, with AI as a tool, makes a masterpiece.</p>
+        <p><span class="ai">AI</span> alone makes slop.</p>
+        <p class="gold">Effort, with <span class="ai">AI</span> as a tool, makes a masterpiece.</p>
       </div>
       <h2 style="font-size:64px">Thank you. Questions?</h2>
       <p class="lead">Try it at our booth, and vote for Knowsis. <span class="ph" style="padding:2px 12px;font-size:28px">[Booth number]</span></p>
     </div>
     <div style="flex:0 0 400px;text-align:center"><div class="qr" data-qr="https://knowsis.vercel.app" style="width:400px"></div><p class="qrt">knowsis.vercel.app</p></div>
   </div>
-  <aside class="notes">SAY the three lines slowly, then: "Thank you. We're happy to take questions."
+  <aside class="notes">SAY the three lines slowly: "Effort alone makes good work. AI alone makes slop. Effort, with AI as a tool, makes a masterpiece." Then: "Thank you."
 EVENT PAGE (MIT Media Lab, read 14 Dec): pitches run 16-17 Dec, no times posted; 7 minutes plus 3 minutes of live Q&amp;A, Thai or English. Judges weigh Vision 30%, Innovation 25%, Impact 20%, Use of AI 15%, Communication 10%. The page posts no booth rules.
 IF ASKED "How can a medical student code?": tell your own story in about 30 seconds: how you started, what you built first, and how you use coding agents now. Be straight about how much AI wrote.
 Other answers (accuracy, both models wrong, why not just ChatGPT, data, after the prize, other schools) are in the pitch note and on the "If asked" appendix slide (End key).</aside>
+</section>
+
+<!-- Appendix: simulated demos -->
+<section class="s" data-t="0" data-title="1 · Handout, running (simulated)" data-appendix data-demo="run" data-dwell="7000,17000" style="gap:22px;padding-top:64px">
+  <div class="row" style="align-items:flex-end;justify-content:space-between"><h2 style="font-size:56px">1 · A lecture handout in. A checked, testable handout out.</h2><p class="sim">Simulated screen, sped up · <b>sample lecture</b></p></div>
+  <div class="mock win"></div>
+  <div class="ev"><b>WHY IT WORKS</b><span>Testing yourself beats re-reading: <em>g = 0.51</em> · Adesope 2017</span><span>Residents who were tested remembered <em>39% vs 26%</em> six months later · Larsen 2009</span></div>
+  <aside class="notes">SAY: "Feature one, the lecture handout. It numbers the slides, plans topics in the lecturer's order, pulls the past-paper questions for this lecture, writes the pages, and then a second model checks every claim."
+It starts and runs by itself after a few seconds. Press → only to move to the next slide. Point at the strip: "Testing yourself beats re-reading. Residents who were tested remembered half as much again six months later."</aside>
+</section>
+<section class="s" data-t="0" data-title="1 · Handout, result (simulated)" data-appendix data-demo="result" style="gap:26px;padding-top:64px">
+  <h2 style="font-size:56px">It doesn't say the handout is right. It says which lines need a person.</h2>
+  <div class="row" style="flex:1;gap:48px;min-height:0">
+    <div style="flex:0 0 760px;display:flex;flex-direction:column;gap:22px">
+      <div class="card" style="gap:18px">
+        <span class="small" style="font-family:var(--fm)">FACT-CHECK · SAMPLE LECTURE</span>
+        <p style="font-size:32px;color:var(--ink);line-height:1.35"><b>18 claims</b> checked blind by Gemini 4 Carbon: <b style="color:var(--ok)">16 supported</b>, <b style="color:var(--bad)">1 contradicted</b>, <b style="color:var(--warn)">1 unsupported or uncertain</b>.</p>
+        <div class="segs" id="segs" style="gap:6px"></div>
+        <p style="font-size:26px">2 flags, 2 still to review (1 high). Export is locked.</p>
+      </div>
+      <p class="sim">Counts from the sample run in the recorded demo, not an accuracy score.</p>
+    </div>
+    <div class="grow" style="min-height:0"><div class="shot" style="height:560px"><img src="shots/out-gi-hormones-tape.jpg" alt="A finished GI hormones handout page with lecture slides above cited bullets and blank tape targets"></div></div>
+  </div>
+  <div class="ev"><b>ON EVERY PAGE</b><span>Blanks you fill in: <em>d = 0.40</em> · Bertsch 2007</span><span>Misconception notes: <em>g = 0.41</em> · Schroeder &amp; Kucera 2022</span><span>Flowcharts: <em>g = 0.43</em> · Schroeder 2018</span></div>
+  <aside class="notes">SAY: read the fact-check line. Then: "It doesn't say the handout is right. It says which lines need a person." Point at the strip: "And every page is built on what research says helps: blanks you fill in yourself, notes that name the common misconception, and flowcharts."</aside>
+</section>
+<section class="s" data-t="0" data-title="2 · Recorded lecture (simulated)" data-appendix data-demo="lecture" data-dwell="6000,10000,9000" style="gap:22px;padding-top:64px">
+  <div class="row" style="align-items:flex-end;justify-content:space-between"><h2 style="font-size:56px">2 · A lecture link becomes chapters and a quiz.</h2><p class="sim">Simulated screen · <b>real title and length, sample transcript</b></p></div>
+  <div class="mock win"></div>
+  <div class="ev"><b>WHY IT WORKS</b><span>Captions help understanding, across 100+ studies · Gernsbacher 2015</span><span>A quiz after watching: practice testing, <em>g = 0.61</em> · Adesope 2017</span></div>
+  <aside class="notes">SAY: "Feature two, the recorded lecture. A link becomes a transcript, chapters and a quiz, and each one jumps to the moment it was taught."
+It starts by itself, then the quiz comes up on its own: point at answer B and the jump to 10:00. Press → only to move to the next slide.</aside>
+</section>
+<section class="s" data-t="0" data-title="3 · Summary notes and tutoring (simulated)" data-appendix data-demo="tutor" data-dwell="7000,9000" style="gap:22px;padding-top:64px">
+  <div class="row" style="align-items:flex-end;justify-content:space-between"><h2 style="font-size:56px">3 · Summary notes become a tutoring deck. Then the tutor gets checked too.</h2></div>
+  <div class="mock win"></div>
+  <div class="ev"><b>WHY IT WORKS</b><span>Peer teaching does as well as faculty teaching · Yu 2011, systematic review</span><span>Correcting a misconception directly: <em>g = 0.41</em> · Schroeder &amp; Kucera 2022</span></div>
+  <aside class="notes">SAY: "Feature three, summary notes. Knowsis turns them and the past papers into a student deck and a tutor deck. Then the same check turns on the tutor: what was said in the recording is checked against the handout."
+The fix is approved and pinned by itself after a few seconds: "The correction goes into the video description at 15:05. That's exactly what we've been doing by hand." (Simulated screen.)</aside>
 </section>
 
 <!-- Appendix: references -->
@@ -803,17 +854,17 @@ Other answers (accuracy, both models wrong, why not just ChatGPT, data, after th
   <ul class="plain refs">
     <li>Adesope OO, Trevisan DA, Sundararajan N. Rethinking the use of tests: a meta-analysis of practice testing. Review of Educational Research. 2017;87(3):659–701.</li>
     <li>Alpizar D, Adesope OO, Wong RM. A meta-analysis of signaling principle in multimedia learning environments. ETR&amp;D. 2020;68:2095–2119.</li>
-    <li>Bastani H, et al. Generative AI without guardrails can harm learning: evidence from high school mathematics. PNAS. 2025;122(26):e2422633122.</li>
+    <li>Bastani H, et al. Generative <span class="ai">AI</span> without guardrails can harm learning: evidence from high school mathematics. PNAS. 2025;122(26):e2422633122.</li>
     <li>Bertsch S, Pesta BJ, Wiscott R, McDaniel MA. The generation effect: a meta-analytic review. Memory &amp; Cognition. 2007;35(2):201–210.</li>
     <li>Bhattacharyya M, Miller VM, Bhattacharyya D, Miller LE. High rates of fabricated and inaccurate references in ChatGPT-generated medical content. Cureus. 2023;15(5):e39238.</li>
-    <li>Digital Education Council. Global AI Student Survey 2024 (3,839 students, 16 countries).</li>
+    <li>Digital Education Council. Global <span class="ai">AI</span> Student Survey 2024 (3,839 students, 16 countries).</li>
     <li>Gernsbacher MA. Video captions benefit everyone. Policy Insights from the Behavioral and Brain Sciences. 2015;2(1):195–202.</li>
-    <li>HEPI. Student Generative AI Survey 2026. Higher Education Policy Institute.</li>
+    <li>HEPI. Student Generative <span class="ai">AI</span> Survey 2026. Higher Education Policy Institute.</li>
     <li>Larsen DP, Butler AC, Roediger HL. Repeated testing improves long-term retention relative to repeated study: a randomised controlled trial. Medical Education. 2009;43(12):1174–1181.</li>
     <li>Schroeder NL, Nesbit JC, Anguiano CJ, Adesope OO. Studying and constructing concept maps: a meta-analysis. Educational Psychology Review. 2018;30:431–455.</li>
     <li>Schroeder NL, Kucera AC. Refutation text facilitates learning: a meta-analysis of between-subjects experiments. Educational Psychology Review. 2022;34:957–987.</li>
     <li>Yu TC, Wilson NC, Singh PP, et al. Medical students-as-teachers: a systematic review of peer-assisted teaching during medical school. Advances in Medical Education and Practice. 2011;2:157–172.</li>
-    <li>AI Ready ASEAN survey of Thai students, as reported by The Nation, February 2026.</li>
+    <li><span class="ai">AI</span> Ready ASEAN survey of Thai students, as reported by The Nation, February 2026.</li>
   </ul>
   <aside class="notes">Appendix. Every figure on the issue slides and the "why it works" strips comes from here.</aside>
 </section>
@@ -884,7 +935,7 @@ SAY: "Language models are good writers and unreliable witnesses. So a model only
     <div class="stat"><b>16</b><span>merged into Docchula apps used<br>by MDCU students</span></div>
   </div>
   <p class="lead" style="font-size:30px">19 merged from July to November. 320 in the first 14 days of December.</p>
-  <p class="small">Docchula work includes FlickPlayer (transcript beside the lecture video, AI quiz card), FlickMan (AI review quiz, source timestamps) and FeedbackSMCU. Counted with GitHub search on 14 Dec 2026, over the repositories this account can see.</p>
+  <p class="small">Docchula work includes FlickPlayer (transcript beside the lecture video, <span class="ai">AI</span> quiz card), FlickMan (<span class="ai">AI</span> review quiz, source timestamps) and FeedbackSMCU. Counted with GitHub search on 14 Dec 2026, over the repositories this account can see.</p>
   <aside class="notes">Appendix, for "who built this and how fast". The pace is the point: about 20 merged pull requests a day in December.
 SAY in your own words how much of the code you wrote with coding agents (the repo is set up for Claude Code and Antigravity through AGENTS.md). Judges at an AI event will ask; a straight answer helps.</aside>
 </section>
@@ -898,7 +949,7 @@ SAY in your own words how much of the code you wrote with coding agents (the rep
     <div class="grow"><div class="shot" style="height:520px"><img src="shots/roles-local.jpg" alt="AI connections with the Fully local preset: gpt-oss 20B writes, Gemma 4 12B verifies, Whisper large-v3 transcribes" style="object-fit:contain;background:#f2f4f7"></div>
       <p class="cap"><b style="color:var(--ink)">Fully local.</b> gpt-oss writes, Gemma checks. No key, no cloud, no bill.</p></div>
   </div>
-  <p class="small">Connect with a ChatGPT plan, an API key, or models on your own computer. Real screens from AI connections.</p>
+  <p class="small">Connect with a ChatGPT plan, an API key, or models on your own computer. Real screens from <span class="ai">AI</span> connections.</p>
   <aside class="notes">SAY: "The pipeline never names a model. It asks for a writer and a verifier, and you decide who fills them." Point at "Other family".
 Then: "Or fully local. No key, no cloud, no bill. A lecture that isn't public never leaves your computer."
 IF ASKED about speed: measured on a MacBook Air M2 with 16 GB, local runs work but are slow (a 10-minute lecture took about 1 hour 18 minutes to transcribe). A GPU PC is the real target.</aside>
@@ -971,7 +1022,7 @@ DON'T say "open source" until the repo is public again. It has been private sinc
   <h2 style="font-size:54px">What's real in this presentation, and what's simulated</h2>
   <div class="row" style="gap:48px">
     <div class="grow card"><h3>Real</h3><ul class="plain">
-      <li>Screenshots of the Studio home and AI connections, taken from knowsis.vercel.app</li>
+      <li>Screenshots of the Studio home and <span class="ai">AI</span> connections, taken from knowsis.vercel.app</li>
       <li>The browser-framed screens on the two "In the real app" slides and in the appendix: the live site on 12–13 Dec 2026, with recorded model replies and a sample lecture</li>
       <li>Screenshots of finished handouts, decks, a case and a game, from kaopunnawit.github.io</li>
       <li>The 9-minute run: measured on 13 Dec 2026 on a ChatGPT plan</li>
