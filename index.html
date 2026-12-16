@@ -611,14 +611,16 @@ IF ASKED about maths or physics: "Quantitative courses need a different way of l
 
 
 
-<section class="s dark one" data-t="22" data-title="One app">
+<section class="s dark one" data-t="22" data-title="One app" data-click>
   <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>Three AI workflows, one app</span></div>
   <div class="pills"><span class="on">Handout</span><span class="on">Lecture</span><span class="on">Summary Note</span></div>
-  <p class="q">A handout. A lecture. A summary note.<br>A handout. A lecture. A summary note.</p>
-  <p class="q gold">These are not three tools. This is one app.</p>
-  <p class="sub" style="color:#eef1f5">What you've seen so far is not what we're pitching today.</p>
-  <p class="punch" style="font-size:50px;margin:0 auto">Today we're bringing you a real product that lets anyone, I mean everyone, even without technical knowledge, make work like this. All three, in fact.</p>
-  <aside class="notes">SAY, with a beat between each: "A handout. A lecture. A summary note. Not three tools. One app."
+  <p class="q" data-step="1">A handout. A lecture. A summary note.</p>
+  <p class="q" data-step="2" style="margin-top:-36px">A handout. A lecture. A summary note.</p>
+  <p class="q gold" data-step="3">These are not three tools. This is one app.</p>
+  <p class="sub" data-step="4" style="color:#eef1f5">What you've seen so far is not what we're pitching today.</p>
+  <p class="punch" data-step="5" style="font-size:50px;margin:0 auto">Today we're bringing you a real product that lets anyone, I mean everyone, even without technical knowledge, make work like this. All three, in fact.</p>
+  <aside class="notes">ONE PRESS PER LINE on this slide: the three labels show first, then each press brings in the next line (5 presses), and the press after the last line plays the desert intro.
+SAY, with a beat between each: "A handout. A lecture. A summary note. Not three tools. One app."
 Then: "And what you've seen isn't our pitch. Today we're bringing you a real product that lets anyone, I mean everyone, even without technical knowledge, make work like this. All three, in fact. We call it…"
 Press → for the next slide: the desert intro plays and lands on the Knowsis cover. It closes by itself; → skips ahead.</aside>
 </section>
@@ -1344,7 +1346,7 @@ function go(i,st=0,anim=true){i=Math.max(0,Math.min(S.length-1,i));clear();
   notes();hud();setTimeout(autoPlay)}
 /* stage: walkthroughs and demos play their own steps; one press goes to the next slide */
 var apT=null;
-function isAuto(s){return !!s._n&&!s.hasAttribute('data-appendix')}
+function isAuto(s){return !!s._n&&!s.hasAttribute('data-appendix')&&!s.hasAttribute('data-click')}
 function autoPlay(){clearTimeout(apT);if(booth||!isAuto(S[si])||cur.st>=S[si]._n)return;const at=si;
   apT=setTimeout(()=>{if(booth||si!==at)return;if(typeof iOn!=='undefined'&&iOn){autoPlay();return}if(cur.st<S[si]._n)go(si,cur.st+1)},dwell())}
 function next(){if(t0===null&&!booth)t0=Date.now();if(!booth&&isAuto(S[si])&&si<S.length-1){clearTimeout(apT);go(si+1,0);if(S[si].hasAttribute('data-intro'))introPlay(true);return}if(cur.st<S[si]._n)go(si,cur.st+1);else if(si<S.length-1){go(si+1,0);if(S[si].hasAttribute('data-intro'))introPlay(true)}else if(booth)go(0,0)}
@@ -1382,7 +1384,7 @@ function closeAll(){[ov,help,scr].forEach(x=>x.classList.remove('show'))}
 function overview(){$('#ovg').innerHTML=S.map((s,i)=>`<button data-i="${i}" class="${i===si?'cur':''}"><b>${i+1} · ${s.hasAttribute('data-appendix')?'appendix':mmss(plan[i].a)}</b>${s.dataset.title}</button>`).join('');ov.classList.add('show')}
 $('#ovg').onclick=e=>{const b=e.target.closest('button');if(b){closeAll();go(+b.dataset.i)}};
 function script(){$('#scr').innerHTML='';S.forEach((s,i)=>{const d=document.createElement('div');d.className='it';
-  const tm=document.createElement('div');tm.className='tm';tm.textContent=s.hasAttribute('data-appendix')?'Appendix':`${mmss(plan[i].a)} to ${mmss(plan[i].a+plan[i].t)} · ${plan[i].t} s · ${isAuto(s)?'screens move on by themselves':'one press to the next slide'}`;
+  const tm=document.createElement('div');tm.className='tm';tm.textContent=s.hasAttribute('data-appendix')?'Appendix':`${mmss(plan[i].a)} to ${mmss(plan[i].a+plan[i].t)} · ${plan[i].t} s · ${isAuto(s)?'screens move on by themselves':s.hasAttribute('data-click')?'one press per line':'one press to the next slide'}`;
   const h=document.createElement('h3');h.textContent=(i+1)+'. '+s.dataset.title;const p=document.createElement('p');p.textContent=($('aside.notes',s)||{}).textContent?.trim()||'';
   d.append(tm,h,p);$('#scr').append(d)});scr.classList.add('show')}
 $$('[data-close]').forEach(b=>b.onclick=()=>{closeAll();if(location.hash==='#script')history.replaceState(null,'','#s'+(si+1))});
