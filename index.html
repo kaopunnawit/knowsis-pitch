@@ -294,6 +294,8 @@ body.booth #booth{display:flex}
 .roles div::before{content:counter(r);grid-row:span 2;font:600 44px/1 var(--fd);color:var(--red)}
 .roles b{font:600 34px var(--fd)}
 .roles span{font-size:25px;color:var(--ink2)}
+.roles-tight{gap:10px}.roles-tight div{padding-top:10px;grid-template-columns:52px 1fr}.roles-tight div::before{font-size:36px}.roles-tight b{font-size:28px}.roles-tight span{font-size:21px;line-height:1.3}
+.proof figure{margin:0;flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.proof figcaption{font:600 15px var(--fm);letter-spacing:.05em;color:var(--ink2)}.proof img{width:100%;height:auto;border-radius:10px;border:1px solid var(--rule)}
 .stance{border-left:8px solid var(--ok)}
 .stance h3{font-size:42px}
 .stance ol{margin:0;padding-left:34px;display:flex;flex-direction:column;gap:10px;font-size:26px;color:var(--ink)}
@@ -415,12 +417,16 @@ IF ASKED: in the same PNAS study, a tutor version that gave hints instead of ans
   <p class="punch" style="font-size:42px;max-width:none;color:var(--red);margin:-12px 0 0">A misconception from <span class="ai">AI</span> slop today can become a wrong diagnosis tomorrow.</p>
   <div class="row" style="gap:56px;flex:1;align-items:stretch">
     <div style="flex:0 0 760px;display:flex;flex-direction:column;gap:16px">
-      <div class="row" style="gap:26px;align-items:center"><img src="shots/logo-mdcu.png" alt="Faculty of Medicine, Chulalongkorn University" style="height:150px;width:auto;flex:none;object-fit:contain"><img src="shots/logo-union.png" alt="Student union of the Faculty of Medicine, Chulalongkorn University" style="height:160px;width:auto;flex:none;object-fit:contain">
+      <div class="row" style="gap:26px;align-items:center"><img src="shots/logo-mdcu.png" alt="Faculty of Medicine, Chulalongkorn University" style="height:116px;width:auto;flex:none;object-fit:contain"><img src="shots/logo-union.png" alt="Student union of the Faculty of Medicine, Chulalongkorn University" style="height:124px;width:auto;flex:none;object-fit:contain">
         <div style="flex:1;display:flex;flex-direction:column;gap:8px;min-width:0"><p class="small" style="font-family:var(--fm);margin:0;font-size:20px">TEAM RAPID CHALO BREATHING · MDCU STUDENT UNION</p><p style="margin:0;font:600 50px/1.05 var(--fd);color:var(--red)">Built bottom-up.</p><p style="margin:0;font-size:24px;line-height:1.3">Made for ourselves, then shared with our class. <b>We're real users, seeing and solving the real issues.</b></p></div></div>
-      <div class="roles">
+      <div class="roles roles-tight">
         <div><b>Academic division</b><span>study material for the whole class</span></div>
         <div><b>IT division</b><span>the tools and websites behind it</span></div>
         <div><b>Vice President, Class Committee</b><span>what our classmates need, first hand</span></div>
+      </div>
+      <div class="row proof" style="gap:20px;align-items:flex-start;margin-top:auto">
+        <figure><figcaption>3,091 GITHUB CONTRIBUTIONS IN A YEAR</figcaption><img src="shots/gh-graph.jpg" alt="GitHub contribution graph: 3,091 contributions in the last year, most of them from July to December"></figure>
+        <figure><figcaption>CVS I EXAM: ABOVE THE PASS MARK IN EVERY TOPIC</figcaption><img src="shots/cvs-score.jpg" alt="Cardiovascular System I exam score report: 70 to 100 percent in all six topics, 20 to 50 points above the minimal passing level"></figure>
       </div>
     </div>
     <div class="grow card stance" style="padding:26px 30px;gap:10px">
@@ -445,6 +451,7 @@ Then: "I hold three roles in our student union: academic, IT and class vice pres
 Point at the first highlight: "AI is a tool, not our brain. Scripts check every page, and a second AI cross-checks the first."
 Point at the second highlight: "Today a person still signs off. But in our parents' time, Wikipedia and Google weren't trusted either. In five years, we believe AI will be the next Google."
 Point at the GitHub card: "And AI helped us build it: over a hundred thousand lines of code, while doing well in medical school."
+Point at the two pictures, don't read them: a year on GitHub, and our CVS I exam above the pass mark in every topic. They back up "while doing well in medical school".
 If behind: drop the roles sentence.</aside>
 </section>
 
