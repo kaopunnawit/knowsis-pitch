@@ -362,6 +362,8 @@ body.booth #booth{display:flex}
 .pl-ent{width:1500px;height:64px;background:linear-gradient(#d8ccb1,#bfb092);display:grid;place-items:center;font:600 28px var(--fm);letter-spacing:.24em;text-transform:uppercase;color:#4a3f2c;border-top:4px solid #efe6d2}
 .pl-row{width:1400px;display:flex;justify-content:space-around}
 .pl-col{display:flex;flex-direction:column;align-items:center}
+.pl-col[data-step]{transform-origin:50% 100%;transition:opacity .5s ease,transform .7s cubic-bezier(.2,.9,.25,1.15)}.pl-col[data-step].off{opacity:0;transform:translateY(60px) scaleY(.4)}
+.pl-labs [data-step]{transition:opacity .5s ease .25s,transform .5s ease .25s}
 .pl-cap{width:300px;height:34px;background:linear-gradient(#e9dfca,#c8b998);border-radius:4px 4px 0 0}
 .pl-cap+.pl-cap{width:250px;height:16px;border-radius:0}
 .pl-shaft{width:220px;height:290px;background:repeating-linear-gradient(90deg,#d2c5a8 0 16px,#bcae8f 16px 20px,#e3d8c1 20px 34px,#bcae8f 34px 38px);display:grid;place-items:center;box-shadow:inset 18px 0 30px -10px rgba(0,0,0,.25),inset -18px 0 30px -10px rgba(0,0,0,.25)}
@@ -459,21 +461,22 @@ If behind: drop the roles sentence.</aside>
 </section>
 
 <!-- Three pillars of every course -->
-<section class="s dark" data-t="9" data-title="Three pillars" style="gap:28px">
+<section class="s dark" data-t="9" data-title="Three pillars" data-click style="gap:28px">
   <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>AI turns each pillar into active learning</span></div>
   <h2>Every course stands on the same three pillars.</h2>
   <div class="pl" role="img" aria-label="A temple with three pillars: 1 lecture handout, 2 recorded lecture, 3 summary notes">
     <div class="pl-ped"></div>
     <div class="pl-ent">Every class · every course</div>
-    <div class="pl-row"><div class="pl-col"><div class="pl-cap"></div><div class="pl-cap"></div><div class="pl-shaft"><b>1</b></div><div class="pl-base"></div></div><div class="pl-col"><div class="pl-cap"></div><div class="pl-cap"></div><div class="pl-shaft"><b>2</b></div><div class="pl-base"></div></div><div class="pl-col"><div class="pl-cap"></div><div class="pl-cap"></div><div class="pl-shaft"><b>3</b></div><div class="pl-base"></div></div></div>
+    <div class="pl-row"><div class="pl-col" data-step="1"><div class="pl-cap"></div><div class="pl-cap"></div><div class="pl-shaft"><b>1</b></div><div class="pl-base"></div></div><div class="pl-col" data-step="2"><div class="pl-cap"></div><div class="pl-cap"></div><div class="pl-shaft"><b>2</b></div><div class="pl-base"></div></div><div class="pl-col" data-step="3"><div class="pl-cap"></div><div class="pl-cap"></div><div class="pl-shaft"><b>3</b></div><div class="pl-base"></div></div></div>
     <div class="pl-st"></div><div class="pl-st"></div>
     <div class="pl-labs">
-      <div><h3>Lecture handout</h3><p>The slides from class</p></div>
-      <div><h3>Recorded lecture</h3><p>Hours of video for each class</p></div>
-      <div><h3>Summary notes</h3><p>Made by students before the exam</p></div>
+      <div data-step="1"><h3>Lecture handout</h3><p>The slides from class</p></div>
+      <div data-step="2"><h3>Recorded lecture</h3><p>Hours of video for each class</p></div>
+      <div data-step="3"><h3>Summary notes</h3><p>Made by students before the exam</p></div>
     </div>
   </div>
-  <aside class="notes">SAY: "Every course stands on three pillars: the lecture handout, the recorded lecture, and the summary notes before the exam." Point at each pillar as you name it.</aside>
+  <aside class="notes">ONE PRESS PER PILLAR: the temple shows first, then each press raises the next pillar with its label (3 presses); the press after the third goes to the next slide.
+SAY: "Every course stands on three pillars:" (press) "the lecture handout," (press) "the recorded lecture," (press) "and the summary notes before the exam."</aside>
 </section>
 
 <!-- What can be done -->
