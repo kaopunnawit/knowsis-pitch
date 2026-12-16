@@ -269,6 +269,8 @@ body.booth #booth{display:flex}
 #intro.show{display:block}#intro.out{opacity:0}
 #intro .ly{position:absolute;inset:0;will-change:transform,opacity}
 #igl{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block}
+#ivid{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;display:none;background:#0d1219}
+#irec{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9;background:rgba(13,18,25,.92);color:#fff;padding:12px 20px;border-radius:12px;font:500 16px var(--fb);display:none}
 #inight{background:radial-gradient(ellipse 110% 62% at 50% 100%,rgba(214,160,62,.42) 0%,#1d1a45 44%,#0a0c20 80%);opacity:0}
 #icard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;color:#eef1f5;text-align:center;opacity:1}
 #icard .lockup{display:flex;align-items:center;gap:40px;margin-top:-60px}
@@ -1188,6 +1190,7 @@ DON'T say "open source" until the repo is public again. It has been private sinc
 <!-- Intro (plays before the cover) -->
 <div id="intro" aria-label="Intro: a book flies across the desert to an oasis. Know plus Oasis equals Knowsis. Knowledge for all.">
   <canvas id="igl" width="1344" height="756"></canvas>
+  <video id="ivid" muted playsinline preload="auto" aria-hidden="true"></video>
   <div class="ly" id="inight"></div>
   <div class="ly" id="icard">
     <div class="lockup"><svg viewBox="36 21 88 88" aria-hidden="true"><path class="fl" data-in="fill" d="M39,33.9 C52,32.4 64,35 73.2,40.2 C66.2,44.6 63,49.8 63,56 C63,63.6 66.6,70.6 73,76 L73,82.9 C65,78.4 52,76.3 39,76.9 Z M121,33.9 C108,32.4 96,35 86.8,40.2 C93.8,44.6 97,49.8 97,56 C97,63.6 93.4,70.6 87,76 L87,82.9 C95,78.4 108,76.3 121,76.9 Z M80,37.6 C80.6,48 83.4,54.4 92.6,55.6 C83.4,56.8 80.6,63 80,72.6 C79.4,63 76.6,56.8 67.4,55.6 C76.6,54.4 79.4,48 80,37.6 Z M54.6,88.3 Q80,92.2 105.4,88.3 Q80,101.7 54.6,88.3 Z"/><path class="st" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M39,33.9 C52,32.4 64,35 73.2,40.2 C66.2,44.6 63,49.8 63,56 C63,63.6 66.6,70.6 73,76 L73,82.9 C65,78.4 52,76.3 39,76.9 Z M121,33.9 C108,32.4 96,35 86.8,40.2 C93.8,44.6 97,49.8 97,56 C97,63.6 93.4,70.6 87,76 L87,82.9 C95,78.4 108,76.3 121,76.9 Z M80,37.6 C80.6,48 83.4,54.4 92.6,55.6 C83.4,56.8 80.6,63 80,72.6 C79.4,63 76.6,56.8 67.4,55.6 C76.6,54.4 79.4,48 80,37.6 Z M54.6,88.3 Q80,92.2 105.4,88.3 Q80,101.7 54.6,88.3 Z"/></svg><span class="word" data-in="word">Knowsis</span></div>
@@ -1209,6 +1212,7 @@ DON'T say "open source" until the repo is public again. It has been private sinc
     <tr><td><kbd>→</kbd> <kbd>Space</kbd> <kbd>Page Down</kbd></td><td>Next step or slide (a clicker works)</td></tr>
     <tr><td><kbd>←</kbd> <kbd>Page Up</kbd></td><td>Back</td></tr>
     <tr><td><kbd>I</kbd></td><td>Play the intro (it also plays by itself when you move onto the Knowsis cover). During the intro, → skips to the logo, and → again closes it</td></tr>
+    <tr><td><kbd>R</kbd></td><td>Record the desert intro to intro.mp4 (Chrome or Edge, about a minute). Put it in shots/ and the intro plays the video, perfectly smooth</td></tr>
     <tr><td><kbd>F</kbd></td><td>Full screen</td></tr>
     <tr><td><kbd>N</kbd></td><td>Speaker notes (for rehearsal: the audience sees them too on a mirrored screen)</td></tr>
     <tr><td><kbd>H</kbd></td><td>Timer bar: elapsed, the slide's planned window, ahead or behind</td></tr>
@@ -1222,6 +1226,7 @@ DON'T say "open source" until the repo is public again. It has been private sinc
   <p>Links: add #booth to the address for booth mode, #script for the script.</p>
 </div></div>
 <div id="script"><button class="x" data-close>Close</button><div class="box"><h2 style="font-family:var(--fd)">Knowsis pitch · 7-minute script</h2><div id="scr"></div></div></div>
+<div id="irec"></div>
 <div id="hint">Press F for full screen · ? for keys</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -1397,7 +1402,7 @@ function go(i,st=0,anim=true){i=Math.max(0,Math.min(S.length-1,i));clear();
   if(i!==si){S[si].classList.remove('on');si=i;S[si].classList.add('on')}
   cur.st=Math.max(0,Math.min(S[si]._n,st));apply(S[si],cur.st,anim&&(fwd||(cur.st===0)));
   if(history.replaceState&&!booth&&!/^#(script)$/.test(location.hash))history.replaceState(null,'',si?'#s'+(si+1):location.pathname+location.search);
-  notes();hud();setTimeout(autoPlay)}
+  notes();hud();setTimeout(autoPlay);if(S[si+1]&&S[si+1].hasAttribute('data-intro'))setTimeout(()=>{if(typeof introWarm==='function')introWarm()},300)}
 /* stage: walkthroughs and demos play their own steps; one press goes to the next slide */
 var apT=null;
 function isAuto(s){return !!s._n&&!s.hasAttribute('data-appendix')&&!s.hasAttribute('data-click')}
@@ -1457,6 +1462,7 @@ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=
   else if(k==='h'||k==='H')hudEl.classList.toggle('show');else if(k==='t'||k==='T'){t0=Date.now();hud()}
   else if(k==='b'||k==='B')setBooth(!booth);else if(k==='g'||k==='G')overview();else if(k==='s'||k==='S')script();
   else if(k==='i'||k==='I')introPlay();
+  else if(k==='r'||k==='R')introRecord();
   else if(k==='?')help.classList.add('show')});
 $('#bn').onclick=e=>{e.stopPropagation();poke();next()};$('#bp').onclick=e=>{e.stopPropagation();poke();prev()};
 let mt;addEventListener('mousemove',()=>{$('#nav').classList.add('show');clearTimeout(mt);mt=setTimeout(()=>$('#nav').classList.remove('show'),2500)});
@@ -1865,8 +1871,8 @@ function iTune(dt){iFt.push(dt);if(iFt.length<20)return;const a=iFt.reduce((x,y)
   if(a>.026&&iQ>.42){iQ=Math.max(.42,iQ-.12);iLock=true}else if(a<.0185&&!iLock&&iQ<1)iQ=Math.min(1,iQ+.1)}
 function iFrame(t,dt){
   const night=iseg(t,8.5,9.5),gt=Math.min(t,12.5);
-  if(iG&&iReady&&gt!==iDrawn){if(dt>0)iTune(dt);iSize();try{iG.draw(gt,iCv.width,iCv.height);iDrawn=gt}catch(e){iG=null}}
-  iEl.night.style.opacity=iG&&iReady?night*.9:1;
+  if(!vMode&&iG&&iReady&&gt!==iDrawn){if(dt>0)iTune(dt);iSize();try{iG.draw(gt,iCv.width,iCv.height);iDrawn=gt}catch(e){iG=null}}
+  iEl.night.style.opacity=vMode||(iG&&iReady)?night*.9:1;
   /* end card */
   const I=iEl.ins,fu=(el,a,d=.6,dy=18)=>{const p=ieo(iseg(t,a,a+d));el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dy}px)`};
   iEl.st.setAttribute('stroke-dashoffset',1-ie(iseg(t,9.2,10.7)));iEl.st.style.opacity=1-iseg(t,10.9,11.5);
@@ -1875,7 +1881,15 @@ function iFrame(t,dt){
   fu(I.e1,11.4);fu(I.e2,11.7,.4);fu(I.e3,11.85);fu(I.e4,12.2,.4);fu(I.e5,12.35,.7,24);
   fu(I.tag,13.0,.8);fu(I.gn,13.7,.8,0);
 }
+/* pre-recorded desert: shots/intro.mp4 (made with the R key) plays instead of the live shader when it is there */
+const ivid=$('#ivid');let vOK=false,vMode=false,vEnd=0;
+ivid.addEventListener('canplaythrough',()=>{vOK=true});ivid.addEventListener('error',()=>{vOK=false});
+ivid.src='shots/intro.mp4';
+const vT=(now)=>{const d=ivid.duration||8.5;if(!vEnd&&!ivid.ended)return IOFF+Math.min(ivid.currentTime,d);if(!vEnd)vEnd=now;return IOFF+d+(now-vEnd)/1000};
 function iLoop(now){if(!iOn)return;
+  if(vMode){const t=iSkip?IEND:vT(now);iFrame(Math.min(t,IEND),0);
+    if(t>=IEND){if(!iDone)iDone=now;if(iAuto&&now-iDone>1500){introClose(false);return}}
+    iRaf=requestAnimationFrame(iLoop);return}
   if(iG&&!iReady){let ok=false;try{ok=iG.ready()}catch(e){iG=null}
     if(ok)iReady=true;else if(iG&&now-iWait<5000){iT0=now;iRaf=requestAnimationFrame(iLoop);return}else iG=null}
   if(!iG&&!iSkip&&!iFb){iFb=true;iT0=Math.min(iT0,now-(8.2-IOFF)*1000)}
@@ -1885,12 +1899,35 @@ function iLoop(now){if(!iOn)return;
   iRaf=requestAnimationFrame(iLoop)}
 function introPlay(auto=false){cancelAnimationFrame(iRaf);iOn=true;iAuto=auto;iDone=0;iLast=0;iFb=false;iDrawn=-1;iWait=performance.now();
   iSkip=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  vMode=vOK&&!iSkip;vEnd=0;ivid.style.display=vMode?'block':'none';iCv.style.visibility=vMode?'hidden':'visible';
+  if(vMode){try{ivid.currentTime=0}catch(e){}const p=ivid.play();if(p)p.catch(()=>{vMode=false;ivid.style.display='none';iCv.style.visibility='visible';iT0=performance.now()})}
   intro.classList.remove('out');intro.classList.add('show');iT0=performance.now();iRaf=requestAnimationFrame(iLoop)}
-function introNext(){if(!iOn)return;const t=IOFF+(performance.now()-iT0)/1000;if(!iSkip&&t<IEND-.2){iT0=performance.now()-(IEND-IOFF)*1000;iLast=0;return}introClose(true)}
+function introNext(){if(!iOn)return;const now=performance.now();
+  if(vMode){const t=vT(now);if(!iSkip&&t<IEND-.2){ivid.pause();const d=ivid.duration||8.5;try{ivid.currentTime=Math.max(0,d-.04)}catch(e){}vEnd=now-(IEND-IOFF-d)*1000;return}introClose(true);return}
+  const t=IOFF+(now-iT0)/1000;if(!iSkip&&t<IEND-.2){iT0=now-(IEND-IOFF)*1000;iLast=0;return}introClose(true)}
 function introClose(startTimer){if(!iOn)return;iOn=false;intro.classList.add('out');
-  setTimeout(()=>{if(!iOn){intro.classList.remove('show');cancelAnimationFrame(iRaf)}},700);
+  setTimeout(()=>{if(!iOn){intro.classList.remove('show');cancelAnimationFrame(iRaf);ivid.pause()}},700);
   if(startTimer&&!booth&&t0===null){t0=Date.now();hud()}if(booth)tick()}
-
+/* warm the live shader up one slide early, so its first frame doesn't stutter */
+function introWarm(){if(vOK||!iG)return;try{if(iG.ready()){iReady=true;iSize();iG.draw(IOFF,iCv.width,iCv.height)}}catch(e){}}
+/* R: record the desert, frame by frame at full quality, into intro.mp4 (Chrome or Edge). Put the file in shots/ as intro.mp4. */
+async function introRecord(){const box=$('#irec'),say=m=>{box.textContent=m;box.style.display='block'};
+  if(!iG||!window.VideoEncoder){say('Recording needs Chrome or Edge with WebGL on.');setTimeout(()=>box.style.display='none',4000);return}
+  try{let w=0;while(!iG.ready()&&w++<200)await new Promise(r=>setTimeout(r,50));
+    const {Muxer,ArrayBufferTarget}=await import('https://esm.sh/mp4-muxer@5');
+    const W=1920,H=1080,FPS=60,T1=12.5,N=Math.round((T1-IOFF)*FPS)+1,mux=new Muxer({target:new ArrayBufferTarget(),video:{codec:'avc',width:W,height:H},fastStart:'in-memory'});
+    let err=null;const enc=new VideoEncoder({output:(c,m)=>mux.addVideoChunk(c,m),error:e=>{err=e}});
+    let cfg=null;for(const c of ['avc1.640032','avc1.4d0032','avc1.640028','avc1.42003e']){const k={codec:c,width:W,height:H,bitrate:16e6,framerate:FPS,avc:{format:'avc'}};try{if((await VideoEncoder.isConfigSupported(k)).supported){cfg=k;break}}catch(e){}}
+    if(!cfg)throw new Error('this browser cannot encode 1080p H.264');enc.configure(cfg);
+    const ow=iCv.width,oh=iCv.height;iCv.width=W;iCv.height=H;
+    for(let f=0;f<N;f++){if(err)throw err;iG.draw(IOFF+f/FPS,W,H);
+      const fr=new VideoFrame(iCv,{timestamp:Math.round(f*1e6/FPS),duration:Math.round(1e6/FPS)});enc.encode(fr,{keyFrame:f%FPS===0});fr.close();
+      while(enc.encodeQueueSize>6)await new Promise(r=>setTimeout(r,5));
+      if(f%10===0){say('Recording the intro: '+Math.round(f/N*100)+'%. Keep this tab open.');await new Promise(r=>setTimeout(r,0))}}
+    await enc.flush();mux.finalize();iCv.width=ow;iCv.height=oh;
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([mux.target.buffer],{type:'video/mp4'}));a.download='intro.mp4';a.click();
+    say('Done: intro.mp4 is in your downloads. Send it over and it will replace the live desert.');setTimeout(()=>box.style.display='none',8000)
+  }catch(e){say('Recording failed: '+(e&&e.message||e));setTimeout(()=>box.style.display='none',8000)}}
 /* start */
 const h=location.hash;S[0].classList.add('on');
 const m=h.match(/^#s(\d+)$/);go(m?(+m[1]-1):0,0,true);
