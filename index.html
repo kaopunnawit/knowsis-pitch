@@ -295,7 +295,7 @@ body.booth #booth{display:flex}
 .roles b{font:600 34px var(--fd)}
 .roles span{font-size:25px;color:var(--ink2)}
 .roles-tight{gap:10px}.roles-tight div{padding-top:10px;grid-template-columns:52px 1fr}.roles-tight div::before{font-size:36px}.roles-tight b{font-size:28px}.roles-tight span{font-size:21px;line-height:1.3}
-.proof figure{margin:0;flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.proof figcaption{font:600 15px var(--fm);letter-spacing:.05em;color:var(--ink2)}.proof img{width:100%;height:auto;border-radius:10px;border:1px solid var(--rule)}
+.proof figure{margin:0;flex:none;min-width:0;display:flex;flex-direction:column;gap:4px}.proof figcaption{font:600 13px var(--fm);letter-spacing:.04em;color:var(--ink2);max-width:300px}.proof img{height:72px;width:auto;border-radius:10px;border:1px solid var(--rule)}
 .stance{border-left:8px solid var(--ok)}
 .stance h3{font-size:42px}
 .stance ol{margin:0;padding-left:34px;display:flex;flex-direction:column;gap:10px;font-size:26px;color:var(--ink)}
@@ -411,38 +411,38 @@ IF ASKED: in the same PNAS study, a tutor version that gave hints instead of ans
 </section>
 
 <!-- 4 Team and stance -->
-<section class="s" data-t="46" data-title="Who we are">
+<section class="s" data-t="46" data-title="Who we are" style="gap:28px">
   <div class="aitag" aria-label="How AI is used here"><b>AI</b><span>How we use AI: three jobs, a second AI checks, a person signs off</span></div>
-  <h2>We're Year 1 medical students. We see how hard medicine is to learn, because we live it.</h2>
+  <h2 style="font-size:60px">We're Year 1 medical students. We see how hard medicine is to learn, because we live it.</h2>
   <p class="punch" style="font-size:42px;max-width:none;color:var(--red);margin:-12px 0 0">A misconception from <span class="ai">AI</span> slop today can become a wrong diagnosis tomorrow.</p>
   <div class="row" style="gap:56px;flex:1;align-items:stretch">
     <div style="flex:0 0 760px;display:flex;flex-direction:column;gap:16px">
-      <div class="row" style="gap:26px;align-items:center"><img src="shots/logo-mdcu.png" alt="Faculty of Medicine, Chulalongkorn University" style="height:116px;width:auto;flex:none;object-fit:contain"><img src="shots/logo-union.png" alt="Student union of the Faculty of Medicine, Chulalongkorn University" style="height:124px;width:auto;flex:none;object-fit:contain">
+      <div class="row" style="gap:26px;align-items:center"><img src="shots/logo-mdcu.png" alt="Faculty of Medicine, Chulalongkorn University" style="height:150px;width:auto;flex:none;object-fit:contain"><img src="shots/logo-union.png" alt="Student union of the Faculty of Medicine, Chulalongkorn University" style="height:160px;width:auto;flex:none;object-fit:contain">
         <div style="flex:1;display:flex;flex-direction:column;gap:8px;min-width:0"><p class="small" style="font-family:var(--fm);margin:0;font-size:20px">TEAM RAPID CHALO BREATHING · MDCU STUDENT UNION</p><p style="margin:0;font:600 50px/1.05 var(--fd);color:var(--red)">Built bottom-up.</p><p style="margin:0;font-size:24px;line-height:1.3">Made for ourselves, then shared with our class. <b>We're real users, seeing and solving the real issues.</b></p></div></div>
-      <div class="roles roles-tight">
+      <div class="roles">
         <div><b>Academic division</b><span>study material for the whole class</span></div>
         <div><b>IT division</b><span>the tools and websites behind it</span></div>
         <div><b>Vice President, Class Committee</b><span>what our classmates need, first hand</span></div>
       </div>
-      <div class="row proof" style="gap:20px;align-items:flex-start;margin-top:auto">
-        <figure><figcaption>3,091 GITHUB CONTRIBUTIONS IN A YEAR</figcaption><img src="shots/gh-graph.jpg" alt="GitHub contribution graph: 3,091 contributions in the last year, most of them from July to December"></figure>
-        <figure><figcaption>CVS I EXAM: ABOVE THE PASS MARK IN EVERY TOPIC</figcaption><img src="shots/cvs-score.jpg" alt="Cardiovascular System I exam score report: 70 to 100 percent in all six topics, 20 to 50 points above the minimal passing level"></figure>
-      </div>
     </div>
     <div class="grow card stance" style="padding:26px 30px;gap:10px">
-      <h3 style="font-size:36px"><span class="ai">AI</span> is a tool, not our brain.</h3>
-      <p style="font-size:22px">In our handouts, <span class="ai">AI</span> does three jobs and nothing else:</p>
-      <ol style="font-size:21px;gap:4px">
+      <h3 style="font-size:32px"><span class="ai">AI</span> is a tool, not our brain.</h3>
+      <p style="font-size:21px">In our handouts, <span class="ai">AI</span> does three jobs and nothing else:</p>
+      <ol style="font-size:19px;gap:2px">
         <li>Read the lecture slides and condense them, adding nothing from outside</li>
         <li>Draw flowcharts from those slides</li>
         <li>Match past-paper questions with student answer keys, and flag any that disagree</li>
       </ol>
-      <p style="font-size:22px;line-height:1.45;color:var(--ink)"><span style="background:#fde68a;color:#3b2a05;padding:1px 6px;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone">Then scripts check every page, and a second <span class="ai">AI</span> cross-checks the first.</span></p>
-      <p style="font-size:22px;line-height:1.45;color:var(--ink)"><span style="background:#fde68a;color:#3b2a05;padding:1px 6px;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone">Today we still need a human as the final gatekeeper. But in 5 years, we believe <span class="ai">AI</span> will be the next Wikipedia and Google.</span></p>
+      <p style="font-size:20px;line-height:1.4;color:var(--ink)"><span style="background:#fde68a;color:#3b2a05;padding:1px 6px;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone">Then scripts check every page, and a second <span class="ai">AI</span> cross-checks the first.</span></p>
+      <p style="font-size:20px;line-height:1.4;color:var(--ink)"><span style="background:#fde68a;color:#3b2a05;padding:1px 6px;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone">Today we still need a human as the final gatekeeper. But in 5 years, we believe <span class="ai">AI</span> will be the next Wikipedia and Google.</span></p>
       <p style="margin:0;font:500 17px var(--fm);letter-spacing:.04em;color:var(--ink2)">LIBRARY ENCYCLOPEDIA → WIKIPEDIA → GOOGLE → PUBMED → <span class="ai">AI</span> IN 5 YEARS</p>
       <div class="row" style="gap:20px;align-items:center;border-top:2px solid var(--rule);padding-top:14px;margin-top:4px">
-        <img src="shots/gh-commits.png" alt="GitHub contributions for kaopunnawit: 1,114 commits, 109,039 lines added, ranked number 1" style="height:96px;width:auto;flex:none;border-radius:10px">
-        <div style="display:flex;flex-direction:column;gap:4px;min-width:0"><p style="margin:0;font:600 24px/1.2 var(--fd);color:var(--ink)">But the process of making this tool was made possible by <span class="ai">AI</span>.</p><p style="margin:0;font-size:20px">Over 100,000 lines of code and 1,700 commits on GitHub, while still doing well in medical school.</p></div>
+        <img src="shots/gh-commits.png" alt="GitHub contributions for kaopunnawit: 1,114 commits, 109,039 lines added, ranked number 1" style="height:96px;width:auto;flex:none;border-radius:10px;align-self:flex-start">
+        <div style="display:flex;flex-direction:column;gap:4px;min-width:0"><p style="margin:0;font:600 24px/1.2 var(--fd);color:var(--ink)">But the process of making this tool was made possible by <span class="ai">AI</span>.</p><p style="margin:0;font-size:20px">Over 100,000 lines of code and 1,700 commits on GitHub, while still doing well in medical school.</p>
+  <div class="row proof" style="gap:16px;align-items:flex-start;margin-top:4px">
+    <figure><figcaption>3,091 GITHUB CONTRIBUTIONS IN A YEAR</figcaption><img src="shots/gh-graph.jpg" alt="GitHub contribution graph: 3,091 contributions in the last year, most of them from July to December"></figure>
+    <figure><figcaption>CVS I EXAM: ABOVE THE PASS MARK IN EVERY TOPIC</figcaption><img src="shots/cvs-score.jpg" alt="Cardiovascular System I exam score report: 70 to 100 percent in all six topics, 20 to 50 points above the minimal passing level"></figure>
+  </div></div>
       </div>
     </div>
   </div>
